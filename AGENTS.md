@@ -9,6 +9,12 @@
 - 保留可编辑源文件、必要导出、生成脚本、来源与验证说明。排除缓存、临时日志、个人应用配置与旧备份。
 - 推送成功后核对远端提交，在最终回复中给出提交链接和结果。受阻时明确报告未上传成功。
 
+## 文档镜像与视觉快照（用户于 2026-11-28 确认）
+
+- 纯文档镜像为 [Glandy-T/echoes-of-ruin-docs](https://github.com/Glandy-T/echoes-of-ruin-docs)。每次把文档改动推送到主仓库 `main` 后，从该提交运行 `python scripts/sync_docs.py`，并核对脚本输出的镜像提交。需要本地预览时加 `--export <新目录>`。脚本按 Git 对象读取 `docs/` 的 UTF-8 文档和文本数据，保留目录，总量上限 10 MB。结构化数据仅保留小型项目资料，实验、证据、QA、导出和本地归档目录中的机器生成数据不进入镜像。
+- 角色、动画、场景或 CAD 经确认阶段定稿时，将当前定稿图放入 [03_Visual_Snapshots](https://drive.google.com/drive/folders/1aebnFeoCSsIh-vp48djVtblei45TVZMP)。按主题用固定文件名更新原文件，并保留 Drive 文件 ID，例如 `protagonist_turnaround_latest.png`、`protagonist_walk_latest.gif`、`room1_view_latest.png`、`cryo_floor_cad_latest.png`。过程废稿与未确认候选留在项目内。
+- Gemini 作为只读审阅方；用户转述的审阅意见由本地工具对照原稿核查，并按用户确认的范围修改。
+
 ## 待定事项逐项确认（用户于2026-11-17要求）
 
 - 开工前先读 [docs/art/PENDING_DECISIONS.md](docs/art/PENDING_DECISIONS.md)。队列里有未确认项时，先提醒用户确认当前项，一次只拿一项；当前项没定，不开新的候选制作。
