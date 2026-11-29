@@ -1,0 +1,112 @@
+[
+	{
+		"camera": [
+			8.25,
+			2.20005202293396,
+			3.25
+		],
+		"drawing": "idle_01",
+		"file": "game_overview_baseline_stand.png",
+		"fov": 50.0,
+		"style_unify": false
+	},
+	{
+		"camera": [
+			8.25,
+			2.20005202293396,
+			3.25
+		],
+		"drawing": "idle_01",
+		"file": "game_overview_style_stand.png",
+		"fov": 50.0,
+		"style_unify": true
+	},
+	{
+		"camera": [
+			8.25,
+			2.20005202293396,
+			3.25
+		],
+		"drawing": "walk_07",
+		"file": "game_overview_baseline_walk.png",
+		"fov": 50.0,
+		"style_unify": false
+	},
+	{
+		"camera": [
+			8.25,
+			2.20005202293396,
+			3.25
+		],
+		"drawing": "walk_07",
+		"file": "game_overview_style_walk.png",
+		"fov": 50.0,
+		"style_unify": true
+	},
+	{
+		"camera": [
+			8.77499961853027,
+			1.46000003814697,
+			-1.54999995231628
+		],
+		"drawing": "idle_01",
+		"file": "detail_baseline_stand.png",
+		"fov": 44.0,
+		"style_unify": false
+	},
+	{
+		"camera": [
+			8.77499961853027,
+			1.46000003814697,
+			-1.54999995231628
+		],
+		"drawing": "idle_01",
+		"file": "detail_style_stand.png",
+		"fov": 44.0,
+		"style_unify": true
+	},
+	{
+		"camera": [
+			8.77499961853027,
+			1.46000003814697,
+			-1.54999995231628
+		],
+		"drawing": "walk_07",
+		"file": "detail_baseline_walk.png",
+		"fov": 44.0,
+		"style_unify": false
+	},
+	{
+		"camera": [
+			8.77499961853027,
+			1.46000003814697,
+			-1.54999995231628
+		],
+		"drawing": "walk_07",
+		"file": "detail_style_walk.png",
+		"fov": 44.0,
+		"style_unify": true
+	},
+	{
+		"camera": [
+			10.5,
+			2.20333337783813,
+			-18.7000007629395
+		],
+		"drawing": "idle_01",
+		"file": "corridor_baseline_stand.png",
+		"fov": 50.0,
+		"style_unify": false
+	},
+	{
+		"camera": [
+			10.5,
+			2.20333337783813,
+			-18.7000007629395
+		],
+		"drawing": "idle_01",
+		"file": "corridor_style_stand.png",
+		"fov": 50.0,
+		"style_unify": true
+	}
+]

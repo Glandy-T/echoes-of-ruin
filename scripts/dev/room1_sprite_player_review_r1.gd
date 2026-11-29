@@ -51,6 +51,9 @@ func _make_paper_sprite() -> Sprite3D:
 
 func _process(delta: float) -> void:
 	super._process(delta)
+	_update_paper_animation(delta)
+
+func _update_paper_animation(delta: float) -> void:
 	if not is_instance_valid(paper_hero):
 		return
 	var horizontal_speed := Vector2(player.velocity.x, player.velocity.z).length()

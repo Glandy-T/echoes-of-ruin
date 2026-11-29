@@ -1,0 +1,179 @@
+{
+	"camera": "Room 1 final style sample; player remained over style floor rect",
+	"capture_meta": {
+		"0": {
+			"foot_contacts": [
+				43.0,
+				78.0,
+				1.0,
+				0.649999976158142
+			],
+			"stride_phase": 0.0308641981998277,
+			"world_position": [
+				8.51499080657959,
+				0.000879788713064045,
+				-4.75
+			]
+		},
+		"1": {
+			"foot_contacts": [
+				46.0,
+				82.0,
+				1.0,
+				0.25
+			],
+			"stride_phase": 0.092592594599483,
+			"world_position": [
+				8.44165706634521,
+				0.000879804429132491,
+				-4.75
+			]
+		},
+		"10": {
+			"foot_contacts": [
+				65.0,
+				0.0,
+				1.0,
+				0.0
+			],
+			"stride_phase": 0.833333351395347,
+			"world_position": [
+				7.56165218353271,
+				0.000879754836205393,
+				-4.75
+			]
+		},
+		"11": {
+			"foot_contacts": [
+				41.0,
+				70.0,
+				0.25,
+				1.0
+			],
+			"stride_phase": 0.92592594599483,
+			"world_position": [
+				7.45165157318115,
+				0.000879826315212995,
+				-4.75
+			]
+		},
+		"2": {
+			"foot_contacts": [
+				54.0,
+				0.0,
+				1.0,
+				0.0
+			],
+			"stride_phase": 0.169753090099052,
+			"world_position": [
+				8.34998989105225,
+				0.000133040535729378,
+				-4.75
+			]
+		},
+		"3": {
+			"foot_contacts": [
+				62.0,
+				0.0,
+				1.0,
+				0.0
+			],
+			"stride_phase": 0.262345684698535,
+			"world_position": [
+				8.23998928070068,
+				0.000132992805447429,
+				-4.75
+			]
+		},
+		"4": {
+			"foot_contacts": [
+				65.0,
+				0.0,
+				1.0,
+				0.0
+			],
+			"stride_phase": 0.339506180198104,
+			"world_position": [
+				8.14832210540771,
+				0.000879748316947371,
+				-4.75
+			]
+		},
+		"5": {
+			"foot_contacts": [
+				41.0,
+				74.0,
+				0.25,
+				1.0
+			],
+			"stride_phase": 0.416666675697673,
+			"world_position": [
+				8.05665493011475,
+				0.000133032095618546,
+				-4.75
+			]
+		},
+		"6": {
+			"foot_contacts": [
+				43.0,
+				79.0,
+				1.0,
+				1.0
+			],
+			"stride_phase": 0.509259270297156,
+			"world_position": [
+				7.94665431976318,
+				0.00013307953486219,
+				-4.75
+			]
+		},
+		"7": {
+			"foot_contacts": [
+				42.0,
+				82.0,
+				1.0,
+				0.300000011920929
+			],
+			"stride_phase": 0.586419765796726,
+			"world_position": [
+				7.85498714447021,
+				0.000879882893059403,
+				-4.75
+			]
+		},
+		"8": {
+			"foot_contacts": [
+				53.0,
+				0.0,
+				1.0,
+				0.0
+			],
+			"stride_phase": 0.679012360396209,
+			"world_position": [
+				7.74498653411865,
+				0.000879810773767531,
+				-4.75
+			]
+		},
+		"9": {
+			"foot_contacts": [
+				62.0,
+				0.0,
+				1.0,
+				0.0
+			],
+			"stride_phase": 0.756172855895778,
+			"world_position": [
+				7.65331935882568,
+				0.000133070920128375,
+				-4.75
+			]
+		}
+	},
+	"contact_sheet": "res://docs/art/experiments/room1_style_unify_sample_v1/evidence/gait_cycle/walk_contact_sheet_3x.png",
+	"cycle_metres": 1.188,
+	"frames": 12,
+	"scene": "res://scenes/dev/room1_style_unify_sample_v1.tscn",
+	"style_sample_enabled": true,
+	"walk_speed_mps": 1.1
+}

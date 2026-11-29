@@ -82,14 +82,18 @@ func _build_colliders() -> void:
 		body.add_child(collision)
 		pod_bodies.append(body)
 
+func _movement_speed() -> float:
+	return 2.0
+
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint() or not physics_ready:
 		return
 	var direction := test_input if test_mode else Vector2(float(Input.is_physical_key_pressed(KEY_D) or Input.is_physical_key_pressed(KEY_RIGHT)) - float(Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT)), float(Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN)) - float(Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP)))
 	direction = direction.limit_length()
 	var acceleration := 10.0 if direction.length_squared() > 0.0 else 14.0
-	player.velocity.x = move_toward(player.velocity.x, direction.x * 2.0, acceleration * delta)
-	player.velocity.z = move_toward(player.velocity.z, direction.y * 2.0, acceleration * delta)
+	var target_velocity := direction * _movement_speed()
+	player.velocity.x = move_toward(player.velocity.x, target_velocity.x, acceleration * delta)
+	player.velocity.z = move_toward(player.velocity.z, target_velocity.y, acceleration * delta)
 	player.velocity.y = -0.1 if player.is_on_floor() else player.velocity.y - 9.8 * delta
 	player.move_and_slide()
 	previous_contacts.clear()

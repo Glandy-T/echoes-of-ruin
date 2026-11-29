@@ -1,0 +1,45 @@
+{
+	"atlas_resample": "176px/3.2m source nearest-upscaled into frozen 256px atlas rectangles; retained source pixels appear as 1-or-2 atlas texel runs",
+	"building_inputs": {
+		"floor": "res://docs/art/experiments/room1_style_unify_sample_v1/final/floor.png",
+		"lid": "res://docs/art/experiments/room1_style_unify_sample_v1/final/lid.png",
+		"shell_end": "res://docs/art/experiments/room1_style_unify_sample_v1/final/shell_end.png",
+		"shell_side": "res://docs/art/experiments/room1_style_unify_sample_v1/final/shell_side.png",
+		"wall": "res://docs/art/experiments/room1_style_unify_sample_v1/final/wall.png"
+	},
+	"enabled": false,
+	"final_texture_sha256": {
+		"floor.png": "3097aa1d9e737e5a5c90cfd8df0fefd63f9283662a04615056d4a9ddf5b166a3",
+		"lid.png": "56320a695ca096e4e9ae8be7607a99b169bfe7af6dad8418938ee70eb2a28594",
+		"shell_end.png": "37cde9c0955542b03f7388dbb04ac033dd19d9bf2636ee57cc1839b7f72bbabd",
+		"shell_side.png": "421814008763d9d2d555e8b940e58198cb7db768fab5df26276231163df57a01",
+		"wall.png": "e5f32fb93cdf49f6009e62fc62ddfc2050f578f2d9156a485d5014b207e2dbab"
+	},
+	"floor_world_rect": [
+		7.175,
+		10.375,
+		-6.35,
+		-3.15
+	],
+	"hero": {
+		"run_cycle_seconds": 0.6336,
+		"run_fps": 12.6262626262626,
+		"run_frames": 8,
+		"run_metres_per_frame": 0.198,
+		"run_speed_mps": 2.5,
+		"walk_cycle_metres": 1.188,
+		"walk_cycle_seconds": 1.08,
+		"walk_fps": 11.1111111111111,
+		"walk_frames": 12,
+		"walk_metres_per_frame": 0.099,
+		"walk_speed_mps": 1.1,
+		"walk_step_metres": 0.594
+	},
+	"p15_bindings": 3,
+	"patched_receiver_maps": 4,
+	"toggle": "U",
+	"wall_world_pair": [
+		5.5875,
+		8.7875
+	]
+}
