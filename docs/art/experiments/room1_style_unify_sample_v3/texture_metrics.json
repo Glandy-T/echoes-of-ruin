@@ -1,0 +1,35 @@
+{
+  "wall": {
+    "size": [
+      176,
+      187
+    ],
+    "layers": [
+      "Panel fields",
+      "Panel joints and one-pixel bevels",
+      "Service covers",
+      "Recessed light and divided lens",
+      "Metal skirting"
+    ],
+    "colours": 12,
+    "palette_shift": -2,
+    "frozen_mean_Yprime": 190.102,
+    "final_mean_Yprime": 190.524
+  },
+  "floor": {
+    "size": [
+      176,
+      176
+    ],
+    "layers": [
+      "Antistatic slabs",
+      "Expansion joints and bevels",
+      "Maintenance channel",
+      "Flush access hatch"
+    ],
+    "colours": 7,
+    "palette_shift": 0,
+    "frozen_mean_Yprime": 97.349,
+    "final_mean_Yprime": 97.458
+  }
+}

@@ -1,0 +1,58 @@
+{
+	"keys": {
+		"U_back_to_sample": true,
+		"U_to_frozen": true,
+		"V_cycle_from_v1": [
+			1,
+			2,
+			0
+		],
+		"initial_variant_is_v3": true,
+		"variant_after_U": 1
+	},
+	"stills": {
+		"v1": {
+			"contact_shadow_visible": true,
+			"lighting_modes": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			"variant": 0
+		},
+		"v2": {
+			"contact_shadow_visible": true,
+			"lighting_modes": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			"variant": 1
+		},
+		"v3": {
+			"contact_shadow_visible": true,
+			"lighting_modes": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			"variant": 2
+		}
+	},
+	"verification": {
+		"U_matches_historic_frozen": true,
+		"v2_soft_matches_historic": true
+	}
+}

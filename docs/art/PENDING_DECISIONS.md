@@ -27,7 +27,7 @@
 
 ## 确认队列（按顺序，一次一项）
 
-- **当前审图 · Room 1 墙地与静态光 v2**：[柔光／静态七阶／七阶＋轻 Bayer，含同步行走](experiments/room1_style_unify_sample_v2/preview.html)。主角融光、双脚接触影和 P15 贴图沿用 v1。这次只选代表小样的墙地画法与受光；[旧动态分阶对照](experiments/room1_light_steps_v1/preview.html)留作海浪影的修前记录。
+- **当前审图 · Room 1 墙地模块 v3**：[同光三版材质对照](experiments/room1_style_unify_sample_v3/preview.html)。光照已选 v2 档 1 柔光＋双脚接触影，P15 与主角沿用 v1。本项只确认墙地新模块画法；[v2 三种光照留档](experiments/room1_style_unify_sample_v2/preview.html)。
 
 - 11/25 · **Room 1 后墙块面对照（冻结例外待裁决）**：Room 1 已于 11/17 冻结；本轮为评估新 2D 像素主角与 r24 墙面的风格协调度，临时用 PixelLab Edit Image 重画门旁两块墙板（种子 990938980，界面标价 10 generations），整合版主角试玩按 U 切换。[游戏原尺寸对照](experiments/room1_rear_wall_coarse_preview/pixellab_compare.png) —— 请先裁决**维持 11/17 冻结**还是**局部解冻调整**。
 
