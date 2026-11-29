@@ -1,0 +1,11 @@
+{
+  "version": "direction_d_v2",
+  "perimeter_m": 59.36000000000001,
+  "loop": "rear +x, right +z, front -x, left -z",
+  "source": "../bake/build_lamp_profile.py",
+  "range": [
+    0.35,
+    1.0
+  ],
+  "formula": "residual_scale imported from bake/build_lamp_profile.py"
+}

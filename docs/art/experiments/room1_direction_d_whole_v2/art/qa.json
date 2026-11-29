@@ -1,0 +1,79 @@
+{
+  "p15_pixels_exact": {
+    "lid": true,
+    "shell_side": true,
+    "shell_end": true
+  },
+  "variant_unique_rgb_hashes": {
+    "lid": 3,
+    "shell_side": 3,
+    "shell_end": 3
+  },
+  "numbered_pods": 20,
+  "wall_master_exports_match": {
+    "front": true,
+    "rear": true,
+    "left": true,
+    "right": true
+  },
+  "age_master_exports_match": {
+    "floor": true,
+    "door_front": true
+  },
+  "p12_master_exports_match": {
+    "P12_lid_interior": true,
+    "P12_lid_backing": true,
+    "P12_lid_window_frame": true,
+    "P12_lid_window_seal": true
+  },
+  "structural_age_pixels": {
+    "wall_front": 322,
+    "wall_rear": 367,
+    "wall_left": 274,
+    "wall_right": 274,
+    "floor": 11646,
+    "door_front": 91
+  },
+  "v1_changed_rgb_pixels": {
+    "wall_front.png": 13918,
+    "wall_rear.png": 13963,
+    "wall_left.png": 6286,
+    "wall_right.png": 6286,
+    "floor.png": 11646,
+    "door_front.png": 91
+  },
+  "lamp_core_readback": [
+    {
+      "wall": "front",
+      "core_texels": 11330,
+      "red_min": 97,
+      "red_max": 132,
+      "first": 129,
+      "last": 132
+    },
+    {
+      "wall": "rear",
+      "core_texels": 11330,
+      "red_min": 143,
+      "red_max": 219,
+      "first": 151,
+      "last": 150
+    },
+    {
+      "wall": "left",
+      "core_texels": 5010,
+      "red_min": 129,
+      "red_max": 151,
+      "first": 129,
+      "last": 151
+    },
+    {
+      "wall": "right",
+      "core_texels": 5010,
+      "red_min": 132,
+      "red_max": 151,
+      "first": 132,
+      "last": 150
+    }
+  ]
+}

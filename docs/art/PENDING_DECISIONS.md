@@ -27,7 +27,7 @@
 
 ## 确认队列（按顺序，一次一项）
 
-- **当前审图 · 方向 D 整室**：11/29 用户已确认全游戏视觉方向为约 55 px/m 洁净工业像素表面、物理灯槽的静态分阶光与融光的 L2 精灵。此前 v3 墙地小样收口。本轮独立审查全室四墙、地坪、20 舱与主门的实际呈现。[方向 D 整室审图](experiments/room1_direction_d_whole_v1/preview.html) · [v3 材质对照留档](experiments/room1_style_unify_sample_v3/preview.html)。
+- **当前审图 · 方向 D 整室**：11/29 用户已确认全游戏视觉方向为约 55 px/m 洁净工业像素表面、物理灯槽的静态分阶光与融光的 L2 精灵。此前 v3 墙地小样收口。本轮独立审查全室四墙、地坪、20 舱与主门的实际呈现。[当前 v2 连续灯槽、结构做旧与人物可读性审图](experiments/room1_direction_d_whole_v2/preview.html) · [v1 整室基线](experiments/room1_direction_d_whole_v1/preview.html) · [v3 材质对照留档](experiments/room1_style_unify_sample_v3/preview.html)。
 
 容易定的放前面，先把积压清掉；镜头最难，放后面单独慢慢看。
 

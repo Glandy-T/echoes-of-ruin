@@ -1,0 +1,56 @@
+{
+  "head_region": [
+    604,
+    263,
+    670,
+    314
+  ],
+  "head_masked_luma": {
+    "v1": 30.76,
+    "v2": 42.71
+  },
+  "walk_light_first": 0.431302120864096,
+  "walk_light_last": 0.404387560348783,
+  "walk_largest_step": 0.005597234375711024,
+  "all_static_pixels_exact": true,
+  "wall_body": {
+    "rear": {
+      "min_clean_interior": 1.0,
+      "changed_wall_body_texels": 105
+    },
+    "right": {
+      "min_clean_interior": 1.0,
+      "changed_wall_body_texels": 27
+    },
+    "front": {
+      "min_clean_interior": 1.0,
+      "changed_wall_body_texels": 64
+    },
+    "left": {
+      "min_clean_interior": 1.0,
+      "changed_wall_body_texels": 48
+    }
+  },
+  "lens": {
+    "rear": {
+      "min": 143,
+      "max": 219,
+      "profile_error": 0
+    },
+    "right": {
+      "min": 132,
+      "max": 151,
+      "profile_error": 0
+    },
+    "front": {
+      "min": 97,
+      "max": 132,
+      "profile_error": 0
+    },
+    "left": {
+      "min": 129,
+      "max": 151,
+      "profile_error": 0
+    }
+  }
+}
