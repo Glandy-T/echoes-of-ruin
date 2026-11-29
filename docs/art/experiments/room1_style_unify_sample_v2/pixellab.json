@@ -1,0 +1,26 @@
+{
+  "service": "PixelLab web / Edit Image Pro",
+  "used_before": 440,
+  "used_after": 460,
+  "period_allowance": 2000,
+  "charged_generations": 20,
+  "max_colours": 32,
+  "remove_background": false,
+  "inputs": "Byte copies of the project's accepted v1 final wall and floor. No external reference uploaded.",
+  "jobs": [
+    {
+      "input": "input/wall.png",
+      "raw": "raw/wall.png",
+      "original_download": "pixellab-Wall-v2--Preserve-the-exact-do-1795922871783.png",
+      "displayed_cost": 10,
+      "prompt": "Wall v2. Preserve the exact double-panel layout, kickplate and inset top lamp strip. Define its dark lips and segmented lens. Add one fine horizontal service joint across the lower third. Matte ivory mineral ceramic in five distinct cool grey-green values: broad interlocking stepped clusters on panel faces, small edge deposits, two faint condensation trails. Clean industrial pixel art. Keep original brightness. No gradient, spray, mould or black blobs."
+    },
+    {
+      "input": "input/floor.png",
+      "raw": "raw/floor.png",
+      "original_download": "pixellab-Floor-v2--Flat-overhead-matte--1795922897237.png",
+      "displayed_cost": 10,
+      "prompt": "Floor v2. Flat overhead matte slate-blue industrial flooring, same base brightness. Four or five distinct blue-grey values form broad irregular interlocking pixel clusters across the field. Keep the quiet expansion joint and horizontal maintenance channel, slightly stronger two-pixel-width dark groove with a subtle lip. Continuous clean mineral surface. No tile grid, warning stripes, dirt spray, gradients, cast shadows or objects."
+    }
+  ]
+}
