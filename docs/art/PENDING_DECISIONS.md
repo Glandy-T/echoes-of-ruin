@@ -27,7 +27,7 @@
 
 ## 确认队列（按顺序，一次一项）
 
-- **当前审图 · 11/29 · Room 1 统一画风小样**：[门旁双墙板、中通道、P15 与主角的同机位对比](experiments/room1_style_unify_sample_v1/preview.html)。本次挑选的是四者同框的效果。是否把约 55 px/m 与干净工业块面推广到其他表面，等审图后确定。
+- **当前审图 · Room 1 纹素分阶光**：[A 连续光／B 五阶／C 七阶](experiments/room1_light_steps_v1/preview.html)。[上一轮](experiments/room1_style_unify_sample_v1/preview.html)的 P15 贴图和主角融光已认可。本轮只比较小样墙、地、舱的受光与行走时的稳定性，整室推广另定。
 
 - 11/25 · **Room 1 后墙块面对照（冻结例外待裁决）**：Room 1 已于 11/17 冻结；本轮为评估新 2D 像素主角与 r24 墙面的风格协调度，临时用 PixelLab Edit Image 重画门旁两块墙板（种子 990938980，界面标价 10 generations），整合版主角试玩按 U 切换。[游戏原尺寸对照](experiments/room1_rear_wall_coarse_preview/pixellab_compare.png) —— 请先裁决**维持 11/17 冻结**还是**局部解冻调整**。
 

@@ -11,6 +11,12 @@ const FLOOR := ROOT + "final/floor.png"
 const LID := ROOT + "final/lid.png"
 const SIDE := ROOT + "final/shell_side.png"
 const END := ROOT + "final/shell_end.png"
+const SURFACE_GRADE_SHADER := preload("res://scripts/dev/room1_style_unify_surface_grade_v1.gdshader")
+const POD_GRADE_SHADER := preload("res://scripts/dev/room1_style_unify_pod_grade_v1.gdshader")
+const GRADE_LABELS := ["A 连续烘焙光", "B 5阶纹素分阶", "C 7阶纹素分阶"]
+const GRADE_STEPS := [0, 5, 7]
+const SURFACE_UNIFORMS := ["color_map", "emission_map", "strip_irradiance", "strip_irradiance_open", "room_pose_blend", "wall_structure_map", "floor_structure_map", "full_wall_left_map", "full_wall_right_map", "full_wall_front_map", "full_wall_rear_map", "full_floor_aged_map", "full_floor_leaks_map", "base_color", "has_emission_map", "uniform_strip_emission", "diffuser_radiance_scale", "strip_surface_energy", "baked_energy", "actor_feet", "actor_shadow_enabled", "capsule_a", "capsule_b", "structure_kind", "structure_enabled", "base_color_preview", "full_surface_mode", "full_surface_kind"]
+const POD_UNIFORMS := ["color_map", "closed_irradiance", "open_irradiance", "base_color", "baked_energy", "has_baked_maps", "pose_blend", "tube_powered", "tube_flux", "receive_tubes", "chamber_from_world", "actor_feet", "actor_shadow_enabled", "capsule_a", "capsule_b"]
 
 var style_building_enabled := false
 var style_ready := false
@@ -18,6 +24,8 @@ var style_mesh_snapshots: Array[Dictionary] = []
 var p15_snapshots: Array[Dictionary] = []
 var style_assets: Dictionary = {}
 var capture_camera_lock := false
+var light_grade := 0
+var grade_materials: Array[Dictionary] = []
 
 func _ready() -> void:
 	# The trial is playable without command-line flags and starts in the exact
@@ -43,8 +51,10 @@ func _build_style_unify_trial() -> void:
 	# reuses the frozen r24/r26 shader, UV2 irradiance, and sampler budget.
 	_capture_and_patch_full_maps()
 	_capture_p15()
+	_capture_grade_materials()
 	style_ready = not style_mesh_snapshots.is_empty() and not p15_snapshots.is_empty()
-	set_style_unify_sample(false)
+	# v2 opens directly on A: the current v1 sample with continuous lighting.
+	set_style_unify_sample(true)
 	# Enter at the common review station; no intro/door interaction is required.
 	corridor_view = false
 	teleport_player(Vector3(8.25, 0.05, -4.75))
@@ -105,6 +115,42 @@ func _capture_p15() -> void:
 		p15_snapshots.append({"role": role, "material": material, "color_map": material.get_shader_parameter("color_map")})
 	assert(p15_snapshots.size() == 3, "P15 must expose lid, shell side and end maps")
 
+func _capture_grade_materials() -> void:
+	var known := {}
+	for item: Dictionary in style_mesh_snapshots:
+		_capture_grade_material(item.material as ShaderMaterial, SURFACE_UNIFORMS, SURFACE_GRADE_SHADER, known)
+	for item: Dictionary in p15_snapshots:
+		_capture_grade_material(item.material as ShaderMaterial, POD_UNIFORMS, POD_GRADE_SHADER, known)
+
+func _capture_grade_material(material: ShaderMaterial, uniforms: Array, review_shader: Shader, known: Dictionary) -> void:
+	if material == null or known.has(material.get_instance_id()):
+		return
+	known[material.get_instance_id()] = true
+	var values := {}
+	for parameter: String in uniforms:
+		values[parameter] = material.get_shader_parameter(parameter)
+	grade_materials.append({"material": material, "original_shader": material.shader, "review_shader": review_shader, "values": values})
+
+## 0=A exact v1 baseline, 1=B five bands, 2=C seven bands.
+## Public so evidence capture can lock a named grade without keyboard input.
+func set_light_grade(index: int) -> void:
+	light_grade = clampi(index, 0, 2)
+	for item: Dictionary in grade_materials:
+		var material := item.material as ShaderMaterial
+		var use_grade := style_building_enabled and light_grade > 0
+		# Style texture swaps and the moving actor/capsule values occur after the
+		# startup snapshot. Preserve the material's current compatible values when
+		# changing shader instead of replaying frozen startup values.
+		var current_values := {}
+		for parameter in (item.values as Dictionary):
+			current_values[parameter] = material.get_shader_parameter(str(parameter))
+		material.shader = item.review_shader if use_grade else item.original_shader
+		for parameter in current_values:
+			material.set_shader_parameter(str(parameter), current_values[parameter])
+		if use_grade:
+			material.set_shader_parameter("grade_steps", GRADE_STEPS[light_grade])
+	_update_info()
+
 func set_style_unify_sample(enabled: bool) -> void:
 	if not style_ready and enabled:
 		return
@@ -120,7 +166,8 @@ func set_style_unify_sample(enabled: bool) -> void:
 				"shell_side": texture = style_assets[SIDE]
 				"shell_end": texture = style_assets[END]
 		(item.material as ShaderMaterial).set_shader_parameter("color_map", texture)
-	get_window().title = "Room 1 · %s  |  U 切换对照   WASD 移动   Shift 小跑" % ("统一画风小样" if enabled else "原版")
+	set_light_grade(light_grade)
+	get_window().title = "Room 1 · %s  |  U 对照  V 光照档位  WASD移动  Shift小跑" % ("统一画风小样 " + GRADE_LABELS[light_grade] if enabled else "原版")
 	_update_info()
 
 func style_unify_trial_report() -> Dictionary:
@@ -129,12 +176,16 @@ func style_unify_trial_report() -> Dictionary:
 		hashes[path.get_file()] = FileAccess.get_sha256(path)
 	return {
 		"toggle": "U",
+		"grade_toggle": "V",
+		"light_grade": light_grade,
+		"light_grade_label": GRADE_LABELS[light_grade],
 		"enabled": style_building_enabled,
 		"wall_world_pair": [5.5875, 8.7875],
 		"floor_world_rect": [7.175, 10.375, -6.35, -3.15],
 		"building_inputs": {"wall": WALL, "floor": FLOOR, "lid": LID, "shell_side": SIDE, "shell_end": END},
 		"final_texture_sha256": hashes,
 		"p15_bindings": p15_snapshots.size(),
+		"grade_material_bindings": grade_materials.size(),
 		"patched_receiver_maps": style_mesh_snapshots.size(),
 		"atlas_resample": "176px/3.2m source nearest-upscaled into frozen 256px atlas rectangles; retained source pixels appear as 1-or-2 atlas texel runs",
 		"hero": style_unify_motion_report(),
@@ -157,13 +208,21 @@ func update_follow_camera() -> void:
 
 func _update_info() -> void:
 	if info:
-		info.text = "Room 1 画风统一小样 v1\nU：原版 / 新标准三件套＋主角融光  ·  WASD移动  ·  Shift小跑\n当前：" + ("新标准（墙板＋地坪＋P15）" if style_building_enabled else "原版基线")
+		info.text = "Room 1 画风统一小样 v1\nU：原版 / 新标准三件套＋主角融光  ·  V：A/B/C 光照  ·  WASD移动  ·  Shift小跑\n当前：" + (("新标准（墙板＋地坪＋P15） · " + GRADE_LABELS[light_grade]) if style_building_enabled else "原版基线")
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_U:
 		if review_ui and review_ui.is_modal_open():
 			return
 		set_style_unify_sample(not style_building_enabled)
+		get_viewport().set_input_as_handled()
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_V:
+		if review_ui and review_ui.is_modal_open():
+			return
+		if style_building_enabled:
+			set_light_grade((light_grade + 1) % 3)
+			get_window().title = "Room 1 · 统一画风小样 " + GRADE_LABELS[light_grade] + "  |  U 对照  V 光照档位"
 		get_viewport().set_input_as_handled()
 		return
 	super._unhandled_key_input(event)
