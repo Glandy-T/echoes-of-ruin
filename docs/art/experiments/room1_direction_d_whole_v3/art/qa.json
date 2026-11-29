@@ -1,0 +1,365 @@
+{
+  "density_px_per_m": 37,
+  "pixel_lab_generations": 0,
+  "reference_uploaded": false,
+  "soft_black": [
+    20,
+    29,
+    33
+  ],
+  "masters": {
+    "wall_front.aseprite": true,
+    "wall_rear.aseprite": true,
+    "wall_left.aseprite": true,
+    "wall_right.aseprite": true,
+    "floor.aseprite": true,
+    "door_front.aseprite": true,
+    "P12_lid_backing.aseprite": true,
+    "P12_lid_interior.aseprite": true,
+    "P12_lid_window_frame.aseprite": true,
+    "P12_lid_window_seal.aseprite": true,
+    "variant_a_lid.aseprite": true,
+    "variant_a_shell_side.aseprite": true,
+    "variant_a_shell_end.aseprite": true,
+    "variant_b_lid.aseprite": true,
+    "variant_b_shell_side.aseprite": true,
+    "variant_b_shell_end.aseprite": true,
+    "variant_c_lid.aseprite": true,
+    "variant_c_shell_side.aseprite": true,
+    "variant_c_shell_end.aseprite": true
+  },
+  "sizes": {
+    "door_front.png": [
+      52,
+      85
+    ],
+    "floor.png": [
+      762,
+      337
+    ],
+    "P12_lid_backing.png": [
+      73,
+      37
+    ],
+    "P12_lid_interior.png": [
+      54,
+      108
+    ],
+    "P12_lid_window_frame.png": [
+      73,
+      37
+    ],
+    "P12_lid_window_seal.png": [
+      73,
+      37
+    ],
+    "variant_a_lid.png": [
+      43,
+      85
+    ],
+    "variant_a_shell_end.png": [
+      43,
+      26
+    ],
+    "variant_a_shell_side.png": [
+      85,
+      26
+    ],
+    "variant_b_lid.png": [
+      43,
+      85
+    ],
+    "variant_b_shell_end.png": [
+      43,
+      26
+    ],
+    "variant_b_shell_side.png": [
+      85,
+      26
+    ],
+    "variant_c_lid.png": [
+      43,
+      85
+    ],
+    "variant_c_shell_end.png": [
+      43,
+      26
+    ],
+    "variant_c_shell_side.png": [
+      85,
+      26
+    ],
+    "wall_front.png": [
+      762,
+      126
+    ],
+    "wall_front_emission.png": [
+      762,
+      126
+    ],
+    "wall_left.png": [
+      337,
+      126
+    ],
+    "wall_left_emission.png": [
+      337,
+      126
+    ],
+    "wall_rear.png": [
+      762,
+      126
+    ],
+    "wall_rear_emission.png": [
+      762,
+      126
+    ],
+    "wall_right.png": [
+      337,
+      126
+    ],
+    "wall_right_emission.png": [
+      337,
+      126
+    ],
+    "pods/P01_lid.png": [
+      43,
+      85
+    ],
+    "pods/P01_shell_end.png": [
+      43,
+      26
+    ],
+    "pods/P01_shell_side.png": [
+      85,
+      26
+    ],
+    "pods/P02_lid.png": [
+      43,
+      85
+    ],
+    "pods/P02_shell_end.png": [
+      43,
+      26
+    ],
+    "pods/P02_shell_side.png": [
+      85,
+      26
+    ],
+    "pods/P03_lid.png": [
+      43,
+      85
+    ],
+    "pods/P03_shell_end.png": [
+      43,
+      26
+    ],
+    "pods/P03_shell_side.png": [
+      85,
+      26
+    ],
+    "pods/P04_lid.png": [
+      43,
+      85
+    ],
+    "pods/P04_shell_end.png": [
+      43,
+      26
+    ],
+    "pods/P04_shell_side.png": [
+      85,
+      26
+    ],
+    "pods/P05_lid.png": [
+      43,
+      85
+    ],
+    "pods/P05_shell_end.png": [
+      43,
+      26
+    ],
+    "pods/P05_shell_side.png": [
+      85,
+      26
+    ],
+    "pods/P06_lid.png": [
+      43,
+      85
+    ],
+    "pods/P06_shell_end.png": [
+      43,
+      26
+    ],
+    "pods/P06_shell_side.png": [
+      85,
+      26
+    ],
+    "pods/P07_lid.png": [
+      43,
+      85
+    ],
+    "pods/P07_shell_end.png": [
+      43,
+      26
+    ],
+    "pods/P07_shell_side.png": [
+      85,
+      26
+    ],
+    "pods/P08_lid.png": [
+      43,
+      85
+    ],
+    "pods/P08_shell_end.png": [
+      43,
+      26
+    ],
+    "pods/P08_shell_side.png": [
+      85,
+      26
+    ],
+    "pods/P09_lid.png": [
+      43,
+      85
+    ],
+    "pods/P09_shell_end.png": [
+      43,
+      26
+    ],
+    "pods/P09_shell_side.png": [
+      85,
+      26
+    ],
+    "pods/P10_lid.png": [
+      43,
+      85
+    ],
+    "pods/P10_shell_end.png": [
+      43,
+      26
+    ],
+    "pods/P10_shell_side.png": [
+      85,
+      26
+    ],
+    "pods/P11_lid.png": [
+      43,
+      85
+    ],
+    "pods/P11_shell_end.png": [
+      43,
+      26
+    ],
+    "pods/P11_shell_side.png": [
+      85,
+      26
+    ],
+    "pods/P12_lid.png": [
+      43,
+      85
+    ],
+    "pods/P12_shell_end.png": [
+      43,
+      26
+    ],
+    "pods/P12_shell_side.png": [
+      85,
+      26
+    ],
+    "pods/P13_lid.png": [
+      43,
+      85
+    ],
+    "pods/P13_shell_end.png": [
+      43,
+      26
+    ],
+    "pods/P13_shell_side.png": [
+      85,
+      26
+    ],
+    "pods/P14_lid.png": [
+      43,
+      85
+    ],
+    "pods/P14_shell_end.png": [
+      43,
+      26
+    ],
+    "pods/P14_shell_side.png": [
+      85,
+      26
+    ],
+    "pods/P15_lid.png": [
+      43,
+      85
+    ],
+    "pods/P15_shell_end.png": [
+      43,
+      26
+    ],
+    "pods/P15_shell_side.png": [
+      85,
+      26
+    ],
+    "pods/P16_lid.png": [
+      43,
+      85
+    ],
+    "pods/P16_shell_end.png": [
+      43,
+      26
+    ],
+    "pods/P16_shell_side.png": [
+      85,
+      26
+    ],
+    "pods/P17_lid.png": [
+      43,
+      85
+    ],
+    "pods/P17_shell_end.png": [
+      43,
+      26
+    ],
+    "pods/P17_shell_side.png": [
+      85,
+      26
+    ],
+    "pods/P18_lid.png": [
+      43,
+      85
+    ],
+    "pods/P18_shell_end.png": [
+      43,
+      26
+    ],
+    "pods/P18_shell_side.png": [
+      85,
+      26
+    ],
+    "pods/P19_lid.png": [
+      43,
+      85
+    ],
+    "pods/P19_shell_end.png": [
+      43,
+      26
+    ],
+    "pods/P19_shell_side.png": [
+      85,
+      26
+    ],
+    "pods/P20_lid.png": [
+      43,
+      85
+    ],
+    "pods/P20_shell_end.png": [
+      43,
+      26
+    ],
+    "pods/P20_shell_side.png": [
+      85,
+      26
+    ]
+  }
+}

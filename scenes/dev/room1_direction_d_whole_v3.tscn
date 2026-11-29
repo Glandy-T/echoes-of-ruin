@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/dev/room1_door_light_recess_b1.tscn" id="1_base"]
+[ext_resource type="Script" path="res://docs/art/experiments/room1_direction_d_whole_v3/runtime/review.gd" id="2_review"]
+[ext_resource type="Script" path="res://docs/art/experiments/room1_direction_d_whole_v3/runtime/viewport.gd" id="3_viewport"]
+
+[node name="Room1DirectionDWholeV3" instance=ExtResource("1_base")]
+script = ExtResource("2_review")
+
+[node name="PixelPresentation" type="Node" parent="."]
+script = ExtResource("3_viewport")

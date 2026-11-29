@@ -1,0 +1,51 @@
+{
+  "center_nonuniform_2x2_fraction": 0.0,
+  "hero_body_bbox_px": [
+    600,
+    248,
+    670,
+    496
+  ],
+  "hero_height_at_360": 124.0,
+  "frozen_pixel_matches": {
+    "center": true,
+    "p12": true,
+    "p17": true,
+    "pass": true
+  },
+  "occlusion": {
+    "P05": {
+      "full": 10416,
+      "visible": 7516,
+      "occluded": 2900
+    },
+    "P06": {
+      "full": 10056,
+      "visible": 7192,
+      "occluded": 2864
+    },
+    "P07": {
+      "full": 10216,
+      "visible": 7352,
+      "occluded": 2864
+    },
+    "P08": {
+      "full": 10460,
+      "visible": 7516,
+      "occluded": 2944
+    },
+    "P09": {
+      "full": 10268,
+      "visible": 7404,
+      "occluded": 2864
+    },
+    "P10": {
+      "full": 10084,
+      "visible": 7220,
+      "occluded": 2864
+    }
+  },
+  "tracked_wall_luma_abs_mean_rgb_delta_per_10hz_frame": 0.3041,
+  "static_receivers_exact": true,
+  "v2_irradiance_checked": 50
+}
