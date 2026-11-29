@@ -12,7 +12,7 @@
 ## 本地文档审阅与视觉快照
 
 - 默认通过 Antigravity 直接读取当前项目的本地文档，供 Gemini 审阅。仅在用户明确需要共享文档镜像时运行 `scripts/sync_docs.py`。
-- 角色、动画、场景或 CAD 经确认阶段定稿时，将当前定稿图放入 [03_Visual_Snapshots](https://drive.google.com/drive/folders/1aebnFeoCSsIh-vp48djVtblei45TVZMP)。按主题用固定文件名更新原文件，并保留 Drive 文件 ID，例如 `protagonist_turnaround_latest.png`、`protagonist_walk_latest.gif`、`room1_view_latest.png`、`cryo_floor_cad_latest.png`。过程废稿与未确认候选留在项目内。
+- 角色、动画、场景和 CAD 定稿图保存在项目内。仅在用户明确要求上传 Drive 时，将指定的定稿图放入 [03_Visual_Snapshots](https://drive.google.com/drive/folders/1aebnFeoCSsIh-vp48djVtblei45TVZMP)。按主题用固定文件名更新原文件，并保留 Drive 文件 ID，例如 `protagonist_turnaround_latest.png`、`protagonist_walk_latest.gif`、`room1_view_latest.png`、`cryo_floor_cad_latest.png`。过程废稿与未确认候选留在项目内。
 - Gemini 作为只读审阅方；用户转述的审阅意见由本地工具对照原稿核查，并按用户确认的范围修改。
 
 ## 待定事项逐项确认（用户于2026-11-17要求）
