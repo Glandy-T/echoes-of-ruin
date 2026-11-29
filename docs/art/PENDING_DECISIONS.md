@@ -17,7 +17,7 @@
 | 主角路线 | **游戏内改用 2D 像素精灵（Sprite3D）**，R5 低模 3D 仅作离线定形与姿势参考（11/24 止损转轨）。Demo 期间旧占位纸片人将被新精灵替换。 | 11/24 |
 | 主角动画方向 | **走路和跑步分开**（按键跑步）。PixelLab 额度优先给主角，后面的游戏动画、开场动画和 PV 都靠同一条生产线；**不求保守，优先选更有机会出好效果的方案**。目标：走约 1.1 m/s、12 帧；跑约 2.5 m/s、8 帧（11/25 由 3.5 改）。90° 走、跑均已定档。生产线主试 Animate with skeleton，见简报附录 8。 | 11/25 |
 | 主角简化档位 | **L2**：约 6 头身，躯干四肢为简单体块，手为连指手套＋拇指，脚为整块，每种材质亮暗两色。L1（分指／解剖起伏在游戏尺寸成噪点）与 L3（头大、发型像头盔、偏童话）未采用。 | 11/17 |
-| 主角当前制作依据 | **新版 PROTAGONIST_REDESIGN_BRIEF（含附录 1–9）**：三视图（正面 B 暖白＋胸口小 P12、侧面 eye_v4、背面）、5 向站立静帧（0° 大小眼已修）、90° 走 12 帧与 90° 跑 8 帧均已定档；当前在审 **45° 待机呼吸 r5**，其余 4 方向走/跑待开工；阶段二换装仍为未批准提案。 | 11/25 |
+| 主角当前制作依据 | **新版 PROTAGONIST_REDESIGN_BRIEF（含附录 1–9）**：三视图（正面 B 暖白＋胸口小 P12、侧面 eye_v4、背面）、5 向站立静帧（0° 大小眼已修）、90° 走 12 帧与 90° 跑 8 帧均已定档；当前在审 **45° 静轮廓待机 A／B／C**，其余 4 方向走/跑待开工；阶段二换装仍为未批准提案。 | 11/25 |
 | **Room 1 整体冻结** | 墙 r24、地 r26、舱 r28、门面 r32、门灯 B、小窗暗玻璃；竖灯 1 像素移位保持现状。入口场景：`scenes/dev/room1_door_light_recess_b1.tscn`。 | 11/17 |
 | Room 1 门小窗 | **暗玻璃透光**：对准凹口 11×6 px，三级色阶 100/74/50%。 | 11/17 |
 | Room 1 门灯 | **方案 B**：灯芯 0.45、泛光 0.50、弱光晕 1.1。 | 11/17 |
@@ -27,11 +27,11 @@
 
 ## 确认队列（按顺序，一次一项）
 
-- **当前审图 · 方向 D 整室**：11/29 用户已确认全游戏视觉方向为约 55 px/m 洁净工业像素表面、物理灯槽的静态分阶光与融光的 L2 精灵。此前 v3 墙地小样收口。本轮独立审查全室四墙、地坪、20 舱与主门的实际呈现。[当前 v3 低分辨率视口、柔化场景与遮挡实测](experiments/room1_direction_d_whole_v3/preview.html) · [v2 连续灯槽、结构做旧与人物可读性审图](experiments/room1_direction_d_whole_v2/preview.html) · [v1 整室基线](experiments/room1_direction_d_whole_v1/preview.html) · [v3 材质对照留档](experiments/room1_style_unify_sample_v3/preview.html)。
+- **已认可 · 方向 D 整室 v3**：11/29 用户已确认全游戏视觉方向为约 55 px/m 洁净工业像素表面、物理灯槽的静态分阶光与融光的 L2 精灵。此前 v3 墙地小样收口。11/29 已认可 v3 整室，后续主角待机在其 640×360 视口内审图。[当前 v3 低分辨率视口、柔化场景与遮挡实测](experiments/room1_direction_d_whole_v3/preview.html) · [v2 连续灯槽、结构做旧与人物可读性审图](experiments/room1_direction_d_whole_v2/preview.html) · [v1 整室基线](experiments/room1_direction_d_whole_v1/preview.html) · [v3 材质对照留档](experiments/room1_style_unify_sample_v3/preview.html)。
 
 容易定的放前面，先把积压清掉；镜头最难，放后面单独慢慢看。
 
-**当前角色进展（2026-11-25 同步）：**主角已转入 2D 像素精灵管线，三视图、5 向站立静帧及 90° 走/跑均已定档；当前在审 **45° 主待机呼吸 r5**。原建筑队列及其他已确认结果保留。
+**当前角色进展（2026-11-25 同步）：**主角已转入 2D 像素精灵管线，三视图、5 向站立静帧及 90° 走/跑均已定档；45° 整像素胸肩呼吸已暂缓，当前在审 [A／B／C 静轮廓待机](experiments/protagonist_idle_45_calm_v1/preview.html)。原建筑队列及其他已确认结果保留。
 
 **历史侧面第二意见（11/17）：**[旧侧面诊断](PROTAGONIST_SIDE_VIEW_REVIEW.md)仅留失败分析。S1～S3已被新版Brief覆盖；第3节L1／L2／L3比较已完成并选L2，当前不继续旧侧面方案。
 
@@ -67,7 +67,7 @@
 | 角色已定档 | **五个方向站立静帧** | 0°、45°、90°、135°、180° 五个方向，按同一路线各重画一次（另外三个方向镜像）。重点看五张是不是同一个人。指令见[重设计简报](PROTAGONIST_REDESIGN_BRIEF.md)附录 6。 | 用户看五方向并排和 Room 1。 | ✅ 五向通过。135°、180° 用 [r1](experiments/protagonist_five_idle_r1/README.md)，45°、90° 用 [眼睑 r3](experiments/protagonist_five_idle_eyes_r3/README.md)，0° 用 [大小眼修正 eyes_r1](experiments/protagonist_front_eyes_r1/README.md)。 |
 | 角色已定档 | **主角表情** | 原定留到 3D 脸部贴图；11/24 主角改用精灵后，并入"五个方向站立静帧"一起做，以 B 正面的眼睛为准（简报附录 6 的一致性清单）。 | — | ✅ 站立帧眼神随五向定稿 |
 | 角色已定档 | **正面大小眼** | 11/24 晚用户看过 45°、90° 眼睑修正，觉得还行，但正面有点大小眼（B 原图本身左右眼就不完全对称，0° 重画沿用了）。实测：画面左眼 3+2 px，右眼 2+1 px；眉线与眼距对称。 | 只改像素，不重新生成。 | ✅ 11/25 用户选 **A**：把右眼补成和左眼一样大，共改 3 px。0° 现行帧＝[eyes_r1/final_0.png](experiments/protagonist_front_eyes_r1/README.md)。B 原图未改；r1 的 `final_0.aseprite` 待补修正图层（学校电脑没有 Aseprite）。 |
-| **角色当前项** | **45° 主待机 D · 两帧呼吸** | [1×／3× 循环、Room 1 实拍及逐像素核对](experiments/protagonist_idle_45_breath_r4/README.md) | 吸满为 D 原图，呼出删 y=38；重建误差 0 像素，手、下摆、腿、脚均与 D 一致。 | ⏳ 11/25 用户：r4"又是上半身上下动了"。头肩整块上下挪就是 bobbing。改成头不动、胸先鼓、肩随后抬的三态循环（静止 → 胸鼓 → 吸满 → 胸鼓），只改下巴以下、腋下以上这一段。见简报附录 9 的"呼吸 r4 的反馈"，顾问小样在 [advisor_head_still](experiments/protagonist_idle_45_breath_r3/advisor_head_still/)。用户又说"像浪一样涌上去"。改为待选三种方案：A 只眨眼、B 只抬肩头加眨眼、C 上一版，见[对照网页](experiments/protagonist_idle_45_breath_r3/advisor_blink/idle_options.html)。顾问倾向 A，等用户选。用户随后给了方向：胸腔扩张缩小、肩微动、双臂轻摆，头用眨眼和头发。顾问按此做了[胸腔小样](experiments/protagonist_idle_45_breath_r3/advisor_ribcage/ribcage.html)：胸两侧各宽 1 px、手臂被撑开 1 px、肩抬、发梢晚一拍，并随机眨眼。用户觉得"离人类很远"。顾问诊断出根本原因：只有整像素跳变、一大片像素同时跳、明暗衣褶冻住、节拍太规律。用户决定改用**差分**：先让 PixelLab 骨架动画（固定头部）一次生成 4 帧，挑 3 张来回播放，时长随机浮动，叠眨眼。见简报附录 9 的"改用差分做法"。 [r5 三种子原件、热图与 Room 1 审图](experiments/protagonist_idle_45_breath_r5/README.md)已完成。吸满帧头部相对呼完分别变化 4／6／1 px，均未通过零差异验收。用户反馈胸口扩张过强；已用第三组两张半吸原件做[轻幅实拍对照](experiments/protagonist_idle_45_breath_r5/seed_1031516476/room_original_quiet.gif)，完整三态仍待定。 |
+| **角色历史项（暂缓）** | **45° 主待机 D · 两帧呼吸** | [1×／3× 循环、Room 1 实拍及逐像素核对](experiments/protagonist_idle_45_breath_r4/README.md) | 吸满为 D 原图，呼出删 y=38；重建误差 0 像素，手、下摆、腿、脚均与 D 一致。 | ⏳ 11/25 用户：r4"又是上半身上下动了"。头肩整块上下挪就是 bobbing。改成头不动、胸先鼓、肩随后抬的三态循环（静止 → 胸鼓 → 吸满 → 胸鼓），只改下巴以下、腋下以上这一段。见简报附录 9 的"呼吸 r4 的反馈"，顾问小样在 [advisor_head_still](experiments/protagonist_idle_45_breath_r3/advisor_head_still/)。用户又说"像浪一样涌上去"。改为待选三种方案：A 只眨眼、B 只抬肩头加眨眼、C 上一版，见[对照网页](experiments/protagonist_idle_45_breath_r3/advisor_blink/idle_options.html)。顾问倾向 A，等用户选。用户随后给了方向：胸腔扩张缩小、肩微动、双臂轻摆，头用眨眼和头发。顾问按此做了[胸腔小样](experiments/protagonist_idle_45_breath_r3/advisor_ribcage/ribcage.html)：胸两侧各宽 1 px、手臂被撑开 1 px、肩抬、发梢晚一拍，并随机眨眼。用户觉得"离人类很远"。顾问诊断出根本原因：只有整像素跳变、一大片像素同时跳、明暗衣褶冻住、节拍太规律。用户决定改用**差分**：先让 PixelLab 骨架动画（固定头部）一次生成 4 帧，挑 3 张来回播放，时长随机浮动，叠眨眼。见简报附录 9 的"改用差分做法"。 [r5 三种子原件、热图与 Room 1 审图](experiments/protagonist_idle_45_breath_r5/README.md)已完成。吸满帧头部相对呼完分别变化 4／6／1 px，均未通过零差异验收。用户反馈胸口扩张过强；已用第三组两张半吸原件做[轻幅实拍对照](experiments/protagonist_idle_45_breath_r5/seed_1031516476/room_original_quiet.gif)，完整三态仍待定。 |
 | 角色已定档 | **90° 两步小跑八帧** | [最终循环](experiments/protagonist_run_side_r1/run8_skeleton_rotated/arm_visibility/depth_only/README.md)（be802df） | 2.5 m/s，每步 60 px，12.63 fps；绕髋前倾 9°、头回转 4°的骨架由 PixelLab 一次生成，远臂远腿按 run8 色阶压暗，头顶起伏与髋同步。 | ✅ 11/25 用户："跑步现在这样应该可以"。走跑累计 43/200 generations。经验：前倾要用骨架旋转后重新生成，不要在加工稿上手改，见简报附录 8。 |
 | 角色已定档 | **90° 两步走路十二帧** | [最终循环](experiments/protagonist_walk_side_r3/cycle12/arm_fix/pass_fix/walk_3x.gif) | 46／44 px，1.080 s，11.11 fps。 | ✅ 03、04、07、10 帧手臂修正后通过。走路共 9 generations。 |
 | 角色前轮 | **走路帧** | 五向站立通过后的下一步：按同一路线（3D 渲染→PixelLab 以 B 为参照重画→Aseprite），先做一个方向的几帧，看帧与帧之间会不会闪。 | 11/25 简报已写：[重设计简报](PROTAGONIST_REDESIGN_BRIEF.md)附录 7。建议先做 90° 侧面，8 帧，每秒 10～12 帧（按游戏 2 m/s 算），先验证不闪再铺开，额度上限 100。 | 11/25 已完成 [90° 接缝三帧双参照验证](experiments/protagonist_walk_side_r1/README.md)。侧面参照能改善 08→01 的头部一致性，固定头部并统一色板后 01→02 衣褶仍闪，已停。消耗 60/100，完整循环与其他方向未制作。顾问复查：闪烁一部分来自输入（误用带旧贴图的 walk.glb，简报已更正）；更根本的是逐帧 Edit Image 不认识"动画"。11/25 用户同意改试 PixelLab 动画工具：先 Animate with text（New）以 90° 站立帧为参考、8 帧，约 2 generations；不行再试 Animate with skeleton。见简报附录 7 修正。**11/25 r2 已交审**：[8 帧侧面循环与实机](experiments/protagonist_walk_side_r2/README.md)。文字动画 8 帧起步段未用，16 帧截得完整两步；步长 0.383/0.488 m，18.37 fps。衣色较稳，接缝仍有发梢跳动与约 4 原生像素脚漂。含 r1 共 66/100，待用户审图。顾问复查：外观稳了，怪感来自步态——小碎步配 2 m/s 只能推到 18 fps，两步不对称，抽帧间隔不均。11/25 用户决定走跑分开、额度优先主角、取更有上限的方案 → ⏳ 改为骨架动画生产线，先做 90° 走路 12 帧，再做 90° 跑步，本轮上限 200 generations，见简报附录 8。 |
@@ -87,7 +87,7 @@
 
 | 项目 | 状态 |
 |---|---|
-| 主角 2D 精灵与动画 | 5 向站立静帧、90° 走 12 帧、90° 跑 8 帧已定档；当前在审 45° 待机呼吸 `r5`；Room 1 精灵受光与脚底接触阴影试验（`room1_protagonist_light_trial`）本地未提交；0°/45°/135°/180° 走跑尚未制作，正式 F5 默认占位待替换。 |
+| 主角 2D 精灵与动画 | 5 向站立静帧、90° 走 12 帧、90° 跑 8 帧已定档；当前在审 45° 静轮廓待机 A／B／C；Room 1 精灵受光与脚底接触阴影试验（`room1_protagonist_light_trial`）本地未提交；0°/45°/135°/180° 走跑尚未制作，正式 F5 默认占位待替换。 |
 
 ## 还没有候选的制作（Demo 范围扩大后新增）
 
