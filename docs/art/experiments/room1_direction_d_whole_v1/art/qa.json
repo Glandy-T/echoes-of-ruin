@@ -1,0 +1,249 @@
+{
+  "p15_pixels_exact": {
+    "lid": true,
+    "shell_side": true,
+    "shell_end": true
+  },
+  "variant_unique_rgb_hashes": {
+    "lid": 3,
+    "shell_side": 3,
+    "shell_end": 3
+  },
+  "numbered_pods": 20,
+  "wall_master_exports_match": {
+    "front": true,
+    "rear": true,
+    "left": true,
+    "right": true
+  },
+  "lamp_core_readback": [
+    {
+      "wall": "front",
+      "segment": 0,
+      "core_texels": 870,
+      "red": 0
+    },
+    {
+      "wall": "front",
+      "segment": 1,
+      "core_texels": 670,
+      "red": 77
+    },
+    {
+      "wall": "front",
+      "segment": 2,
+      "core_texels": 520,
+      "red": 255
+    },
+    {
+      "wall": "front",
+      "segment": 3,
+      "core_texels": 870,
+      "red": 0
+    },
+    {
+      "wall": "front",
+      "segment": 4,
+      "core_texels": 870,
+      "red": 77
+    },
+    {
+      "wall": "front",
+      "segment": 5,
+      "core_texels": 870,
+      "red": 0
+    },
+    {
+      "wall": "front",
+      "segment": 6,
+      "core_texels": 870,
+      "red": 0
+    },
+    {
+      "wall": "front",
+      "segment": 7,
+      "core_texels": 870,
+      "red": 77
+    },
+    {
+      "wall": "front",
+      "segment": 8,
+      "core_texels": 870,
+      "red": 0
+    },
+    {
+      "wall": "front",
+      "segment": 9,
+      "core_texels": 870,
+      "red": 255
+    },
+    {
+      "wall": "front",
+      "segment": 10,
+      "core_texels": 870,
+      "red": 0
+    },
+    {
+      "wall": "front",
+      "segment": 11,
+      "core_texels": 870,
+      "red": 77
+    },
+    {
+      "wall": "front",
+      "segment": 12,
+      "core_texels": 1300,
+      "red": 0
+    },
+    {
+      "wall": "rear",
+      "segment": 0,
+      "core_texels": 870,
+      "red": 0
+    },
+    {
+      "wall": "rear",
+      "segment": 1,
+      "core_texels": 670,
+      "red": 77
+    },
+    {
+      "wall": "rear",
+      "segment": 2,
+      "core_texels": 520,
+      "red": 255
+    },
+    {
+      "wall": "rear",
+      "segment": 3,
+      "core_texels": 870,
+      "red": 0
+    },
+    {
+      "wall": "rear",
+      "segment": 4,
+      "core_texels": 870,
+      "red": 77
+    },
+    {
+      "wall": "rear",
+      "segment": 5,
+      "core_texels": 1360,
+      "red": 0
+    },
+    {
+      "wall": "rear",
+      "segment": 6,
+      "core_texels": 870,
+      "red": 255
+    },
+    {
+      "wall": "rear",
+      "segment": 7,
+      "core_texels": 870,
+      "red": 0
+    },
+    {
+      "wall": "rear",
+      "segment": 8,
+      "core_texels": 870,
+      "red": 77
+    },
+    {
+      "wall": "rear",
+      "segment": 9,
+      "core_texels": 870,
+      "red": 0
+    },
+    {
+      "wall": "rear",
+      "segment": 10,
+      "core_texels": 870,
+      "red": 255
+    },
+    {
+      "wall": "rear",
+      "segment": 11,
+      "core_texels": 870,
+      "red": 77
+    },
+    {
+      "wall": "rear",
+      "segment": 12,
+      "core_texels": 810,
+      "red": 0
+    },
+    {
+      "wall": "left",
+      "segment": 0,
+      "core_texels": 870,
+      "red": 0
+    },
+    {
+      "wall": "left",
+      "segment": 1,
+      "core_texels": 870,
+      "red": 77
+    },
+    {
+      "wall": "left",
+      "segment": 2,
+      "core_texels": 870,
+      "red": 255
+    },
+    {
+      "wall": "left",
+      "segment": 3,
+      "core_texels": 870,
+      "red": 0
+    },
+    {
+      "wall": "left",
+      "segment": 4,
+      "core_texels": 870,
+      "red": 77
+    },
+    {
+      "wall": "left",
+      "segment": 5,
+      "core_texels": 590,
+      "red": 0
+    },
+    {
+      "wall": "right",
+      "segment": 0,
+      "core_texels": 870,
+      "red": 0
+    },
+    {
+      "wall": "right",
+      "segment": 1,
+      "core_texels": 870,
+      "red": 77
+    },
+    {
+      "wall": "right",
+      "segment": 2,
+      "core_texels": 870,
+      "red": 255
+    },
+    {
+      "wall": "right",
+      "segment": 3,
+      "core_texels": 870,
+      "red": 0
+    },
+    {
+      "wall": "right",
+      "segment": 4,
+      "core_texels": 870,
+      "red": 77
+    },
+    {
+      "wall": "right",
+      "segment": 5,
+      "core_texels": 590,
+      "red": 0
+    }
+  ]
+}
