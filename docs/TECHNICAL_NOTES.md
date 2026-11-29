@@ -1,5 +1,7 @@
 # 技術ノート
 
+> **歴史アーカイブ（2026-07-22 時点・旧 2D アーキテクチャ記録）**：本ファイルの `CharacterBody2D`／`Camera2D`／`Area2D`・`cryo_room_4f_01.tscn` に関する技術記述は旧 2D 灰盒版のもの。現行の正式入口は 3D 版 `scenes/areas/military_facility/cryo_room_4f_01_3d.tscn`（`GL Compatibility`＋`Jolt Physics`＋Blender ベイク光図＋`Sprite3D` 主人公）へ移行済みであり、現行の 3D 構造と依存関係は [从这里开始.md](../从这里开始.md)・[ROOM1_VERSION_INDEX.md](art/ROOM1_VERSION_INDEX.md)・[设计原则与已知坑.md](设计原则与已知坑.md) を参照すること（`GameUI`・`GameState` の未接続 UI／RAM 保持の制約は引き続き残存）。
+
 ## 構成
 
 Godot 4.6 系、GDScript のプロジェクトである。`project.godot` では `res://scenes/core/title_screen.tscn` をメインシーンに設定し、`res://scripts/core/game_state.gd` をオートロード `GameState` として登録している。レンダラーは Compatibility（GL Compatibility）である。

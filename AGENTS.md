@@ -35,6 +35,6 @@ Room 1 当前以 `docs/cad/cryo_room1/ROOM1_ENGINEERING_BRIEF.md` 和 `docs/CRYO
 
 - Pixel Canals 是低模 3D＋像素贴图的整体风格与精细度硬参考；借鉴技术表现，不复制其具体建筑或色彩。其页面有 NoAI 标记，不得把作品截图、模型或贴图提交给生成服务。
 - 以Pixel Canals的实际像素颗粒、块面与完成度为准。PixelLab负责主体材质、做旧与差分；用户现已允许Aseprite局部美术精修（像素簇、突兀色块、局部痕迹、UV边界和编号），须保留独立图层与修改说明。不能无限抽卡，也不能用程序化污斑或粗多边形替代主体绘画。
-- 当前执行基准见 [像素美术制作基准](docs/art/PIXEL_ART_PRODUCTION_STANDARD.md)：审图1280×720，主要表面以80原生创作像素／米为起点，Room 1沿用现有受控镜头；这些不是参考作者的公开参数。舱体密度与可读做旧是待统一项，不作为例外。默认代表小样＋针对性收敛，认可后冻结，避免无目标返修；随后准备低模3D主角与像素贴图。
+- 当前执行基准见 [像素美术制作基准](docs/art/PIXEL_ART_PRODUCTION_STANDARD.md)：审图1280×720，建筑与物件主要表面以80原生创作像素／米为起点，Room 1沿用现有受控镜头（墙r24／地r26／舱r28／门r32／门灯B／小窗暗玻璃已于11/17冻结）；这些不是参考作者的公开参数。默认代表小样＋针对性收敛，认可后冻结，避免无目标返修。主角已于2026-11-24转轨为**游戏内2D像素精灵（Sprite3D）**，采用「3D R5定形／摆姿 → PixelLab重画／骨架动画 → Aseprite精修」，详见 [PROTAGONIST_REDESIGN_BRIEF.md](docs/art/PROTAGONIST_REDESIGN_BRIEF.md)。
 - 保存 PixelLab 实际请求方式、提示词、原创输入、原始输出、额度记录、可编辑母版及 Godot 同镜头审图。工具不可用或结果不合格时保留旧版并说明，不得自行改换制作流程。
 - 具体步骤见 [docs/art/PIXEL_TEXTURE_WORKFLOW.md](docs/art/PIXEL_TEXTURE_WORKFLOW.md)。
