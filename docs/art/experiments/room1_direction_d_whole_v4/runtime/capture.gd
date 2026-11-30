@@ -72,6 +72,45 @@ func action_review() -> void:
 		assert(frame.get_size() == Vector2i(640,360))
 		assert(frame.save_png(OUT_V4 + "idle/%03d.png" % index) == OK)
 
+func walk_take(output_folder: String) -> void:
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_V4 + output_folder))
+	await place(Vector3(11.05,.05,-3.25))
+	room.capture_camera_lock = false
+	room.set_physics_process(true)
+	room.set_process(true)
+	room.test_input = Vector2(1,0)
+	var origin: float = room.player.global_position.x
+	for tick in 144:
+		await get_tree().physics_frame
+		if tick % 6 == 5:
+			await RenderingServer.frame_post_draw
+			var frame: Image = room.render_viewport.get_texture().get_image()
+			assert(frame.get_size() == Vector2i(640, 360))
+			assert(frame.save_png(OUT_V4 + "%s/%03d.png" % [output_folder, tick / 6]) == OK)
+			walk_data.append({"t": (tick + 1) / 60.0,
+				"x": room.player.global_position.x, "gait_frame": room.stride_index})
+	checks.walk_distance = room.player.global_position.x - origin
+
+func capture_grade_preview() -> void:
+	room.set_light_grade(0)
+	await shot_v3("grades/soft")
+	await press(KEY_V)
+	assert(room.light_grade == 2)
+	await shot_v3("grades/fine")
+	await press(KEY_V)
+	assert(room.light_grade == 1)
+	await shot_v3("grades/seven")
+	await press(KEY_V)
+	assert(room.light_grade == 0)
+	await press(KEY_V)
+	await press(KEY_U)
+	assert(not room.style_building_enabled)
+	await press(KEY_U)
+	assert(room.style_building_enabled and room.light_grade == 2)
+	await shot_v3("grades/fine_restored")
+	await walk_take("grades/walk")
+	room.test_input = Vector2.ZERO
+	get_tree().quit()
 func capture() -> void:
 	room = get_parent()
 	await frames(125)
@@ -89,11 +128,18 @@ func capture() -> void:
 	room.standard.set_open_immediate(false)
 	await place(Vector3(10.5,.05,-4.75))
 	set_closed_idle()
+	if "--v4-fine-preview" in OS.get_cmdline_user_args():
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_V4 + "grades"))
+		await capture_grade_preview()
+		return
 	if "--v4-edge-probe" in OS.get_cmdline_user_args():
 		await pod_detail("P05", true)
 		get_tree().quit()
 		return
 	await sequence("center")
+	await press(KEY_V)
+	checks.V_fine = room.light_grade == 2
+	await shot_v3("center_fine")
 	await press(KEY_V)
 	checks.V_seven = room.light_grade == 1
 	await shot_v3("center_seven")
@@ -148,22 +194,7 @@ func capture() -> void:
 	var restored := await image()
 	checks.material_restore_identical = first.get_data() == restored.get_data()
 	await action_review()
-	await place(Vector3(11.05,.05,-3.25))
-	room.capture_camera_lock = false
-	room.set_physics_process(true)
-	room.set_process(true)
-	room.test_input = Vector2(1,0)
-	var origin: float = room.player.global_position.x
-	for tick in 144:
-		await get_tree().physics_frame
-		if tick % 6 == 5:
-			await RenderingServer.frame_post_draw
-			var frame: Image = room.render_viewport.get_texture().get_image()
-			assert(frame.get_size() == Vector2i(640, 360))
-			assert(frame.save_png(OUT_V4+"walk/%03d.png" % (tick / 6)) == OK)
-			walk_data.append({"t": (tick + 1) / 60.0,
-				"x": room.player.global_position.x, "gait_frame": room.stride_index})
-	checks.walk_distance = room.player.global_position.x - origin
+	await walk_take("walk")
 	room.capture_camera_lock = true
 	room.paper_hero.hide()
 	room.bloom_paper_hero.hide()

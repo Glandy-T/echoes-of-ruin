@@ -1,4 +1,5 @@
 """Assemble side-by-side plates and validate captures from the isolated F6 scene."""
+import argparse
 import json
 from pathlib import Path
 
@@ -66,12 +67,16 @@ def motion_preview(source, target, count, duration):
         assert total == count * duration
 
 
-    # The GIF's single 256-colour palette introduces contours on softly lit
-    # walls. Keep those exports, and use true-colour APNG for lighting review.
+    lossless_motion(frames, OUT / f"{target}_lossless.png", duration)
+
+
+def lossless_motion(frames, output, duration):
+    # Retain full RGB gradients and coalesce identical consecutive samples.
     samples = []
     holds = []
     previous = None
     for frame in frames:
+        assert frame.size == (640, 360)
         key = frame.tobytes()
         if key == previous:
             holds[-1] += duration
@@ -79,15 +84,45 @@ def motion_preview(source, target, count, duration):
             samples.append(frame.resize((1280, 720), Image.Resampling.NEAREST))
             holds.append(duration)
         previous = key
-    apng = OUT / f"{target}_lossless.png"
-    samples[0].save(apng, save_all=True, append_images=samples[1:], duration=holds,
+    samples[0].save(output, save_all=True, append_images=samples[1:], duration=holds,
                     loop=0, disposal=0, blend=0)
-    with Image.open(apng) as result:
+    with Image.open(output) as result:
         assert result.n_frames == len(samples)
         for index, (expected, hold) in enumerate(zip(samples, holds)):
             result.seek(index)
-            assert result.convert("RGB").tobytes() == expected.tobytes(), (source,index)
-            assert result.info["duration"] == hold, (source,index)
+            assert result.convert("RGB").tobytes() == expected.tobytes(), (output,index)
+            assert result.info["duration"] == hold, (output,index)
+
+
+def fine_preview():
+    grades = ("soft", "fine", "seven")
+    shots = [rgb(f"grades/{name}") for name in grades]
+    assert shots[1].tobytes() == rgb("grades/fine_restored").tobytes()
+    plate = Image.new("RGB", (3840,720))
+    detail = Image.new("RGB", (1440,244))
+    stats = {}
+    for col, (name, image) in enumerate(zip(grades, shots)):
+        assert image.size == (1280,720)
+        plate.paste(image,(1280*col,0))
+        wall = image.crop((64,54,544,298))
+        detail.paste(wall,(480*col,0))
+        native = np.asarray(image)[::2,::2]
+        assert np.array_equal(native,np.asarray(image)[1::2,1::2])
+        sample = native[32:140,125:180]
+        stats[name] = {"wall_colors": len(np.unique(sample.reshape(-1,3),axis=0)),
+                       "mean_wall_luma": round(float((sample @ LUMA).mean()),3)}
+    assert shots[0].crop((50,22,1200,31)).tobytes() == shots[1].crop((50,22,1200,31)).tobytes()
+    for subject in ((628,336,648,390), (631,287,643,294)):
+        assert shots[0].crop(subject).tobytes() == shots[1].crop(subject).tobytes()
+    assert abs(stats["fine"]["mean_wall_luma"] - stats["soft"]["mean_wall_luma"]) < 2.0
+    plate.save(OUT / "grades/compare.png")
+    detail.save(OUT / "grades/wall_detail.png")
+    frames = [rgb(f"grades/walk/{i:03}") for i in range(24)]
+    lossless_motion(frames, OUT / "grades/walk_lossless.png", 100)
+    result = {"native_viewport":[640,360],"V_cycle":list(grades),"fine_U_restore":True,
+              "wall":stats,"walk_duration_ms":2400}
+    (OUT / "grades/verification.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf8")
+    print(json.dumps(result, indent=2))
 
 
 def occlusions():
@@ -165,4 +200,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--fine-preview", action="store_true")
+    if parser.parse_args().fine_preview:
+        fine_preview()
+    else:
+        main()

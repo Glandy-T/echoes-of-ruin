@@ -21,8 +21,10 @@ void fragment() {
 	uv.x=clamp(uv.x+door_x_offset/1.37,0.,1.);
 	vec3 base=texture(pixel_map,UV).rgb;
 	ALBEDO=base; ROUGHNESS=.95; SPECULAR=0.;
-	EMISSION=base*direction_light(mix(texture(door_light,uv).rgb,texture(door_light_open,uv).rgb,room_pose_blend)*baked_energy,lighting_mode)*strip_on;
+	int light_curve = lighting_mode == 2 ? 0 : lighting_mode;
+	EMISSION=base*direction_light(mix(texture(door_light,uv).rgb,texture(door_light_open,uv).rgb,room_pose_blend)*baked_energy,light_curve)*strip_on;
 	EMISSION = room_shadow_toe(EMISSION);
+	if (lighting_mode == 2) EMISSION = fine_room_tones(EMISSION, 4.0 / 255.0);
 }
 
 

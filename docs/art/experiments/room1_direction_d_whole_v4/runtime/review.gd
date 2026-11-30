@@ -89,10 +89,25 @@ func _update_title() -> void:
 	var name_in_use := "冻结版"
 	if style_building_enabled:
 		name_in_use = "方向 D v3" if reference_v3 else "方向 D v4"
-	var grade := "七阶" if light_grade == 1 else "柔光"
+	var grade: String = ["柔光", "七阶", "细分阶"][light_grade]
 	get_window().title = "Room 1 · %s · %s | U 冻结 · V 光照 · B 分辨率 · Q 环顾 · E 抚臂" % [name_in_use, grade]
 
 func set_light_grade(index: int) -> void:
-	super.set_light_grade(index)
+	if index == 2 and not reference_v3:
+		light_grade = 2
+		if style_building_enabled:
+			for slot in d_bindings:
+				var fine_receiver: bool = slot.shader in [V4_WALL, V4_DOOR]
+				slot.mat.set_shader_parameter("lighting_mode", 2 if fine_receiver else 0)
+	else:
+		super.set_light_grade(index)
 	_update_title()
 	_update_info()
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and not review_ui.is_modal_open():
+		if event.physical_keycode == KEY_V and style_building_enabled and not reference_v3:
+			set_light_grade([2, 0, 1][light_grade])
+			get_viewport().set_input_as_handled()
+			return
+	super._unhandled_key_input(event)

@@ -1,0 +1,27 @@
+{
+  "native_viewport": [
+    640,
+    360
+  ],
+  "V_cycle": [
+    "soft",
+    "fine",
+    "seven"
+  ],
+  "fine_U_restore": true,
+  "wall": {
+    "soft": {
+      "wall_colors": 86,
+      "mean_wall_luma": 66.13
+    },
+    "fine": {
+      "wall_colors": 11,
+      "mean_wall_luma": 66.323
+    },
+    "seven": {
+      "wall_colors": 6,
+      "mean_wall_luma": 64.611
+    }
+  },
+  "walk_duration_ms": 2400
+}

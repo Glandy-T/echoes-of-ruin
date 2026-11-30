@@ -29,7 +29,12 @@ void fragment() {
 	ALBEDO=color;
 	ROUGHNESS=1.;
 	SPECULAR=0.;
-	EMISSION=room_shadow_toe(color*direction_light(irradiance*baked_energy,lighting_mode));
+	int light_curve = lighting_mode == 2 ? 0 : lighting_mode;
+	EMISSION=room_shadow_toe(color*direction_light(irradiance*baked_energy,light_curve));
+	if (lighting_mode == 2) {
+		float band_width = (full_surface_kind == 1 ? 3.5 : 5.0) / 255.0;
+		EMISSION = fine_room_tones(EMISSION, band_width);
+	}
 	if(full_surface_kind>=2){
 		float lens=texture(lens_map,uv).r;
 		// The lens halo spreads into the adjoining lip of its own recessed diffuser.
