@@ -1,0 +1,78 @@
+{
+  "A": {
+    "unique_frames": 4,
+    "duration_ms": 2040,
+    "feet_changed_pixels_y111_127": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rgba_changes_relative_to_base": [
+      0,
+      110,
+      141,
+      76
+    ]
+  },
+  "B": {
+    "unique_frames": 4,
+    "duration_ms": 2240,
+    "feet_changed_pixels_y111_127": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rgba_changes_relative_to_base": [
+      144,
+      266,
+      242,
+      137
+    ]
+  },
+  "look": {
+    "unique_frames": 6,
+    "duration_ms": 3040,
+    "feet_changed_pixels_y111_127": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "rgba_changes_relative_to_base": [
+      0,
+      267,
+      308,
+      299,
+      258,
+      275,
+      0
+    ]
+  },
+  "touch": {
+    "unique_frames": 4,
+    "duration_ms": 2860,
+    "feet_changed_pixels_y111_127": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "rgba_changes_relative_to_base": [
+      0,
+      1172,
+      1496,
+      1527,
+      1496,
+      1172,
+      0
+    ]
+  }
+}

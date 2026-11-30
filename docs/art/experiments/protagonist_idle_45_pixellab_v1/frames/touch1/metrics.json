@@ -1,0 +1,376 @@
+{
+  "00": {
+    "body": [
+      45,
+      3,
+      79,
+      126
+    ],
+    "feet": [
+      47,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      45,
+      0,
+      77,
+      5
+    ],
+    "foot_pixels_changed": 0,
+    "head_pixels_changed": 0
+  },
+  "01": {
+    "body": [
+      43,
+      4,
+      81,
+      126
+    ],
+    "feet": [
+      48,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      43,
+      0,
+      79,
+      5
+    ],
+    "foot_pixels_changed": 29,
+    "head_pixels_changed": 245
+  },
+  "02": {
+    "body": [
+      39,
+      5,
+      82,
+      126
+    ],
+    "feet": [
+      48,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      39,
+      0,
+      80,
+      5
+    ],
+    "foot_pixels_changed": 29,
+    "head_pixels_changed": 280
+  },
+  "03": {
+    "body": [
+      45,
+      4,
+      81,
+      126
+    ],
+    "feet": [
+      48,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      46,
+      0,
+      79,
+      5
+    ],
+    "foot_pixels_changed": 29,
+    "head_pixels_changed": 256
+  },
+  "04": {
+    "body": [
+      48,
+      4,
+      79,
+      126
+    ],
+    "feet": [
+      48,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      53,
+      0,
+      77,
+      5
+    ],
+    "foot_pixels_changed": 31,
+    "head_pixels_changed": 260
+  },
+  "05": {
+    "body": [
+      48,
+      4,
+      77,
+      126
+    ],
+    "feet": [
+      48,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      51,
+      0,
+      75,
+      5
+    ],
+    "foot_pixels_changed": 33,
+    "head_pixels_changed": 303
+  },
+  "06": {
+    "body": [
+      48,
+      5,
+      77,
+      126
+    ],
+    "feet": [
+      48,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      51,
+      0,
+      76,
+      5
+    ],
+    "foot_pixels_changed": 33,
+    "head_pixels_changed": 302
+  },
+  "07": {
+    "body": [
+      48,
+      5,
+      77,
+      126
+    ],
+    "feet": [
+      48,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      51,
+      0,
+      75,
+      5
+    ],
+    "foot_pixels_changed": 33,
+    "head_pixels_changed": 305
+  },
+  "08": {
+    "body": [
+      48,
+      5,
+      77,
+      126
+    ],
+    "feet": [
+      48,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      51,
+      0,
+      76,
+      5
+    ],
+    "foot_pixels_changed": 33,
+    "head_pixels_changed": 303
+  },
+  "09": {
+    "body": [
+      48,
+      5,
+      76,
+      126
+    ],
+    "feet": [
+      48,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      51,
+      0,
+      75,
+      5
+    ],
+    "foot_pixels_changed": 33,
+    "head_pixels_changed": 300
+  },
+  "10": {
+    "body": [
+      47,
+      5,
+      77,
+      126
+    ],
+    "feet": [
+      48,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      51,
+      0,
+      75,
+      5
+    ],
+    "foot_pixels_changed": 33,
+    "head_pixels_changed": 306
+  },
+  "11": {
+    "body": [
+      47,
+      5,
+      77,
+      126
+    ],
+    "feet": [
+      48,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      51,
+      0,
+      75,
+      5
+    ],
+    "foot_pixels_changed": 33,
+    "head_pixels_changed": 306
+  },
+  "12": {
+    "body": [
+      47,
+      5,
+      77,
+      126
+    ],
+    "feet": [
+      48,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      51,
+      0,
+      75,
+      5
+    ],
+    "foot_pixels_changed": 33,
+    "head_pixels_changed": 305
+  },
+  "13": {
+    "body": [
+      48,
+      5,
+      76,
+      126
+    ],
+    "feet": [
+      48,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      51,
+      0,
+      75,
+      5
+    ],
+    "foot_pixels_changed": 32,
+    "head_pixels_changed": 299
+  },
+  "14": {
+    "body": [
+      48,
+      4,
+      75,
+      126
+    ],
+    "feet": [
+      48,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      52,
+      0,
+      75,
+      5
+    ],
+    "foot_pixels_changed": 28,
+    "head_pixels_changed": 253
+  },
+  "15": {
+    "body": [
+      48,
+      3,
+      77,
+      126
+    ],
+    "feet": [
+      48,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      52,
+      0,
+      75,
+      5
+    ],
+    "foot_pixels_changed": 29,
+    "head_pixels_changed": 211
+  },
+  "16": {
+    "body": [
+      48,
+      2,
+      78,
+      126
+    ],
+    "feet": [
+      48,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      52,
+      0,
+      76,
+      5
+    ],
+    "foot_pixels_changed": 29,
+    "head_pixels_changed": 213
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "00": {
+    "body": [
+      45,
+      3,
+      79,
+      126
+    ],
+    "feet": [
+      47,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      45,
+      0,
+      77,
+      5
+    ],
+    "foot_pixels_changed": 0,
+    "head_pixels_changed": 0
+  },
+  "01": {
+    "body": [
+      43,
+      4,
+      80,
+      126
+    ],
+    "feet": [
+      47,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      43,
+      0,
+      80,
+      5
+    ],
+    "foot_pixels_changed": 29,
+    "head_pixels_changed": 220
+  },
+  "02": {
+    "body": [
+      42,
+      5,
+      82,
+      126
+    ],
+    "feet": [
+      47,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      42,
+      0,
+      82,
+      5
+    ],
+    "foot_pixels_changed": 29,
+    "head_pixels_changed": 253
+  },
+  "03": {
+    "body": [
+      44,
+      4,
+      79,
+      126
+    ],
+    "feet": [
+      47,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      44,
+      0,
+      79,
+      5
+    ],
+    "foot_pixels_changed": 29,
+    "head_pixels_changed": 236
+  },
+  "04": {
+    "body": [
+      46,
+      3,
+      79,
+      126
+    ],
+    "feet": [
+      47,
+      0,
+      73,
+      11
+    ],
+    "arms_y68_73": [
+      46,
+      0,
+      77,
+      5
+    ],
+    "foot_pixels_changed": 29,
+    "head_pixels_changed": 241
+  }
+}

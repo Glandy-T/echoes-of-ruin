@@ -1,0 +1,50 @@
+{
+  "budget": 40,
+  "unit": "generations",
+  "jobs": [
+    {
+      "source": "A1.png",
+      "quoted_generations": 1,
+      "upper_bound": 1,
+      "sha256": "50ec2e348df7bc83aef178fef7dd95dc74233c6aa3d20fa9cd1eb5f0fb6b41c5"
+    },
+    {
+      "source": "look1.png",
+      "quoted_generations": 4,
+      "upper_bound": 4,
+      "sha256": "f894ca94e886b4b7b086c8799cfa2ae1d808ebd1d1fcc53979a0e81e9ce6e57c"
+    },
+    {
+      "source": "touch1.png",
+      "quoted_generations": 4,
+      "upper_bound": 4,
+      "sha256": "9faa28196bd5c83f482964739e002d6ecab6e2b34c10f02657537d0cf21bed77"
+    },
+    {
+      "source": "A2.png",
+      "quoted_generations": 1,
+      "upper_bound": 4,
+      "sha256": "b67bb8e46c6e66fd9f4e88db9fd4bb6ad4c8d9b2e2672d0eecfcbbab2277647e"
+    },
+    {
+      "source": "A3.png",
+      "quoted_generations": 1,
+      "upper_bound": 1,
+      "sha256": "7963fdab89d47079e8d8b4c50771b3be058a2e593de968f7fc61cc7e4826a3f5"
+    },
+    {
+      "source": "B1.pxo",
+      "quoted_generations": 3,
+      "upper_bound": 3,
+      "sha256": "defc51f3a768c1a2f564cde2b73c54e8360eaccbd5eec9b44374eb0b71d656f2"
+    }
+  ],
+  "quoted_total": 14,
+  "conservative_total": 17,
+  "account_after": {
+    "used": 474,
+    "monthly_limit": 2000
+  },
+  "account_before": null,
+  "verified_balance_delta": null
+}

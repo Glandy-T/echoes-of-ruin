@@ -1,0 +1,40 @@
+{
+  "A": {
+    "native_changed_pixels_by_pose_vs_first": {
+      "polished_AT/base.png": 0,
+      "polished_AT/A1_01.png": 110,
+      "polished_AT/A1_03.png": 141,
+      "polished_AT/A2_02.png": 76,
+      "polished_AT/A2_02.png#blink": 85,
+      "polished_AT/base.png#blink": 9
+    }
+  },
+  "B": {
+    "native_changed_pixels_by_pose_vs_first": {
+      "selected/B/01.png": 0,
+      "selected/B/02.png": 208,
+      "selected/B/03.png": 190,
+      "selected/B/04.png": 49,
+      "selected/B/03.png#blink": 199,
+      "selected/B/04.png#blink": 58
+    }
+  },
+  "fidget": {
+    "native_changed_pixels_by_pose_vs_first": {
+      "polished_AT/base.png": 0,
+      "polished_AT/A1_01.png": 110,
+      "polished_AT/A1_03.png": 141,
+      "polished_AT/A2_02.png": 76,
+      "polished_AT/A2_02.png#blink": 85,
+      "polished_AT/base.png#blink": 9,
+      "polished_AT/look1_02.png": 291,
+      "polished_AT/look1_04.png": 332,
+      "polished_AT/look1_06.png": 324,
+      "polished_AT/look1_10.png": 284,
+      "polished_AT/look1_14.png": 303,
+      "polished_AT/touch1_15.png": 1197,
+      "polished_AT/touch1_13.png": 1531,
+      "polished_AT/touch1_08.png": 1560
+    }
+  }
+}

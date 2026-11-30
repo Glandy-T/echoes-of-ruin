@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "base": "polished_AT/base.png",
+  "method": "Raw PixelLab frame selection plus stationary base-layer holdouts only; no translation, warp, or synthetic/interpolated pixels.",
+  "A": [
+    {
+      "file": "polished_AT/base.png",
+      "ms": 620
+    },
+    {
+      "file": "polished_AT/A1_01.png",
+      "ms": 460
+    },
+    {
+      "file": "polished_AT/A1_03.png",
+      "ms": 500
+    },
+    {
+      "file": "polished_AT/A2_02.png",
+      "ms": 460
+    }
+  ],
+  "look": [
+    {
+      "file": "polished_AT/base.png",
+      "ms": 560
+    },
+    {
+      "file": "polished_AT/look1_02.png",
+      "ms": 260
+    },
+    {
+      "file": "polished_AT/look1_04.png",
+      "ms": 420
+    },
+    {
+      "file": "polished_AT/look1_06.png",
+      "ms": 620
+    },
+    {
+      "file": "polished_AT/look1_10.png",
+      "ms": 420
+    },
+    {
+      "file": "polished_AT/look1_14.png",
+      "ms": 260
+    },
+    {
+      "file": "polished_AT/base.png",
+      "ms": 500
+    }
+  ],
+  "touch": [
+    {
+      "file": "polished_AT/base.png",
+      "ms": 440
+    },
+    {
+      "file": "polished_AT/touch1_15.png",
+      "ms": 260
+    },
+    {
+      "file": "polished_AT/touch1_13.png",
+      "ms": 400
+    },
+    {
+      "file": "polished_AT/touch1_08.png",
+      "ms": 620
+    },
+    {
+      "file": "polished_AT/touch1_13.png",
+      "ms": 400
+    },
+    {
+      "file": "polished_AT/touch1_15.png",
+      "ms": 260
+    },
+    {
+      "file": "polished_AT/base.png",
+      "ms": 480
+    }
+  ],
+  "holdouts": {
+    "A": [
+      "base head/neck y=0..47",
+      "base arms x=39..53 and x=71..84 at y=47..110",
+      "base hem/legs/feet y=82..127"
+    ],
+    "look": [
+      "base body/clothes/arms/feet y=29..127; generated head retained only x=32..90, y=0..28"
+    ],
+    "touch": [
+      "base ankles/feet y=111..127"
+    ]
+  }
+}

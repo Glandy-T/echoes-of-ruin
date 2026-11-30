@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>45° PixelLab 待机 v1</title>
+<style>
+body{max-width:1344px;margin:26px auto;padding:0 16px;background:#151e21;color:#e3e9e3;font:16px/1.6 system-ui,sans-serif}a{color:#acd4c8}h1{font-size:27px}h2{margin-top:32px}.pair{display:flex;gap:16px;max-width:1296px}.sample{width:640px;flex:0 0 640px}.sample h3{text-align:center;font-size:16px;font-weight:500;margin:0;background:#293538;padding:8px}.crop{width:640px;height:720px;overflow:hidden;position:relative;background:#080d0f}.crop img{position:absolute;top:0;width:2560px;height:720px;max-width:none;image-rendering:pixelated}.a{left:-320px}.b{left:-1600px}details{margin:25px 0}summary{cursor:pointer;margin-bottom:10px}.full{overflow:auto}.full img,.detail{display:block;image-rendering:pixelated;max-width:none}.detail{width:1280px;max-width:100%}@media(max-width:700px){.pair{display:block}.sample{margin-bottom:16px}.crop,.sample{width:100%}.crop{height:720px}.a{left:calc(50% - 640px)}.b{left:calc(50% - 1920px)}}
+</style>
+<h1>45° PixelLab 待机 v1</h1>
+<p>默认是角色居中的 <b>1× 游戏实际大小</b>。两栏播放同一时刻，左为文字动画 A，右为骨架动画 B。每栏仅裁出原始 1280×720 同机位中央 640 px，角色没有被放大或缩小。</p>
+<div class="pair"><section class="sample"><h3>A · Animate with text</h3><div class="crop"><img class="a" src="breath_1x.gif" alt="A 文字动画，角色实际游戏大小"></div></section><section class="sample"><h3>B · Animate with Skeleton</h3><div class="crop"><img class="b" src="breath_1x.gif" alt="B 骨架动画，角色实际游戏大小"></div></section></div>
+<p><a href="breath_1x.gif">打开完整 A/B 同机位 GIF</a> · <a href="idle_fidget_1x.gif">打开完整待机演示 GIF</a> · <a href="../protagonist_idle_45_breath_r3/45/01.png">打开认可的原始站姿</a></p>
+<details><summary>展开 2× 角色局部</summary><img class="detail" src="breath_2x.gif" alt="A 和 B 的两倍局部对照"></details>
+<details><summary>展开未裁切的完整 A/B 画面</summary><div class="full"><img src="breath_1x.gif" width="2560" height="720" alt="完整 Room 1 同机位 A/B 对照"></div></details>
+<h2>基础呼吸、随机眨眼与偶发动作</h2><p>完整演示中约第 4.5 秒触发环顾，约第 9.5 秒触发轻抚手臂，完成后回到基础呼吸。</p><img class="detail" src="idle_fidget_1x.gif" alt="Room 1 中基础呼吸、眨眼、环顾与轻抚手臂的完整待机演示">
+</html>
