@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/dev/room1_direction_d_whole_v3.tscn" id="1_room"]
+[ext_resource type="Script" path="res://docs/art/experiments/room1_direction_d_whole_v4/runtime/review.gd" id="2_review"]
+
+[node name="Room1DirectionDWholeV4" instance=ExtResource("1_room")]
+script = ExtResource("2_review")

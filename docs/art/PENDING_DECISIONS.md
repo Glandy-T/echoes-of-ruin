@@ -31,7 +31,9 @@
 
 容易定的放前面，先把积压清掉；镜头最难，放后面单独慢慢看。
 
-**当前角色进展（2026-11-30 同步）：**主角已转入 2D 像素精灵管线，三视图、5 向站立静帧及 90° 走/跑均已定档；[45° 待机 v1](experiments/protagonist_idle_45_pixellab_v1/preview.html) 已选骨架呼吸 B；当前在审[慢速 B、3.86 秒环顾与 19 帧脸部清理](experiments/protagonist_idle_45_refine_v1/preview.html)。原[错拍呼吸 v6](experiments/protagonist_idle_45_breath_v6/preview.html)暂缓。上一轮[静轮廓待机](experiments/protagonist_idle_45_calm_v1/preview.html)变化偏小，留作基线。原建筑队列及其他已确认结果保留。
+- **待审 · 方向 D 整室 v4**：两处灯带老化微暗区，压深黑位，修正号牌与舱沿像素，接入已确认的主角待机。[四机位与实机行走审图](experiments/room1_direction_d_whole_v4/preview.html)。
+
+**当前角色进展（2026-11-30 同步）：**主角已转入 2D 像素精灵管线，三视图、5 向站立静帧及 90° 走/跑均已定档；[45° 待机 v1](experiments/protagonist_idle_45_pixellab_v1/preview.html) 已选骨架呼吸 B；已确认[慢速 B、3.86 秒环顾与 19 帧脸部清理](experiments/protagonist_idle_45_refine_v1/preview.html)。原[错拍呼吸 v6](experiments/protagonist_idle_45_breath_v6/preview.html)暂缓。上一轮[静轮廓待机](experiments/protagonist_idle_45_calm_v1/preview.html)变化偏小，留作基线。原建筑队列及其他已确认结果保留。
 
 **历史侧面第二意见（11/17）：**[旧侧面诊断](PROTAGONIST_SIDE_VIEW_REVIEW.md)仅留失败分析。S1～S3已被新版Brief覆盖；第3节L1／L2／L3比较已完成并选L2，当前不继续旧侧面方案。
 

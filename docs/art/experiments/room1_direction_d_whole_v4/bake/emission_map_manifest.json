@@ -1,0 +1,55 @@
+{
+  "schema": "room1-direction-d-v4-emission-map-build",
+  "profile": "docs/art/experiments/room1_direction_d_whole_v4/bake/lamp_segments.json",
+  "profile_contract": "continuous diffuser; two broad shallow dim basins only; no zero-output segments, no black frames, P12 and door normal-bright.",
+  "maps": [
+    {
+      "file": "docs/art/experiments/room1_direction_d_whole_v4/art/final/wall_front_emission.png",
+      "size": [
+        762,
+        126
+      ],
+      "nonzero_pixels": 6096,
+      "red_range": [
+        109,
+        152
+      ]
+    },
+    {
+      "file": "docs/art/experiments/room1_direction_d_whole_v4/art/final/wall_rear_emission.png",
+      "size": [
+        762,
+        126
+      ],
+      "nonzero_pixels": 6096,
+      "red_range": [
+        92,
+        180
+      ]
+    },
+    {
+      "file": "docs/art/experiments/room1_direction_d_whole_v4/art/final/wall_left_emission.png",
+      "size": [
+        337,
+        126
+      ],
+      "nonzero_pixels": 2696,
+      "red_range": [
+        110,
+        152
+      ]
+    },
+    {
+      "file": "docs/art/experiments/room1_direction_d_whole_v4/art/final/wall_right_emission.png",
+      "size": [
+        337,
+        126
+      ],
+      "nonzero_pixels": 2696,
+      "red_range": [
+        110,
+        152
+      ]
+    }
+  ]
+}

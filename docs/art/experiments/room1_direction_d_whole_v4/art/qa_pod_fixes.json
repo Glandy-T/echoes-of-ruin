@@ -1,0 +1,13 @@
+{
+  "pixel_lab_generations": 0,
+  "v3_source_untouched": true,
+  "changed_relative_paths": [
+    "art/final/pods/P12_shell_end.png",
+    "art/final/pods/P16_shell_end.png",
+    "art/final/pods/P18_shell_end.png",
+    "art/final/P12_lid_interior.png"
+  ],
+  "plate_reference": "v3 P14/P15/P17 shell_end RGB(164,182,189)",
+  "interior_palette_colours": 12,
+  "dithering": false
+}
