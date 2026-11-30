@@ -1,0 +1,43 @@
+{
+  "canvas": [
+    128,
+    128
+  ],
+  "frame_count": 12,
+  "cycle_ms": 1080,
+  "frame_durations_ms": [
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90
+  ],
+  "pixel_equality": "RGBA byte-exact for every cel",
+  "layer_count": 1,
+  "tag_count": 1,
+  "status": "PASS",
+  "tag": "walk_side_final",
+  "single_editable_layer": "Approved final PNG",
+  "input_sha256": {
+    "01.png": "9fde3cf8a7685aa02cecb0286d9919ca9e0863d6a9653125b4b51ae0d20fed5b",
+    "02.png": "935149c67467142af26a8e49cf63a82b19b8fee0e7004cefb1b0042cda14df49",
+    "03.png": "e3d123deed2f77bec8645b6cfcfe79635aafb6fd4fd64716775610a5d426c808",
+    "04.png": "7e58a9ed43ec7c21438bb97f5bba18e634ecaffc5a575b73592a77a714ccb16f",
+    "05.png": "93129fc81dee56ebcd0f86279dbac2f609417d73af7d04cf2223db9aeca648ca",
+    "06.png": "e56341a833984ff9edac761ff7e6fb23864834ec1b5d9f92754e8f5d0e50ac98",
+    "07.png": "b93b4841677050ab0f2288fc962870ac40789de75eca14825fd6eef650399143",
+    "08.png": "aff16db6689fd4992356bb74177d80c0bddc87cb80ef914f019dfc72ecd14a59",
+    "09.png": "74bf6457e4159119c41ccfddb2a6a068b93d31f48fc3297440db0b8ac539b724",
+    "10.png": "5cbec7af76cf01a927cff35d4d630ab83016647b3127bb49524159c27ae408ef",
+    "11.png": "8d48868354c7fccd755b55e6c2dadc239f7c9847f3712f4f4194ffb4173acbe2",
+    "12.png": "7360441035bb26bd933405e833018d12128729ebb103b6b27e6830b7b1e63767"
+  },
+  "output": "walk_side_final.aseprite"
+}

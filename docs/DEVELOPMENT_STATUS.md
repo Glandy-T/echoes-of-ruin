@@ -1,6 +1,13 @@
 # 開発状況
 
-> **歴史アーカイブ（2026-07-22 時点・前期発表前 2D 灰盒記録）**：本ファイルは 2026 年 7 月末の前期発表に向けた 2D 灰盒版（5 ポッドの `cryo_room_4f_01.tscn`／ジャンプ／第二章下水道までの旧 Demo 目標）の記録であり、現在の進捗ではない。現行の 3D 凍結 Room 1・4F 廊下・2D スプライト主角・Demo 範囲・未解決タスクは [从这里开始.md](../从这里开始.md) および [PENDING_DECISIONS.md](art/PENDING_DECISIONS.md) を正とする。
+## 現行版（2026-11-30）
+
+- F5 の「はじめる」から Room 1 Direction D v4 に入る。3D は 640×360、最近傍で 2 倍表示。対話と操作 UI は画面解像度のまま表示する。
+- 室内は v4 の細分階照明、37 px/m 素材と 25 枚の EXR を使う。2D 主人公は歩行 1.1 m/s（12 コマ）、Shift 小走り 2.5 m/s（8 コマ）、45° 待機は 3.4 秒の呼吸 B と瞬き・見回し・腕をさする動作。
+- Godot Compatibility の実機と PCK でタイトル、P12、主扉、4F 廊下の往復を確認。制作中の建築候補は [PENDING_DECISIONS.md](art/PENDING_DECISIONS.md) に掲載。[v4 の画面・制作記録](art/experiments/room1_direction_d_whole_v4/preview.html)。
+- 依存関係を調べて旧試作と一時アップロードを整理。保存した編集用データと容量の内訳は [転正・整理記録](art/ROOM1_V4_RELEASE.md)。
+
+> 以下は 2026-07-22 の 2D 灰盒版を記録した履歴です。
 
 ## 現在の開発段階
 

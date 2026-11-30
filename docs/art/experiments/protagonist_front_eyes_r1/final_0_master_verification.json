@@ -1,0 +1,21 @@
+{
+  "canvas": [
+    128,
+    128
+  ],
+  "frame_count": 1,
+  "cycle_ms": 1000,
+  "frame_durations_ms": [
+    1000
+  ],
+  "pixel_equality": "RGBA byte-exact for every cel",
+  "layer_count": 1,
+  "tag_count": 1,
+  "status": "PASS",
+  "tag": "idle_front_0",
+  "single_editable_layer": "Approved final PNG",
+  "input_sha256": {
+    "final_0.png": "b94b423fb72780d67fa7e5ac4ac019c4e5d0077292cb2c16bd9ad73ae2fd9278"
+  },
+  "output": "final_0.aseprite"
+}

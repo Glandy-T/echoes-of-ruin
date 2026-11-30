@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "source": "approved protagonist runtime selections promoted from review artifacts",
+  "idle": {
+    "base": "idle/base.png",
+    "blink_reference": "idle/blink.png",
+    "precomposed_blink_directory": "idle/B_blink",
+    "breath_b": [
+      { "file": "idle/B/01.png", "ms": 1050 },
+      { "file": "idle/B/02.png", "ms": 750 },
+      { "file": "idle/B/03.png", "ms": 950 },
+      { "file": "idle/B/04.png", "ms": 650 }
+    ],
+    "random_cycle_scale": [0.88, 1.12],
+    "blink_interval_seconds": [3.0, 6.0],
+    "double_blink_probability": 0.2,
+    "blink_duration_ms": 110,
+    "double_blink_offset_ms": 330
+  },
+  "fidget": {
+    "look": [
+      { "file": "idle/base.png", "ms": 180 },
+      { "file": "fidget/look/look1_01.png", "ms": 200 },
+      { "file": "fidget/look/look1_02.png", "ms": 200 },
+      { "file": "fidget/look/look1_03.png", "ms": 200 },
+      { "file": "fidget/look/look1_04.png", "ms": 200 },
+      { "file": "fidget/look/look1_06.png", "ms": 750 },
+      { "file": "fidget/look/look1_07.png", "ms": 200 },
+      { "file": "fidget/look/look1_08.png", "ms": 200 },
+      { "file": "fidget/look/look1_09.png", "ms": 200 },
+      { "file": "fidget/look/look1_10.png", "ms": 750 },
+      { "file": "fidget/look/look1_12.png", "ms": 200 },
+      { "file": "fidget/look/look1_14.png", "ms": 200 },
+      { "file": "fidget/look/look1_16.png", "ms": 200 },
+      { "file": "idle/base.png", "ms": 180 }
+    ],
+    "touch": [
+      { "file": "idle/base.png", "ms": 440 },
+      { "file": "fidget/touch/touch1_15.png", "ms": 260 },
+      { "file": "fidget/touch/touch1_13.png", "ms": 400 },
+      { "file": "fidget/touch/touch1_08.png", "ms": 620 },
+      { "file": "fidget/touch/touch1_13.png", "ms": 400 },
+      { "file": "fidget/touch/touch1_15.png", "ms": 260 },
+      { "file": "idle/base.png", "ms": 480 }
+    ],
+    "automatic_interval_seconds": [7.0, 10.0]
+  },
+  "gait": {
+    "walk_side": { "directory": "walk/side", "frames": 12, "speed_mps": 1.1 },
+    "run_side": { "directory": "run/side", "frames": 8, "speed_mps": 2.5 }
+  },
+  "static": {
+    "0": "static/0.png",
+    "45": "static/45.png",
+    "90": "static/90.png",
+    "135": "static/135.png",
+    "180": "static/180.png"
+  }
+}

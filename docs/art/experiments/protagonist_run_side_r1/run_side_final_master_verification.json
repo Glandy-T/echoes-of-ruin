@@ -1,0 +1,35 @@
+{
+  "canvas": [
+    128,
+    128
+  ],
+  "frame_count": 8,
+  "cycle_ms": 634,
+  "frame_durations_ms": [
+    79,
+    79,
+    80,
+    79,
+    79,
+    80,
+    79,
+    79
+  ],
+  "pixel_equality": "RGBA byte-exact for every cel",
+  "layer_count": 1,
+  "tag_count": 1,
+  "status": "PASS",
+  "tag": "run_side_final",
+  "single_editable_layer": "Approved final PNG",
+  "input_sha256": {
+    "01.png": "94a4d9a19bd16189867191d3dc06f636d3b389c505904feea404b479c53569fe",
+    "02.png": "a6ab0f655b86a6cd7bd6672b5024b1679df6492b386c638d71fffb9800e11656",
+    "03.png": "baed1ab76cb09ca15cae838d5d2fd6974ee39b5e71b0c5740a69ca65ba302135",
+    "04.png": "8c142a36bfffc430fb8073e69a261a4bc8eeec4853e45ac927274905ae00fd3e",
+    "05.png": "f3113a3f0e5115ae71ce20f5a9573647c9b26cc6d6e5c7638637a7e30de50c41",
+    "06.png": "ebf38aeaf76d76ed70de91a135967a0b29f7c3e8a6306ea6c634688d147b713c",
+    "07.png": "ba610413afd720347600746164a2dce8427d53b86d183832d8be0f370008a76b",
+    "08.png": "a622bd47ea6f924e710313a90e65d3675cb1f0758ec01c6c26f6e0de3f64c35f"
+  },
+  "output": "run_side_final.aseprite"
+}

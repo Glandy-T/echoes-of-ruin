@@ -2,7 +2,9 @@
 
 [实机审图](preview.html) · [烘焙与复现](bake/README.md) · [舱体修正](art/README_pod_fixes.md)
 
-打开独立场景 `scenes/dev/room1_direction_d_whole_v4.tscn` 后按 F6。U 切换冻结版／方向 D v4，V 循环柔光 → 细分阶 → 七阶，B 切 640×360／原生 1280×720。Q 环顾，E 抚臂。PixelLab 消耗 0。
+2026-11-30 已转入正式 F5，默认细分阶与 640×360 最近邻视口。[正式实机画面](evidence/formal/room.png) · [主门开启](evidence/formal/door_open.png) · [4F 走廊](evidence/formal/corridor.png)。本目录保留最终 Blender 母版、材质源文件和原审图。原 F6 审查、完整重烘链与中间帧留在 [转正前快照](https://github.com/Glandy-T/echoes-of-ruin/tree/f6e6f27bc9fb18a735168127563532a6c222c98b/docs/art/experiments/room1_direction_d_whole_v4)。
+
+原审查快照中，打开 `scenes/dev/room1_direction_d_whole_v4.tscn` 后按 F6。U 切换冻结版／方向 D v4，V 循环柔光 → 细分阶 → 七阶，B 切 640×360／原生 1280×720。Q 环顾，E 抚臂。PixelLab 消耗 0。
 
 沿用 37 px/m 颜色图和连续 22.5 cm 灯槽。墙、地坪、舱体和门的显示空间黑位补偿由约 (20,29,33) 压至 (4,8,10)。连续灯带采用两处宽缓浅衰减，亮度锚点在 P12 和主门一带。灯罩核心和边沿使用同一灯带亮度图，向下只扩几颗纹素的冷白邻域光。柔光作为默认，七阶供对照。主角受光单独依据分段曲线计算，接入已认可的 B 呼吸、环顾和抚臂，以及角色地面投影。
 

@@ -1,4 +1,0 @@
-*.log
-*.err
-__pycache__/
-source/balance_*.json
