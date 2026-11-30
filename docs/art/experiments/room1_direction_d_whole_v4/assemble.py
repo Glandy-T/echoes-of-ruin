@@ -39,7 +39,7 @@ def details_grid(name, ids):
     out.save(OUT / (name + ".png"))
 
 
-def gif(source, target, count, duration):
+def motion_preview(source, target, count, duration):
     frames = [rgb(f"{source}/{i:03}") for i in range(count)]
     for im in frames:
         assert im.size == (640, 360)
@@ -64,6 +64,30 @@ def gif(source, target, count, duration):
             result.seek(i)
             total += result.info["duration"]
         assert total == count * duration
+
+
+    # The GIF's single 256-colour palette introduces contours on softly lit
+    # walls. Keep those exports, and use true-colour APNG for lighting review.
+    samples = []
+    holds = []
+    previous = None
+    for frame in frames:
+        key = frame.tobytes()
+        if key == previous:
+            holds[-1] += duration
+        else:
+            samples.append(frame.resize((1280, 720), Image.Resampling.NEAREST))
+            holds.append(duration)
+        previous = key
+    apng = OUT / f"{target}_lossless.png"
+    samples[0].save(apng, save_all=True, append_images=samples[1:], duration=holds,
+                    loop=0, disposal=0, blend=0)
+    with Image.open(apng) as result:
+        assert result.n_frames == len(samples)
+        for index, (expected, hold) in enumerate(zip(samples, holds)):
+            result.seek(index)
+            assert result.convert("RGB").tobytes() == expected.tobytes(), (source,index)
+            assert result.info["duration"] == hold, (source,index)
 
 
 def occlusions():
@@ -134,8 +158,8 @@ def main():
         for id in FRONT_PODS
     }
     assert all(counts["v4"] == counts["seven"] == 0 for counts in report["blue_native_pixels"].values())
-    gif("walk", "walk", 24, 100)
-    gif("idle", "idle", 270, 50)
+    motion_preview("walk", "walk", 24, 100)
+    motion_preview("idle", "idle", 270, 50)
     (OUT / "verification.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf8")
     print(json.dumps(report, indent=2))
 
