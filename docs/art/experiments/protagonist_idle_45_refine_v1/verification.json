@@ -1,0 +1,39 @@
+{
+  "foot": {
+    "before": {
+      "left": {
+        "visible_shadow_pixels": 57,
+        "rows": [
+          245,
+          248
+        ]
+      },
+      "right": {
+        "visible_shadow_pixels": 28,
+        "rows": [
+          245,
+          248
+        ]
+      }
+    },
+    "after": {
+      "left": {
+        "visible_shadow_pixels": 44,
+        "rows": [
+          243,
+          247
+        ]
+      },
+      "right": {
+        "visible_shadow_pixels": 39,
+        "rows": [
+          246,
+          249
+        ]
+      }
+    }
+  },
+  "duration_s": 20.0,
+  "distinct_states": 15,
+  "max_face_channel_error": 0
+}

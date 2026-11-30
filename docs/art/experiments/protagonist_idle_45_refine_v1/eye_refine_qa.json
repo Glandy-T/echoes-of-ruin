@@ -1,0 +1,502 @@
+{
+  "look1_02": {
+    "changed_pixels": [
+      [
+        55,
+        16
+      ],
+      [
+        56,
+        16
+      ],
+      [
+        56,
+        17
+      ],
+      [
+        57,
+        16
+      ],
+      [
+        57,
+        17
+      ]
+    ],
+    "reviewed_unchanged": false,
+    "alpha_unchanged": true,
+    "source": "source/look1_02_before.png",
+    "master": "editable/look1_02.aseprite",
+    "result": "refined/look1_02.png"
+  },
+  "look1_04": {
+    "changed_pixels": [
+      [
+        53,
+        16
+      ],
+      [
+        54,
+        17
+      ]
+    ],
+    "reviewed_unchanged": false,
+    "alpha_unchanged": true,
+    "source": "source/look1_04_before.png",
+    "master": "editable/look1_04.aseprite",
+    "result": "refined/look1_04.png"
+  },
+  "look1_06": {
+    "changed_pixels": [
+      [
+        54,
+        16
+      ],
+      [
+        55,
+        16
+      ],
+      [
+        56,
+        16
+      ]
+    ],
+    "reviewed_unchanged": false,
+    "alpha_unchanged": true,
+    "source": "source/look1_06_before.png",
+    "master": "editable/look1_06.aseprite",
+    "result": "refined/look1_06.png"
+  },
+  "look1_10": {
+    "changed_pixels": [
+      [
+        52,
+        14
+      ],
+      [
+        53,
+        12
+      ],
+      [
+        53,
+        13
+      ],
+      [
+        53,
+        14
+      ],
+      [
+        54,
+        11
+      ],
+      [
+        54,
+        12
+      ],
+      [
+        54,
+        13
+      ],
+      [
+        54,
+        15
+      ],
+      [
+        55,
+        11
+      ],
+      [
+        60,
+        5
+      ],
+      [
+        60,
+        9
+      ],
+      [
+        60,
+        10
+      ],
+      [
+        61,
+        4
+      ],
+      [
+        61,
+        9
+      ],
+      [
+        61,
+        10
+      ],
+      [
+        61,
+        17
+      ],
+      [
+        62,
+        4
+      ],
+      [
+        62,
+        10
+      ],
+      [
+        62,
+        17
+      ],
+      [
+        62,
+        18
+      ],
+      [
+        63,
+        4
+      ],
+      [
+        63,
+        10
+      ],
+      [
+        63,
+        17
+      ],
+      [
+        63,
+        18
+      ],
+      [
+        65,
+        18
+      ],
+      [
+        65,
+        19
+      ],
+      [
+        65,
+        20
+      ],
+      [
+        65,
+        21
+      ],
+      [
+        65,
+        23
+      ],
+      [
+        66,
+        18
+      ],
+      [
+        66,
+        19
+      ],
+      [
+        66,
+        20
+      ],
+      [
+        66,
+        21
+      ],
+      [
+        67,
+        21
+      ],
+      [
+        67,
+        22
+      ],
+      [
+        68,
+        17
+      ],
+      [
+        68,
+        18
+      ]
+    ],
+    "reviewed_unchanged": false,
+    "alpha_unchanged": true,
+    "source": "source/look1_10_before.png",
+    "master": "editable/look1_10.aseprite",
+    "result": "refined/look1_10.png"
+  },
+  "look1_14": {
+    "changed_pixels": [
+      [
+        51,
+        14
+      ],
+      [
+        52,
+        14
+      ],
+      [
+        53,
+        12
+      ],
+      [
+        53,
+        13
+      ],
+      [
+        53,
+        14
+      ],
+      [
+        54,
+        11
+      ],
+      [
+        54,
+        12
+      ],
+      [
+        54,
+        13
+      ],
+      [
+        54,
+        14
+      ],
+      [
+        54,
+        15
+      ],
+      [
+        55,
+        11
+      ],
+      [
+        55,
+        12
+      ],
+      [
+        59,
+        11
+      ],
+      [
+        60,
+        5
+      ],
+      [
+        60,
+        9
+      ],
+      [
+        60,
+        10
+      ],
+      [
+        61,
+        4
+      ],
+      [
+        61,
+        9
+      ],
+      [
+        61,
+        10
+      ],
+      [
+        61,
+        17
+      ],
+      [
+        62,
+        4
+      ],
+      [
+        62,
+        10
+      ],
+      [
+        62,
+        17
+      ],
+      [
+        62,
+        18
+      ],
+      [
+        63,
+        4
+      ],
+      [
+        63,
+        10
+      ],
+      [
+        63,
+        17
+      ],
+      [
+        63,
+        18
+      ],
+      [
+        65,
+        18
+      ],
+      [
+        65,
+        19
+      ],
+      [
+        65,
+        20
+      ],
+      [
+        65,
+        21
+      ],
+      [
+        65,
+        23
+      ],
+      [
+        66,
+        18
+      ],
+      [
+        66,
+        19
+      ],
+      [
+        66,
+        20
+      ],
+      [
+        66,
+        21
+      ],
+      [
+        66,
+        23
+      ],
+      [
+        67,
+        21
+      ],
+      [
+        67,
+        22
+      ],
+      [
+        68,
+        17
+      ],
+      [
+        68,
+        18
+      ]
+    ],
+    "reviewed_unchanged": false,
+    "alpha_unchanged": true,
+    "source": "source/look1_14_before.png",
+    "master": "editable/look1_14.aseprite",
+    "result": "refined/look1_14.png"
+  },
+  "touch1_15": {
+    "changed_pixels": [
+      [
+        61,
+        17
+      ],
+      [
+        62,
+        17
+      ],
+      [
+        62,
+        18
+      ],
+      [
+        63,
+        17
+      ],
+      [
+        63,
+        18
+      ],
+      [
+        64,
+        17
+      ]
+    ],
+    "reviewed_unchanged": false,
+    "alpha_unchanged": true,
+    "source": "source/touch1_15_before.png",
+    "master": "editable/touch1_15.aseprite",
+    "result": "refined/touch1_15.png"
+  },
+  "touch1_13": {
+    "changed_pixels": [
+      [
+        59,
+        21
+      ],
+      [
+        60,
+        21
+      ],
+      [
+        61,
+        21
+      ],
+      [
+        61,
+        22
+      ],
+      [
+        62,
+        21
+      ],
+      [
+        62,
+        22
+      ]
+    ],
+    "reviewed_unchanged": false,
+    "alpha_unchanged": true,
+    "source": "source/touch1_13_before.png",
+    "master": "editable/touch1_13.aseprite",
+    "result": "refined/touch1_13.png"
+  },
+  "touch1_08": {
+    "changed_pixels": [
+      [
+        60,
+        20
+      ],
+      [
+        61,
+        20
+      ],
+      [
+        61,
+        21
+      ],
+      [
+        62,
+        20
+      ],
+      [
+        62,
+        21
+      ],
+      [
+        63,
+        20
+      ]
+    ],
+    "reviewed_unchanged": false,
+    "alpha_unchanged": true,
+    "source": "source/touch1_08_before.png",
+    "master": "editable/touch1_08.aseprite",
+    "result": "refined/touch1_08.png"
+  }
+}
