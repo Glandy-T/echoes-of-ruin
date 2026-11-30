@@ -34,6 +34,29 @@ EYELID_SOFTENING = {
     "touch1_13": {(56, 22): WARM_LID, (60, 22): WARM_LID},
     "touch1_08": {(56, 22): WARM_LID, (60, 21): EYE_DARK, (61, 22): SIDE, (62, 22): WARM_LID},
 }
+# Rightward glance. Keep the darker brow and jaw, narrowing the wide warm-grey
+# stripe on the exposed cheek. Ease into and out of the longer held drawing.
+RIGHT_TURN_TONES = {
+    "look1_09": {
+        (67, 17): SIDE, (67, 18): SHADE, (67, 19): SHADE,
+    },
+    "look1_10": {
+        (59, 19): (137, 118, 112, 255), (63, 18): WARM_LID, (67, 17): SIDE, (68, 17): WARM_LID, (69, 18): WARM_LID,
+        (65, 18): SKIN, (65, 19): SKIN, (65, 20): SKIN, (65, 21): SKIN,
+        (65, 22): SKIN, (65, 23): SKIN, (66, 23): SKIN,
+        (67, 19): SHADE, (67, 20): SHADE, (68, 21): SIDE, (67, 23): SHADE,
+    },
+    "look1_12": {
+        (69, 17): WARM_LID, (68, 18): SIDE, (68, 19): SHADE, (68, 20): SHADE,
+    },
+    "look1_14": {
+        (63, 18): WARM_LID, (67, 17): SIDE, (68, 17): WARM_LID, (69, 18): WARM_LID,
+        (65, 18): SKIN, (65, 19): SKIN, (65, 20): SKIN, (65, 21): SKIN,
+        (65, 22): SKIN, (65, 23): SKIN, (66, 23): SKIN,
+        (67, 19): SHADE, (67, 20): SHADE, (68, 21): SIDE,
+    },
+}
+
 # Paint only marks isolated on an otherwise continuous skin plane; follow the
 # adjoining cheek's tone on the turned face. Connected jaw shadows stay intact.
 MOUTHS = {
@@ -200,6 +223,11 @@ def main():
         eyes.update(eyelids)
         paint_overlay(scratch / f"{name}_eyes.png", eyes, original)
         paint_overlay(scratch / f"{name}_mouth.png", mouth, original)
+        turn_tones = {
+            point: color for point, color in RIGHT_TURN_TONES.get(name, {}).items()
+            if (eyes | mouth).get(point, original.getpixel(point)) != color
+        }
+        paint_overlay(scratch / f"{name}_turn.png", turn_tones, original)
         subprocess.run([
             str(ASEPRITE), "-b", "--script-param", f"root={ROOT.as_posix()}",
             "--script-param", f"scratch={scratch.as_posix()}",
@@ -209,7 +237,7 @@ def main():
             image = output.convert("RGBA")
         after[name] = image
         expected = original.copy()
-        for point, color in (eyes | mouth).items():
+        for point, color in (eyes | mouth | turn_tones).items():
             expected.putpixel(point, color)
         assert image.tobytes() == expected.tobytes(), name
         found = set(image.crop(EYES[name]).getdata()) - {(0, 0, 0, 0)}
@@ -219,6 +247,7 @@ def main():
             "eye_colors_replaced": len(eyes),
             "mouth_pixels_filled": len(mouth),
             "eyelid_softening_pixels": len(eyelids),
+            "right_turn_tone_pixels": len(turn_tones),
             "other_pixels_changed": 0,
             "eye_pixels_outside_dark_green_and_warm_skin": 0,
             "included_in_playback": name not in UNUSED,

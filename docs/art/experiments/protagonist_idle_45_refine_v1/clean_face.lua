@@ -10,7 +10,8 @@ else
 end
 for _, pass in ipairs({
   { name="Facial cleanup - eye color", source="eyes" },
-  { name="Facial cleanup - mouth marks", source="mouth" }
+  { name="Facial cleanup - mouth marks", source="mouth" },
+  { name="Rightward glance - cheek and eye transition", source="turn" }
 }) do
   for _, layer in ipairs(sprite.layers) do
     if layer.name == pass.name then
