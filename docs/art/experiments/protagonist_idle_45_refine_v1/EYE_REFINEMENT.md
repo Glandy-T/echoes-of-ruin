@@ -13,3 +13,7 @@
 实机取用的 15 张图沿用原 Aseprite 图层，局部新增眼色和下脸两类修正层。分别重导出 19 份母版，与交付 PNG 逐像素相等。清理前快照在 face_before/。运行 clean_face.py 可重建本轮局部图层、导出和对照；需要重做较早的眼部校色时，完成 build_eye_refine.py 后再运行 clean_face.py。
 
 [3× 前后对照](heads_3x.png) · [标注图](face_masks_3x.png) · [逐帧检测](face_cleanup_qa.json)
+
+## 眼睑灰绿校准
+
+look1_08、look1_16、touch1_13、touch1_08 共调整 12 个像素。眼下的深色小点用原立绘的暖暗肤色接平，保留灰绿眼睑及低头姿势。[与原立绘同底色的 4× 对照](eyelids_4x.png)

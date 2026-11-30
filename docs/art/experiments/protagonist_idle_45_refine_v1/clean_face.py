@@ -25,6 +25,15 @@ SKIN = (229, 188, 152, 255)
 SHADE = (197, 168, 145, 255)
 SIDE = (153, 128, 123, 255)
 EYE_DARK = (74, 85, 80, 255)
+WARM_LID = (127, 107, 104, 255)
+# Only the lower eyelid and the eye-facing edge of the fringe on the four
+# reviewed poses. Keep the closed-eye posture and the original silhouette.
+EYELID_SOFTENING = {
+    "look1_08": {(58, 18): WARM_LID, (63, 18): EYE_DARK, (64, 18): WARM_LID},
+    "look1_16": {(56, 18): WARM_LID, (60, 18): WARM_LID, (66, 17): EYE_DARK},
+    "touch1_13": {(56, 22): WARM_LID, (60, 22): WARM_LID},
+    "touch1_08": {(56, 22): WARM_LID, (60, 21): EYE_DARK, (61, 22): SIDE, (62, 22): WARM_LID},
+}
 # Paint only marks isolated on an otherwise continuous skin plane; follow the
 # adjoining cheek's tone on the turned face. Connected jaw shadows stay intact.
 MOUTHS = {
@@ -104,6 +113,32 @@ def eye_edits(name, before, dark, warm):
     return {point: color for point, color in edits.items() if color != before.getpixel(point)}
 
 
+def lid_comparison(after):
+    crop = (47, 8, 79, 31)
+    width, height = 128, 92
+    row = height + 22
+    panel = Image.new("RGB", (5 * width, 2 * row), "#182225")
+    draw = ImageDraw.Draw(panel)
+    with Image.open(PALETTE_SOURCES[0]) as reference:
+        base = reference.convert("RGBA")
+    for y in (0, row):
+        image = base.crop(crop).resize((width, height), Image.Resampling.NEAREST)
+        panel.paste(image, (0, y + 20), image)
+        draw.text((6, y + 4), "01 reference", fill="white")
+    dark, warm = eye_colors()
+    for col, name in enumerate(EYELID_SOFTENING, start=1):
+        previous = before_image(name)
+        for point, color in eye_edits(name, previous, dark, warm).items():
+            previous.putpixel(point, color)
+        for point, color in MOUTHS.get(name, {}).items():
+            previous.putpixel(point, color)
+        for y, frame, label in ((0, previous, "before"), (row, after[name], "after")):
+            image = frame.crop(crop).resize((width, height), Image.Resampling.NEAREST)
+            panel.paste(image, (col * width, y + 20), image)
+            draw.text((col * width + 6, y + 4), f"{name} {label}", fill="white")
+    panel.save(ROOT / "eyelids_4x.png")
+
+
 def paint_overlay(path, changes, before):
     overlay = Image.new("RGBA", before.size)
     for point, color in changes.items():
@@ -159,6 +194,10 @@ def main():
         before[name] = original
         mouth = {point: color for point, color in MOUTHS.get(name, {}).items() if color != original.getpixel(point)}
         eyes = {point: color for point, color in eye_edits(name, original, dark, warm).items() if point not in mouth}
+        eyelids = EYELID_SOFTENING.get(name, {})
+        for point, color in eyelids.items():
+            assert eyes.get(point, original.getpixel(point)) != color, (name, point)
+        eyes.update(eyelids)
         paint_overlay(scratch / f"{name}_eyes.png", eyes, original)
         paint_overlay(scratch / f"{name}_mouth.png", mouth, original)
         subprocess.run([
@@ -179,11 +218,13 @@ def main():
             "eye_band": EYES[name],
             "eye_colors_replaced": len(eyes),
             "mouth_pixels_filled": len(mouth),
+            "eyelid_softening_pixels": len(eyelids),
             "other_pixels_changed": 0,
             "eye_pixels_outside_dark_green_and_warm_skin": 0,
             "included_in_playback": name not in UNUSED,
         }
     sheet(before, after)
+    lid_comparison(after)
     (ROOT / "face_cleanup_qa.json").write_text(json.dumps(report, indent=2) + "\n")
     print("Eye-family audit and Aseprite export checks passed on", len(report), "action frames")
 

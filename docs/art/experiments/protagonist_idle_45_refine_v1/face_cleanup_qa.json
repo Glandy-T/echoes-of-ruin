@@ -8,6 +8,7 @@
     ],
     "eye_colors_replaced": 7,
     "mouth_pixels_filled": 1,
+    "eyelid_softening_pixels": 0,
     "other_pixels_changed": 0,
     "eye_pixels_outside_dark_green_and_warm_skin": 0,
     "included_in_playback": true
@@ -21,6 +22,7 @@
     ],
     "eye_colors_replaced": 3,
     "mouth_pixels_filled": 0,
+    "eyelid_softening_pixels": 0,
     "other_pixels_changed": 0,
     "eye_pixels_outside_dark_green_and_warm_skin": 0,
     "included_in_playback": true
@@ -34,6 +36,7 @@
     ],
     "eye_colors_replaced": 10,
     "mouth_pixels_filled": 0,
+    "eyelid_softening_pixels": 0,
     "other_pixels_changed": 0,
     "eye_pixels_outside_dark_green_and_warm_skin": 0,
     "included_in_playback": true
@@ -47,6 +50,7 @@
     ],
     "eye_colors_replaced": 4,
     "mouth_pixels_filled": 0,
+    "eyelid_softening_pixels": 0,
     "other_pixels_changed": 0,
     "eye_pixels_outside_dark_green_and_warm_skin": 0,
     "included_in_playback": true
@@ -60,6 +64,7 @@
     ],
     "eye_colors_replaced": 7,
     "mouth_pixels_filled": 0,
+    "eyelid_softening_pixels": 0,
     "other_pixels_changed": 0,
     "eye_pixels_outside_dark_green_and_warm_skin": 0,
     "included_in_playback": false
@@ -73,6 +78,7 @@
     ],
     "eye_colors_replaced": 5,
     "mouth_pixels_filled": 0,
+    "eyelid_softening_pixels": 0,
     "other_pixels_changed": 0,
     "eye_pixels_outside_dark_green_and_warm_skin": 0,
     "included_in_playback": true
@@ -86,6 +92,7 @@
     ],
     "eye_colors_replaced": 8,
     "mouth_pixels_filled": 0,
+    "eyelid_softening_pixels": 0,
     "other_pixels_changed": 0,
     "eye_pixels_outside_dark_green_and_warm_skin": 0,
     "included_in_playback": true
@@ -97,8 +104,9 @@
       66,
       20
     ],
-    "eye_colors_replaced": 11,
+    "eye_colors_replaced": 14,
     "mouth_pixels_filled": 2,
+    "eyelid_softening_pixels": 3,
     "other_pixels_changed": 0,
     "eye_pixels_outside_dark_green_and_warm_skin": 0,
     "included_in_playback": true
@@ -112,6 +120,7 @@
     ],
     "eye_colors_replaced": 9,
     "mouth_pixels_filled": 2,
+    "eyelid_softening_pixels": 0,
     "other_pixels_changed": 0,
     "eye_pixels_outside_dark_green_and_warm_skin": 0,
     "included_in_playback": true
@@ -125,6 +134,7 @@
     ],
     "eye_colors_replaced": 9,
     "mouth_pixels_filled": 3,
+    "eyelid_softening_pixels": 0,
     "other_pixels_changed": 0,
     "eye_pixels_outside_dark_green_and_warm_skin": 0,
     "included_in_playback": true
@@ -138,6 +148,7 @@
     ],
     "eye_colors_replaced": 18,
     "mouth_pixels_filled": 3,
+    "eyelid_softening_pixels": 0,
     "other_pixels_changed": 0,
     "eye_pixels_outside_dark_green_and_warm_skin": 0,
     "included_in_playback": false
@@ -151,6 +162,7 @@
     ],
     "eye_colors_replaced": 13,
     "mouth_pixels_filled": 1,
+    "eyelid_softening_pixels": 0,
     "other_pixels_changed": 0,
     "eye_pixels_outside_dark_green_and_warm_skin": 0,
     "included_in_playback": true
@@ -164,6 +176,7 @@
     ],
     "eye_colors_replaced": 15,
     "mouth_pixels_filled": 2,
+    "eyelid_softening_pixels": 0,
     "other_pixels_changed": 0,
     "eye_pixels_outside_dark_green_and_warm_skin": 0,
     "included_in_playback": false
@@ -177,6 +190,7 @@
     ],
     "eye_colors_replaced": 9,
     "mouth_pixels_filled": 2,
+    "eyelid_softening_pixels": 0,
     "other_pixels_changed": 0,
     "eye_pixels_outside_dark_green_and_warm_skin": 0,
     "included_in_playback": true
@@ -190,6 +204,7 @@
     ],
     "eye_colors_replaced": 18,
     "mouth_pixels_filled": 5,
+    "eyelid_softening_pixels": 0,
     "other_pixels_changed": 0,
     "eye_pixels_outside_dark_green_and_warm_skin": 0,
     "included_in_playback": false
@@ -201,8 +216,9 @@
       69,
       20
     ],
-    "eye_colors_replaced": 11,
+    "eye_colors_replaced": 14,
     "mouth_pixels_filled": 1,
+    "eyelid_softening_pixels": 3,
     "other_pixels_changed": 0,
     "eye_pixels_outside_dark_green_and_warm_skin": 0,
     "included_in_playback": true
@@ -216,6 +232,7 @@
     ],
     "eye_colors_replaced": 3,
     "mouth_pixels_filled": 2,
+    "eyelid_softening_pixels": 0,
     "other_pixels_changed": 0,
     "eye_pixels_outside_dark_green_and_warm_skin": 0,
     "included_in_playback": true
@@ -227,8 +244,9 @@
       65,
       24
     ],
-    "eye_colors_replaced": 0,
+    "eye_colors_replaced": 2,
     "mouth_pixels_filled": 1,
+    "eyelid_softening_pixels": 2,
     "other_pixels_changed": 0,
     "eye_pixels_outside_dark_green_and_warm_skin": 0,
     "included_in_playback": true
@@ -240,8 +258,9 @@
       66,
       24
     ],
-    "eye_colors_replaced": 2,
+    "eye_colors_replaced": 6,
     "mouth_pixels_filled": 0,
+    "eyelid_softening_pixels": 4,
     "other_pixels_changed": 0,
     "eye_pixels_outside_dark_green_and_warm_skin": 0,
     "included_in_playback": true
