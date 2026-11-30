@@ -11,7 +11,16 @@ local corner = Color{r=127,g=107,b=104}
 local mid=Color{r=153,g=128,b=123}
 -- Each strip spans every exposed eye pixel, including the far-eye area when it
 -- peeks through the fringe.  It does not extend to the larger cheek or hair.
+local transitions = {["look1_01"]=true, ["look1_03"]=true, ["look1_07"]=true, ["look1_08"]=true, ["look1_09"]=true, ["look1_12"]=true, ["look1_16"]=true}
 local strips={
+  ["look1_01"]={52,14,64,19},
+  ["look1_03"]={50,14,60,19},
+  ["look1_07"]={52,14,64,19},
+  ["look1_08"]={52,14,65,19},
+  ["look1_09"]={53,14,68,19},
+  ["look1_12"]={53,14,70,19},
+  ["look1_16"]={52,14,68,19},
+
   ["look1_02"]={52,14,60,19}, ["look1_04"]={50,14,58,19},
   ["look1_06"]={51,14,59,19}, ["look1_10"]={53,15,68,20},
   ["look1_14"]={52,15,68,20}, ["touch1_15"]={53,15,66,20},
@@ -46,6 +55,14 @@ local function nearest_reference(c)
   return best
 end
 local edits = {
+  ["look1_01"]={{55,17,soft},{56,17,dark},{57,17,corner},{56,18,corner},{60,17,soft},{61,17,dark},{62,17,soft},{61,18,corner}},
+  ["look1_03"]={{54,16,soft},{55,16,dark},{56,16,soft},{55,17,corner}},
+  ["look1_07"]={{55,17,soft},{56,17,dark},{57,17,soft},{56,18,corner},{60,17,corner},{61,17,dark},{62,17,soft},{61,18,corner}},
+  ["look1_08"]={{55,17,soft},{56,17,dark},{57,17,soft},{56,18,corner},{61,17,soft},{62,17,dark},{63,17,soft},{62,18,corner}},
+  ["look1_09"]={{58,17,soft},{59,17,dark},{60,17,soft},{59,18,corner},{65,16,soft},{66,17,dark},{67,17,corner}},
+  ["look1_12"]={{57,17,soft},{58,17,dark},{59,17,soft},{59,18,corner},{62,17,soft},{63,17,dark},{64,17,soft},{63,18,corner},{68,17,soft},{69,17,corner}},
+  ["look1_16"]={{56,17,soft},{57,17,dark},{58,17,corner},{57,18,corner},{63,17,soft},{64,17,dark},{65,17,soft},{64,18,corner}},
+
   ["look1_02"] = {{55,16,soft},{56,16,dark},{57,16,soft},{58,15,soft},{58,16,corner},{56,17,corner},{57,17,corner}},
   ["look1_04"] = {{53,16,soft},{54,16,dark},{55,16,corner},{54,17,corner}},
   ["look1_06"] = {{54,16,soft},{55,16,dark},{56,15,soft},{56,16,soft},{55,17,corner}},
@@ -71,6 +88,7 @@ local edits = {
 }
 
 for name, pixels in pairs(edits) do
+  if app.params.transitions_only ~= "true" or transitions[name] then
   local sprite = app.open(root .. "/source/" .. name .. "_before.png")
   sprite.layers[1].name = "PixelLab selected action pose"
   local source=sprite.cels[1].image
@@ -85,12 +103,43 @@ for name, pixels in pairs(edits) do
       local lx,ly=x-position.x,y-position.y
       if lx>=0 and ly>=0 and lx<source.width and ly<source.height then
         local c=Color(source:getPixel(lx,ly))
-        if c.alpha==255 then palette_pixels:drawPixel(x,y,nearest_reference(c)) end
+        if c.alpha==255 then
+          local mapped = nearest_reference(c)
+          if transitions[name] and 0.2126*mapped.red + 0.7152*mapped.green + 0.0722*mapped.blue > 194.1174 then
+            mapped = Color{r=229,g=188,b=152}
+          end
+          palette_pixels:drawPixel(x,y,mapped)
+        end
       end
     end
   end
   sprite:newCel(palette_layer,1,palette_pixels,Point(0,0))
-  if name == "look1_10" or name == "look1_14" then
+  if transitions[name] then
+    local tones = Image(128,128,ColorMode.RGB)
+    tones:clear()
+    for y=0,28 do
+      for x=32,90 do
+        -- The eye-strip layer owns this area. Calibrate the remaining head
+        -- against the same approved skin and hair families.
+        if x<strip[1] or x>strip[3] or y<strip[2] or y>strip[4] then
+          local lx,ly=x-position.x,y-position.y
+          if lx>=0 and ly>=0 and lx<source.width and ly<source.height then
+            local c=Color(source:getPixel(lx,ly))
+            if c.alpha==255 then
+              local mapped=nearest_reference(c)
+              if 0.2126*mapped.red + 0.7152*mapped.green + 0.0722*mapped.blue > 194.1174 then
+                mapped=Color{r=229,g=188,b=152}
+              end
+              tones:drawPixel(x,y,mapped)
+            end
+          end
+        end
+      end
+    end
+    local layer=sprite:newLayer()
+    layer.name="Head tone calibration"
+    sprite:newCel(layer,1,tones,Point(0,0))
+  elseif name == "look1_10" or name == "look1_14" then
     local original=sprite.cels[1].image
     local source_pos=sprite.cels[1].position
     local tones=Image(128,128,ColorMode.RGB)
@@ -127,4 +176,5 @@ for name, pixels in pairs(edits) do
   sprite:saveAs(root .. "/editable/" .. name .. ".aseprite")
   sprite:saveCopyAs(root .. "/refined/" .. name .. ".png")
   sprite:close()
+  end
 end

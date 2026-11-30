@@ -5,6 +5,13 @@ const DUMP := "res://.delivery_uploads/protagonist_idle_45_refine_v1/"
 const CONTACT_REFINED := preload("contact.gdshader")
 const DURATIONS := [1050, 750, 950, 650]
 const PERIOD := 3.4
+# Source exposure and hold in milliseconds. Zero is the accepted resting pose.
+const LOOK_TIMING := [
+	Vector2i(0, 180), Vector2i(1, 200), Vector2i(2, 200), Vector2i(3, 200),
+	Vector2i(4, 200), Vector2i(6, 750), Vector2i(7, 200), Vector2i(8, 200),
+	Vector2i(9, 200), Vector2i(10, 750), Vector2i(12, 200), Vector2i(14, 200),
+	Vector2i(16, 200), Vector2i(0, 180),
+]
 
 var phase_start := 0.0
 var cycle_scale := 1.0
@@ -22,6 +29,12 @@ func _load_selection() -> void:
 		sequences.B[i].ms = DURATIONS[i]
 	if "--probe-feet" in OS.get_cmdline_user_args():
 		return
+	var rest: String = sequences.look[0].file
+	var look_frames: Array = []
+	for exposure: Vector2i in LOOK_TIMING:
+		var file := rest if exposure.x == 0 else "look1_%02d.png" % exposure.x
+		look_frames.append({"file":file, "ms":exposure.y})
+	sequences.look = look_frames
 	for action in ["look", "touch"]:
 		for entry: Dictionary in sequences[action]:
 			var file := String(entry.file).get_file()
@@ -170,7 +183,7 @@ func capture_review() -> void:
 	contact_shadow.hide()
 	await _snapshot("foot_no_shadow")
 	_sync_character_grounding()
-	var report := {"viewport":[640,360], "fps":20, "poses":[], "cycles_s":cycle_lengths}
+	var report := {"viewport":[640,360], "fps":20, "poses":[], "cycles_s":cycle_lengths, "look_sequence":sequences.look}
 	for key in ["left_xz","right_xz"]:
 		var xz: Vector2 = new_shadow_material.get_shader_parameter(key)
 		var uv := render_camera.unproject_position(contact_shadow.to_global(Vector3(xz.x, 0, xz.y)))

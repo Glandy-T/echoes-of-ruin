@@ -57,6 +57,6 @@
     "run_check_07": 314
   },
   "duration_s": 20.0,
-  "distinct_states": 15,
+  "distinct_states": 22,
   "max_face_channel_error": 0
 }

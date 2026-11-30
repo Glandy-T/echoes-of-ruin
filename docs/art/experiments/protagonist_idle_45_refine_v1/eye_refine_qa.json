@@ -1,4 +1,195 @@
 {
+  "look1_01": {
+    "changed_pixels": [
+      [
+        52,
+        17
+      ],
+      [
+        52,
+        19
+      ],
+      [
+        53,
+        7
+      ],
+      [
+        53,
+        9
+      ],
+      [
+        55,
+        8
+      ],
+      [
+        55,
+        17
+      ],
+      [
+        55,
+        23
+      ],
+      [
+        55,
+        24
+      ],
+      [
+        56,
+        17
+      ],
+      [
+        56,
+        18
+      ],
+      [
+        57,
+        17
+      ],
+      [
+        57,
+        18
+      ],
+      [
+        58,
+        17
+      ],
+      [
+        58,
+        28
+      ],
+      [
+        59,
+        13
+      ],
+      [
+        59,
+        14
+      ],
+      [
+        59,
+        15
+      ],
+      [
+        59,
+        18
+      ],
+      [
+        59,
+        28
+      ],
+      [
+        60,
+        15
+      ],
+      [
+        60,
+        16
+      ],
+      [
+        60,
+        17
+      ],
+      [
+        60,
+        18
+      ],
+      [
+        60,
+        27
+      ],
+      [
+        61,
+        4
+      ],
+      [
+        61,
+        17
+      ],
+      [
+        61,
+        18
+      ],
+      [
+        62,
+        17
+      ],
+      [
+        63,
+        2
+      ],
+      [
+        63,
+        4
+      ],
+      [
+        65,
+        21
+      ],
+      [
+        66,
+        16
+      ],
+      [
+        66,
+        19
+      ]
+    ],
+    "reviewed_unchanged": false,
+    "alpha_unchanged": true,
+    "source": "source/look1_01_before.png",
+    "master": "editable/look1_01.aseprite",
+    "result": "refined/look1_01.png",
+    "visible_eye_mask": [
+      [
+        55,
+        17
+      ],
+      [
+        56,
+        17
+      ],
+      [
+        57,
+        17
+      ],
+      [
+        56,
+        18
+      ],
+      [
+        60,
+        17
+      ],
+      [
+        61,
+        17
+      ],
+      [
+        62,
+        17
+      ],
+      [
+        61,
+        18
+      ]
+    ],
+    "full_eye_strip": [
+      52,
+      14,
+      65,
+      20
+    ],
+    "full_eye_strip_uses_two_reference_palette": true,
+    "far_eye": "occluded by fringe or turn angle; no fabricated mirrored eye",
+    "cheek_sample": [
+      59,
+      21
+    ],
+    "cheek_rec709_luma": 194.117,
+    "eye_band_max_allowed_rec709_luma": 194.117,
+    "offending_bright_eye_band_pixels": 0,
+    "eye_colours_from_approved_palette": true
+  },
   "look1_02": {
     "changed_pixels": [
       [
@@ -88,6 +279,141 @@
     "cheek_sample": [
       55,
       19
+    ],
+    "cheek_rec709_luma": 194.117,
+    "eye_band_max_allowed_rec709_luma": 194.117,
+    "offending_bright_eye_band_pixels": 0,
+    "eye_colours_from_approved_palette": true
+  },
+  "look1_03": {
+    "changed_pixels": [
+      [
+        51,
+        15
+      ],
+      [
+        51,
+        16
+      ],
+      [
+        52,
+        8
+      ],
+      [
+        53,
+        8
+      ],
+      [
+        53,
+        14
+      ],
+      [
+        53,
+        15
+      ],
+      [
+        54,
+        13
+      ],
+      [
+        54,
+        14
+      ],
+      [
+        54,
+        16
+      ],
+      [
+        54,
+        17
+      ],
+      [
+        55,
+        14
+      ],
+      [
+        55,
+        16
+      ],
+      [
+        55,
+        17
+      ],
+      [
+        56,
+        16
+      ],
+      [
+        57,
+        16
+      ],
+      [
+        57,
+        17
+      ],
+      [
+        57,
+        23
+      ],
+      [
+        59,
+        28
+      ],
+      [
+        61,
+        17
+      ],
+      [
+        61,
+        18
+      ],
+      [
+        61,
+        20
+      ],
+      [
+        62,
+        18
+      ],
+      [
+        66,
+        26
+      ]
+    ],
+    "reviewed_unchanged": false,
+    "alpha_unchanged": true,
+    "source": "source/look1_03_before.png",
+    "master": "editable/look1_03.aseprite",
+    "result": "refined/look1_03.png",
+    "visible_eye_mask": [
+      [
+        54,
+        16
+      ],
+      [
+        55,
+        16
+      ],
+      [
+        56,
+        16
+      ],
+      [
+        55,
+        17
+      ]
+    ],
+    "full_eye_strip": [
+      50,
+      14,
+      61,
+      20
+    ],
+    "full_eye_strip_uses_two_reference_palette": true,
+    "far_eye": "occluded by fringe or turn angle; no fabricated mirrored eye",
+    "cheek_sample": [
+      55,
+      20
     ],
     "cheek_rec709_luma": 194.117,
     "eye_band_max_allowed_rec709_luma": 194.117,
@@ -226,6 +552,431 @@
     "cheek_sample": [
       55,
       19
+    ],
+    "cheek_rec709_luma": 194.117,
+    "eye_band_max_allowed_rec709_luma": 194.117,
+    "offending_bright_eye_band_pixels": 0,
+    "eye_colours_from_approved_palette": true
+  },
+  "look1_07": {
+    "changed_pixels": [
+      [
+        55,
+        17
+      ],
+      [
+        56,
+        5
+      ],
+      [
+        56,
+        17
+      ],
+      [
+        56,
+        18
+      ],
+      [
+        57,
+        15
+      ],
+      [
+        57,
+        17
+      ],
+      [
+        57,
+        22
+      ],
+      [
+        58,
+        14
+      ],
+      [
+        58,
+        16
+      ],
+      [
+        58,
+        17
+      ],
+      [
+        58,
+        25
+      ],
+      [
+        58,
+        28
+      ],
+      [
+        59,
+        14
+      ],
+      [
+        59,
+        28
+      ],
+      [
+        60,
+        17
+      ],
+      [
+        60,
+        28
+      ],
+      [
+        61,
+        17
+      ],
+      [
+        61,
+        18
+      ],
+      [
+        62,
+        17
+      ],
+      [
+        63,
+        19
+      ],
+      [
+        65,
+        19
+      ],
+      [
+        66,
+        18
+      ],
+      [
+        67,
+        18
+      ],
+      [
+        67,
+        19
+      ]
+    ],
+    "reviewed_unchanged": false,
+    "alpha_unchanged": true,
+    "source": "source/look1_07_before.png",
+    "master": "editable/look1_07.aseprite",
+    "result": "refined/look1_07.png",
+    "visible_eye_mask": [
+      [
+        55,
+        17
+      ],
+      [
+        56,
+        17
+      ],
+      [
+        57,
+        17
+      ],
+      [
+        56,
+        18
+      ],
+      [
+        60,
+        17
+      ],
+      [
+        61,
+        17
+      ],
+      [
+        62,
+        17
+      ],
+      [
+        61,
+        18
+      ]
+    ],
+    "full_eye_strip": [
+      52,
+      14,
+      65,
+      20
+    ],
+    "full_eye_strip_uses_two_reference_palette": true,
+    "far_eye": "occluded by fringe or turn angle; no fabricated mirrored eye",
+    "cheek_sample": [
+      60,
+      21
+    ],
+    "cheek_rec709_luma": 194.117,
+    "eye_band_max_allowed_rec709_luma": 194.117,
+    "offending_bright_eye_band_pixels": 0,
+    "eye_colours_from_approved_palette": true
+  },
+  "look1_08": {
+    "changed_pixels": [
+      [
+        51,
+        16
+      ],
+      [
+        55,
+        17
+      ],
+      [
+        56,
+        17
+      ],
+      [
+        56,
+        18
+      ],
+      [
+        57,
+        17
+      ],
+      [
+        58,
+        28
+      ],
+      [
+        59,
+        17
+      ],
+      [
+        59,
+        28
+      ],
+      [
+        60,
+        15
+      ],
+      [
+        60,
+        26
+      ],
+      [
+        61,
+        15
+      ],
+      [
+        61,
+        17
+      ],
+      [
+        62,
+        13
+      ],
+      [
+        62,
+        14
+      ],
+      [
+        62,
+        17
+      ],
+      [
+        62,
+        18
+      ],
+      [
+        63,
+        14
+      ],
+      [
+        63,
+        17
+      ],
+      [
+        70,
+        22
+      ]
+    ],
+    "reviewed_unchanged": false,
+    "alpha_unchanged": true,
+    "source": "source/look1_08_before.png",
+    "master": "editable/look1_08.aseprite",
+    "result": "refined/look1_08.png",
+    "visible_eye_mask": [
+      [
+        55,
+        17
+      ],
+      [
+        56,
+        17
+      ],
+      [
+        57,
+        17
+      ],
+      [
+        56,
+        18
+      ],
+      [
+        61,
+        17
+      ],
+      [
+        62,
+        17
+      ],
+      [
+        63,
+        17
+      ],
+      [
+        62,
+        18
+      ]
+    ],
+    "full_eye_strip": [
+      52,
+      14,
+      66,
+      20
+    ],
+    "full_eye_strip_uses_two_reference_palette": true,
+    "far_eye": "occluded by fringe or turn angle; no fabricated mirrored eye",
+    "cheek_sample": [
+      60,
+      21
+    ],
+    "cheek_rec709_luma": 194.117,
+    "eye_band_max_allowed_rec709_luma": 194.117,
+    "offending_bright_eye_band_pixels": 0,
+    "eye_colours_from_approved_palette": true
+  },
+  "look1_09": {
+    "changed_pixels": [
+      [
+        51,
+        15
+      ],
+      [
+        57,
+        28
+      ],
+      [
+        58,
+        17
+      ],
+      [
+        58,
+        28
+      ],
+      [
+        59,
+        17
+      ],
+      [
+        59,
+        18
+      ],
+      [
+        59,
+        22
+      ],
+      [
+        60,
+        17
+      ],
+      [
+        60,
+        23
+      ],
+      [
+        62,
+        16
+      ],
+      [
+        64,
+        16
+      ],
+      [
+        65,
+        16
+      ],
+      [
+        66,
+        17
+      ],
+      [
+        67,
+        13
+      ],
+      [
+        67,
+        15
+      ],
+      [
+        67,
+        17
+      ],
+      [
+        67,
+        22
+      ],
+      [
+        67,
+        26
+      ],
+      [
+        67,
+        27
+      ],
+      [
+        68,
+        16
+      ]
+    ],
+    "reviewed_unchanged": false,
+    "alpha_unchanged": true,
+    "source": "source/look1_09_before.png",
+    "master": "editable/look1_09.aseprite",
+    "result": "refined/look1_09.png",
+    "visible_eye_mask": [
+      [
+        58,
+        17
+      ],
+      [
+        59,
+        17
+      ],
+      [
+        60,
+        17
+      ],
+      [
+        59,
+        18
+      ],
+      [
+        65,
+        16
+      ],
+      [
+        66,
+        17
+      ],
+      [
+        67,
+        17
+      ]
+    ],
+    "full_eye_strip": [
+      53,
+      14,
+      69,
+      20
+    ],
+    "full_eye_strip_uses_two_reference_palette": true,
+    "far_eye": "occluded by fringe or turn angle; no fabricated mirrored eye",
+    "cheek_sample": [
+      62,
+      21
     ],
     "cheek_rec709_luma": 194.117,
     "eye_band_max_allowed_rec709_luma": 194.117,
@@ -453,6 +1204,177 @@
     "cheek_sample": [
       61,
       19
+    ],
+    "cheek_rec709_luma": 194.117,
+    "eye_band_max_allowed_rec709_luma": 194.117,
+    "offending_bright_eye_band_pixels": 0,
+    "eye_colours_from_approved_palette": true
+  },
+  "look1_12": {
+    "changed_pixels": [
+      [
+        56,
+        23
+      ],
+      [
+        56,
+        24
+      ],
+      [
+        57,
+        17
+      ],
+      [
+        57,
+        28
+      ],
+      [
+        58,
+        17
+      ],
+      [
+        58,
+        19
+      ],
+      [
+        58,
+        28
+      ],
+      [
+        59,
+        17
+      ],
+      [
+        59,
+        19
+      ],
+      [
+        60,
+        26
+      ],
+      [
+        62,
+        16
+      ],
+      [
+        62,
+        17
+      ],
+      [
+        63,
+        17
+      ],
+      [
+        63,
+        18
+      ],
+      [
+        64,
+        16
+      ],
+      [
+        64,
+        17
+      ],
+      [
+        65,
+        13
+      ],
+      [
+        65,
+        15
+      ],
+      [
+        65,
+        24
+      ],
+      [
+        66,
+        16
+      ],
+      [
+        67,
+        23
+      ],
+      [
+        67,
+        27
+      ],
+      [
+        68,
+        17
+      ],
+      [
+        68,
+        18
+      ],
+      [
+        69,
+        17
+      ],
+      [
+        70,
+        14
+      ]
+    ],
+    "reviewed_unchanged": false,
+    "alpha_unchanged": true,
+    "source": "source/look1_12_before.png",
+    "master": "editable/look1_12.aseprite",
+    "result": "refined/look1_12.png",
+    "visible_eye_mask": [
+      [
+        57,
+        17
+      ],
+      [
+        58,
+        17
+      ],
+      [
+        59,
+        17
+      ],
+      [
+        59,
+        18
+      ],
+      [
+        62,
+        17
+      ],
+      [
+        63,
+        17
+      ],
+      [
+        64,
+        17
+      ],
+      [
+        63,
+        18
+      ],
+      [
+        68,
+        17
+      ],
+      [
+        69,
+        17
+      ]
+    ],
+    "full_eye_strip": [
+      53,
+      14,
+      71,
+      20
+    ],
+    "full_eye_strip_uses_two_reference_palette": true,
+    "far_eye": "occluded by fringe or turn angle; no fabricated mirrored eye",
+    "cheek_sample": [
+      64,
+      21
     ],
     "cheek_rec709_luma": 194.117,
     "eye_band_max_allowed_rec709_luma": 194.117,
@@ -700,6 +1622,137 @@
     "cheek_sample": [
       61,
       19
+    ],
+    "cheek_rec709_luma": 194.117,
+    "eye_band_max_allowed_rec709_luma": 194.117,
+    "offending_bright_eye_band_pixels": 0,
+    "eye_colours_from_approved_palette": true
+  },
+  "look1_16": {
+    "changed_pixels": [
+      [
+        56,
+        17
+      ],
+      [
+        57,
+        17
+      ],
+      [
+        57,
+        18
+      ],
+      [
+        57,
+        19
+      ],
+      [
+        58,
+        17
+      ],
+      [
+        58,
+        28
+      ],
+      [
+        59,
+        28
+      ],
+      [
+        63,
+        17
+      ],
+      [
+        64,
+        13
+      ],
+      [
+        64,
+        16
+      ],
+      [
+        64,
+        17
+      ],
+      [
+        64,
+        18
+      ],
+      [
+        65,
+        14
+      ],
+      [
+        65,
+        17
+      ],
+      [
+        65,
+        18
+      ],
+      [
+        67,
+        18
+      ],
+      [
+        67,
+        22
+      ],
+      [
+        70,
+        18
+      ]
+    ],
+    "reviewed_unchanged": false,
+    "alpha_unchanged": true,
+    "source": "source/look1_16_before.png",
+    "master": "editable/look1_16.aseprite",
+    "result": "refined/look1_16.png",
+    "visible_eye_mask": [
+      [
+        56,
+        17
+      ],
+      [
+        57,
+        17
+      ],
+      [
+        58,
+        17
+      ],
+      [
+        57,
+        18
+      ],
+      [
+        63,
+        17
+      ],
+      [
+        64,
+        17
+      ],
+      [
+        65,
+        17
+      ],
+      [
+        64,
+        18
+      ]
+    ],
+    "full_eye_strip": [
+      52,
+      14,
+      69,
+      20
+    ],
+    "full_eye_strip_uses_two_reference_palette": true,
+    "far_eye": "occluded by fringe or turn angle; no fabricated mirrored eye",
+    "cheek_sample": [
+      61,
+      21
     ],
     "cheek_rec709_luma": 194.117,
     "eye_band_max_allowed_rec709_luma": 194.117,
