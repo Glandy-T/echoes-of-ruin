@@ -8,12 +8,47 @@ local dark = Color{r=74,g=85,b=80}
 local soft = Color{r=111,g=99,b=93}
 local corner = Color{r=127,g=107,b=104}
 
-local skin=Color{r=190,g=153,b=127}
 local mid=Color{r=153,g=128,b=123}
+-- Each strip spans every exposed eye pixel, including the far-eye area when it
+-- peeks through the fringe.  It does not extend to the larger cheek or hair.
+local strips={
+  ["look1_02"]={52,14,60,19}, ["look1_04"]={50,14,58,19},
+  ["look1_06"]={51,14,59,19}, ["look1_10"]={53,15,68,20},
+  ["look1_14"]={52,15,68,20}, ["touch1_15"]={53,15,66,20},
+  ["touch1_13"]={56,19,64,24}, ["touch1_08"]={56,18,65,23},
+}
+local function color_distance(a,b)
+  return (a.red-b.red)^2+(a.green-b.green)^2+(a.blue-b.blue)^2
+end
+local reference={}
+local reference_seen={}
+for _,path in ipairs({root.."/../protagonist_idle_45_breath_r3/45/01.png",root.."/../protagonist_side_eye_v4/side.png"}) do
+  local image=Image{fromFile=path}
+  for y=0,image.height-1 do
+    for x=0,image.width-1 do
+      local c=Color(image:getPixel(x,y))
+      if c.alpha==255 then
+        local key=c.red..","..c.green..","..c.blue
+        if not reference_seen[key] then
+          reference_seen[key]=true
+          reference[#reference+1]=c
+        end
+      end
+    end
+  end
+end
+local function nearest_reference(c)
+  local best,best_distance=reference[1],math.huge
+  for _,candidate in ipairs(reference) do
+    local candidate_distance=color_distance(c,candidate)
+    if candidate_distance<best_distance then best,best_distance=candidate,candidate_distance end
+  end
+  return best
+end
 local edits = {
-  ["look1_02"] = {{55,16,soft},{56,16,dark},{57,16,soft},{56,17,corner},{57,17,skin}},
-  ["look1_04"] = {{53,16,soft},{54,16,dark},{55,16,corner},{54,17,skin}},
-  ["look1_06"] = {{54,16,soft},{55,16,dark},{56,16,soft},{55,17,corner}},
+  ["look1_02"] = {{55,16,soft},{56,16,dark},{57,16,soft},{58,15,soft},{58,16,corner},{56,17,corner},{57,17,corner}},
+  ["look1_04"] = {{53,16,soft},{54,16,dark},{55,16,corner},{54,17,corner}},
+  ["look1_06"] = {{54,16,soft},{55,16,dark},{56,15,soft},{56,16,soft},{55,17,corner}},
   ["look1_10"] = {
     {61,17,soft}, {62,17,dark}, {63,17,soft},
     {62,18,dark}, {63,18,soft}, {68,17,soft}, {68,18,corner},
@@ -22,8 +57,13 @@ local edits = {
     {61,17,soft}, {62,17,dark}, {63,17,soft},
     {62,18,dark}, {63,18,soft}, {68,17,soft}, {68,18,corner},
   },
-  ["touch1_15"] = {{61,17,soft},{62,17,dark},{63,17,dark},{64,17,soft},{62,18,corner},{63,18,skin}},
-  ["touch1_13"] = {{59,21,soft},{60,21,dark},{61,21,soft},{62,21,corner},{61,22,mid},{62,22,skin}},
+  ["touch1_15"] = {
+    {55,16,soft},{56,16,corner},{57,16,soft},{58,16,corner},
+    {56,17,dark},{57,17,soft},{58,17,corner},
+    {61,17,soft},{62,17,dark},{63,17,dark},{64,17,soft},
+    {61,18,corner},{62,18,corner},{63,18,corner},
+  },
+  ["touch1_13"] = {{59,21,soft},{60,21,dark},{61,21,soft},{62,21,corner},{61,22,mid},{62,22,mid}},
   ["touch1_08"] = {
     {60,20,soft}, {61,20,dark}, {62,20,dark}, {63,20,soft},
     {61,21,dark}, {62,21,corner},
@@ -33,6 +73,23 @@ local edits = {
 for name, pixels in pairs(edits) do
   local sprite = app.open(root .. "/source/" .. name .. "_before.png")
   sprite.layers[1].name = "PixelLab selected action pose"
+  local source=sprite.cels[1].image
+  local position=sprite.cels[1].position
+  local strip=strips[name]
+  local palette_layer=sprite:newLayer()
+  palette_layer.name="Aseprite full eye-strip reference palette cleanup"
+  local palette_pixels=Image(128,128,ColorMode.RGB)
+  palette_pixels:clear()
+  for y=strip[2],strip[4] do
+    for x=strip[1],strip[3] do
+      local lx,ly=x-position.x,y-position.y
+      if lx>=0 and ly>=0 and lx<source.width and ly<source.height then
+        local c=Color(source:getPixel(lx,ly))
+        if c.alpha==255 then palette_pixels:drawPixel(x,y,nearest_reference(c)) end
+      end
+    end
+  end
+  sprite:newCel(palette_layer,1,palette_pixels,Point(0,0))
   if name == "look1_10" or name == "look1_14" then
     local original=sprite.cels[1].image
     local source_pos=sprite.cels[1].position

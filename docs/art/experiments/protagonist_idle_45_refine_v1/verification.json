@@ -2,22 +2,6 @@
   "foot": {
     "before": {
       "left": {
-        "visible_shadow_pixels": 57,
-        "rows": [
-          245,
-          248
-        ]
-      },
-      "right": {
-        "visible_shadow_pixels": 28,
-        "rows": [
-          245,
-          248
-        ]
-      }
-    },
-    "after": {
-      "left": {
         "visible_shadow_pixels": 44,
         "rows": [
           243,
@@ -31,7 +15,46 @@
           249
         ]
       }
+    },
+    "after": {
+      "left": {
+        "visible_shadow_pixels": 133,
+        "rows": [
+          243,
+          250
+        ]
+      },
+      "right": {
+        "visible_shadow_pixels": 101,
+        "rows": [
+          242,
+          250
+        ]
+      }
     }
+  },
+  "one_component_pixels": {
+    "standing": 301,
+    "walk_check_00": 379,
+    "walk_check_01": 383,
+    "walk_check_02": 299,
+    "walk_check_03": 286,
+    "walk_check_04": 293,
+    "walk_check_05": 373,
+    "walk_check_06": 381,
+    "walk_check_07": 392,
+    "walk_check_08": 304,
+    "walk_check_09": 286,
+    "walk_check_10": 293,
+    "walk_check_11": 363,
+    "run_check_00": 443,
+    "run_check_01": 289,
+    "run_check_02": 346,
+    "run_check_03": 314,
+    "run_check_04": 449,
+    "run_check_05": 282,
+    "run_check_06": 330,
+    "run_check_07": 314
   },
   "duration_s": 20.0,
   "distinct_states": 15,

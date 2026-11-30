@@ -32,6 +32,34 @@ def feet():
     out.save(ROOT/"feet_2x.png")
     return report
 
+def gait_review():
+    labels = ["standing"] + [f"walk_check_{i:02}" for i in range(12)] + [f"run_check_{i:02}" for i in range(8)]
+    counts = {}
+    for label in labels:
+        mask = (rgb(label+"_mask_on") != rgb(label+"_mask_off")).any(axis=2)
+        pixels = set(zip(*np.where(mask)))
+        assert pixels, label
+        size = len(pixels)
+        todo = [pixels.pop()]
+        while todo:
+            y,x = todo.pop()
+            for point in ((y+1,x),(y-1,x),(y,x+1),(y,x-1)):
+                if point in pixels:
+                    pixels.remove(point)
+                    todo.append(point)
+        assert not pixels, f"Split shadow: {label}"
+        counts[label] = size
+    sheet = Image.new("RGB",(3*336,2*184),"#152024")
+    draw = ImageDraw.Draw(sheet)
+    for i,index in enumerate((0,3,6)):
+        for j,version in enumerate(("before","after")):
+            capture = Image.fromarray(rgb(f"walk_{index:02}_{version}"))
+            crop = capture.crop((272,220,356,260)).resize((336,160),Image.Resampling.NEAREST)
+            sheet.paste(crop,(i*336,j*184+24))
+            draw.text((i*336+12,j*184+5),f"WALK {index+1:02}   {version.upper()}",fill="white")
+    sheet.save(ROOT/"walking_2x.png")
+    return counts
+
 def swatches(pixels, slots):
     colors, counts = np.unique(pixels.reshape(-1,3),axis=0,return_counts=True)
     samples = np.repeat(colors, np.maximum(1,np.sqrt(counts).astype(int)),axis=0)
@@ -88,7 +116,7 @@ def main():
     assert tick==len(poses)==400 and im.size==(1280,720)
     assert any("#blink" in p for p in poses) and all(any(s in p for p in poses) for s in ("look1_","touch1_"))
     assert all(3.4*.88 <= s <= 3.4*1.12 for s in take["cycles_s"])
-    (ROOT/"verification.json").write_text(json.dumps(dict(foot=feet(),duration_s=tick/20,distinct_states=len(states),max_face_channel_error=max_err),indent=2))
+    (ROOT/"verification.json").write_text(json.dumps(dict(foot=feet(),one_component_pixels=gait_review(),duration_s=tick/20,distinct_states=len(states),max_face_channel_error=max_err),indent=2))
 
 if __name__=="__main__":
     main()

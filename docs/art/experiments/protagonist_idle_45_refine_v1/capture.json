@@ -6,6 +6,7 @@
 		3.71138467788696
 	],
 	"fps": 20,
+	"gait_weights_checked": 20,
 	"left_xz": [
 		-0.15765380859375,
 		-0.0885820388793945
@@ -14,7 +15,6 @@
 		306.324523925781,
 		244.676879882813
 	],
-	"original_gait_contacts_checked": 20,
 	"poses": [
 		"selected/B/01.png",
 		"selected/B/01.png",

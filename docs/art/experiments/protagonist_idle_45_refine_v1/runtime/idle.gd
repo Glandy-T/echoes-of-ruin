@@ -9,6 +9,7 @@ const PERIOD := 3.4
 var phase_start := 0.0
 var cycle_scale := 1.0
 var old_shadow := false
+var comparison_material: ShaderMaterial
 var idle_plane: PlaneMesh
 var gait_plane: Mesh
 var new_shadow_material: ShaderMaterial
@@ -71,6 +72,12 @@ func _sole_centre(pixel: Vector2) -> Vector2:
 	var local := contact_shadow.to_local(hit)
 	return Vector2(local.x, local.z)
 
+func _stride_envelope(contact: Vector4) -> Vector2:
+	var flip := -1.0 if paper_hero.flip_h else 1.0
+	var left := (contact.x - 64.0) * paper_hero.pixel_size * flip if contact.z > 0.0 else 0.0
+	var right := (contact.y - 64.0) * paper_hero.pixel_size * flip if contact.w > 0.0 else 0.0
+	return Vector2((left + right) * 0.29, clampf(0.27 + absf(right - left) * 0.27, 0.29, 0.46))
+
 func _sync_character_grounding() -> void:
 	super._sync_character_grounding()
 	if not is_instance_valid(contact_shadow):
@@ -81,12 +88,61 @@ func _sync_character_grounding() -> void:
 		idle_plane.size = Vector2(1.6, 1.0)
 		new_shadow_material = ShaderMaterial.new()
 		new_shadow_material.shader = CONTACT_REFINED
-	var use_idle := not old_shadow and style_building_enabled and not paper_walking and not corridor_view
-	contact_shadow.mesh = idle_plane if use_idle else gait_plane
-	contact_shadow.material_override = new_shadow_material if use_idle else contact_material
-	if use_idle and contact_shadow.visible:
-		new_shadow_material.set_shader_parameter("left_xz", _sole_centre(Vector2(51.0, 124.0)))
-		new_shadow_material.set_shader_parameter("right_xz", _sole_centre(Vector2(66.5, 127.0)))
+		comparison_material = ShaderMaterial.new()
+		comparison_material.shader = preload("contact_before.gdshader")
+	var unified := style_building_enabled and not corridor_view
+	var original_gait := old_shadow and paper_walking
+	var use_plane := unified and not original_gait
+	contact_shadow.mesh = idle_plane if use_plane else gait_plane
+	contact_shadow.material_override = (comparison_material if old_shadow else new_shadow_material) if use_plane else contact_material
+	if not use_plane or not contact_shadow.visible:
+		return
+	var left := _sole_centre(Vector2(51.0, 124.0))
+	var right := _sole_centre(Vector2(66.5, 127.0))
+	var weights := Vector2.ONE
+	if paper_walking:
+		weights = Vector2(foot_contacts.z, foot_contacts.w)
+		var flip := -1.0 if paper_hero.flip_h else 1.0
+		var scale_x := paper_hero.pixel_size * flip
+		left = Vector2((foot_contacts.x - 64.0) * scale_x, -0.025)
+		right = Vector2((foot_contacts.y - 64.0) * scale_x, 0.025)
+		# A missing contact is stored as x=0 in the gait table. Keep the
+		# airborne side near the body's axis; never expand toward that sentinel.
+		if weights.y <= 0.0:
+			right.x = 0.0
+		if weights.x <= 0.0:
+			left.x = 0.0
+	var active := comparison_material if old_shadow else new_shadow_material
+	active.set_shader_parameter("left_xz", left)
+	active.set_shader_parameter("right_xz", right)
+	if not old_shadow:
+		active.set_shader_parameter("stance_weight", weights)
+		var centre := (left + right) * 0.5
+		var radius := Vector2(0.169, 0.145) + (right-left).abs()*Vector2(0.5,0.45)
+		if paper_walking:
+			var gait := RUN_CONTACTS if run_drawings.has(paper_hero.texture) else WALK_CONTACTS
+			var t := fposmod(stride_phase,1.0) * gait.size()
+			var i := floori(t) % gait.size()
+			var envelope := _stride_envelope(gait[i]).lerp(_stride_envelope(gait[(i+1)%gait.size()]), smoothstep(0.0,1.0,t-floorf(t)))
+			centre = Vector2(envelope.x, 0.0)
+			radius = Vector2(envelope.y, 0.176)
+		active.set_shader_parameter("body_xz", centre)
+		active.set_shader_parameter("body_radius", radius)
+
+func _measure_blob(label: String) -> void:
+	# Reveal the full ground shape for connectivity checks; beauty stills keep the actor.
+	var sprites := [paper_hero, bloom_paper_hero, door_glow_actor]
+	var visibility := []
+	for sprite: Sprite3D in sprites:
+		visibility.append(sprite.visible)
+		sprite.hide()
+	await _snapshot(label + "_mask_on")
+	contact_shadow.hide()
+	await _snapshot(label + "_mask_off")
+	for i in sprites.size():
+		sprites[i].visible = visibility[i]
+	_sync_character_grounding()
+
 
 func _snapshot(name: String) -> void:
 	await RenderingServer.frame_post_draw
@@ -120,27 +176,47 @@ func capture_review() -> void:
 		var uv := render_camera.unproject_position(contact_shadow.to_global(Vector3(xz.x, 0, xz.y)))
 		report[key] = [xz.x,xz.y]
 		report[key + "_screen"] = [uv.x,uv.y]
+	await _measure_blob("standing")
+	var saved_velocity := player.velocity
+	var samples := 0
+	for gait in [WALK_CONTACTS, RUN_CONTACTS]:
+		for i in gait.size():
+			paper_walking = true
+			var running: bool = gait.size() == RUN_CONTACTS.size()
+			paper_hero.texture = run_drawings[i] if running else walk_drawings[i]
+			bloom_paper_hero.texture = paper_hero.texture
+			paper_light_material.set_shader_parameter("paper_texture", paper_hero.texture)
+			stride_phase = (float(i) + 0.05) / gait.size()
+			foot_contacts = gait[i]
+			_sync_character_grounding()
+			assert(contact_shadow.material_override == new_shadow_material)
+			var weights: Vector2 = new_shadow_material.get_shader_parameter("stance_weight")
+			assert(weights == Vector2(foot_contacts.z, foot_contacts.w))
+			await _measure_blob(("run_check_%02d" if running else "walk_check_%02d") % i)
+			samples += 1
+	report["gait_weights_checked"] = samples
+	# Take three exposures through the normal walk drawing / contact selection.
+	player.velocity = Vector3(-1.1,0,0)
+	for index in [0,3,6]:
+		stride_phase = (index + 0.1) / WALK_CONTACTS.size()
+		_update_paper_animation(0.0)
+		assert(paper_walking and stride_index == index and foot_contacts == WALK_CONTACTS[index])
+		# The evidence camera pauses _process, which normally binds the active drawing.
+		paper_light_material.set_shader_parameter("paper_texture", paper_hero.texture)
+		for legacy in [true,false]:
+			old_shadow = legacy
+			_sync_character_grounding()
+			await _snapshot("walk_%02d_%s" % [index, "before" if legacy else "after"])
+		await _measure_blob("walk_%02d" % index)
+	player.velocity = saved_velocity
+	paper_walking = false
+	reset_after_movement = false
+	foot_contacts = IDLE_CONTACT
+	_set_entry(sequences.B[0], false)
+	_sync_character_grounding()
 	if "--probe-feet" in OS.get_cmdline_user_args():
-		FileAccess.open(DUMP + "feet.json", FileAccess.WRITE).store_string(JSON.stringify(report))
 		get_tree().quit()
 		return
-	var gait_samples := 0
-	paper_walking = true
-	for gait in [WALK_CONTACTS, RUN_CONTACTS]:
-		for contact: Vector4 in gait:
-			foot_contacts = contact
-			_sync_character_grounding()
-			assert(contact_shadow.mesh == gait_plane and contact_shadow.material_override == contact_material)
-			var sign_x := -1.0 if paper_hero.flip_h else 1.0
-			var centres: Vector2 = contact_material.get_shader_parameter("contacts")
-			assert(centres.is_equal_approx((Vector2(contact.x,contact.y)-Vector2(64,64))*paper_hero.pixel_size*sign_x))
-			var weights: Vector2 = contact_material.get_shader_parameter("weights")
-			assert(weights.is_equal_approx(Vector2(contact.z, contact.w)))
-			gait_samples += 1
-	report["original_gait_contacts_checked"] = gait_samples
-	paper_walking = false
-	foot_contacts = IDLE_CONTACT
-	_sync_character_grounding()
 	for i in 400:
 		if i in [115, 245]:
 			var key := InputEventKey.new()
