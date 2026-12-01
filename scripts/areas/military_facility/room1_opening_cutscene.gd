@@ -10,20 +10,20 @@ const OPENING_ART := "res://assets/art/room1_v4/opening/"
 const FLUID_SHADER := preload("res://shaders/room1_v4/opening_pod_fluid.gdshader")
 const SUBTITLE_FONT := preload("res://assets/fonts/DotGothic16-Regular.ttf")
 
-const SHOT1_END := 10.6
-const SHOT2_END := 18.8
-const SHOT3_END := 27.6
-const SHOT4_END := 33.4
-const SHOT5_END := 38.8
+const SHOT1_END := 11.2
+const SHOT2_END := 20.0
+const SHOT3_END := 29.4
+const SHOT4_END := 35.8
+const SHOT5_END := 41.6
 const FADE_IN_GAMEPLAY := 1.15
 
 ## Independent PA broadcast subtitle timeline [start_s, end_s, text]
 ## Line 1 begins in pitch darkness (1.10s); Shot 1 flickers awake right around its midpoint (~3.90s).
 const SUBTITLES := [
 	[1.10, 7.10, "当施設……予備電……臨界……ました"],
-	[8.40, 14.60, "……内各設備……供……停止……す"],
-	[16.20, 22.40, "……区画の収容……緊急覚……ます"],
-	[24.00, 29.80, "各担……所定……従い対……ださい"],
+	[8.80, 15.00, "……内各設備……供……停止……す"],
+	[16.80, 23.20, "……区画の収容……緊急覚……ます"],
+	[25.00, 31.00, "各担……所定……従い対……ださい"],
 ]
 
 var _room: Node3D
@@ -290,14 +290,23 @@ func _apply_camera(pos: Vector3, target: Vector3, fov: float, up := Vector3.UP) 
 		_room.bloom_camera.global_transform = cam.global_transform
 
 
+func _shot_fade_alpha(local_t: float, duration: float, fade_in_s := 0.75, fade_out_s := 0.75) -> float:
+	var a := 0.0
+	if fade_in_s > 0.0 and local_t < fade_in_s:
+		a = maxf(a, 1.0 - clampf(local_t / fade_in_s, 0.0, 1.0))
+	if fade_out_s > 0.0 and local_t > duration - fade_out_s:
+		a = maxf(a, clampf((local_t - (duration - fade_out_s)) / fade_out_s, 0.0, 1.0))
+	return smoothstep(0.0, 1.0, a)
+
+
 func _update_shot(t: float) -> void:
 	if t < SHOT1_END:
 		# Phase 0 (0.0..3.90s): Pitch black screen while Line 1 starts playing in the dark.
 		# Phase 1 (3.90..4.68s): Fluorescent ballast flickers awake mid-line while camera holds still.
-		# Phase 2 (4.68..10.6s): Lamp stabilizes and camera begins an unhurried, cold horizontal drift.
+		# Phase 2 (4.68..11.20s): Lamp stabilizes, slowly drifts, then fades gently to black before Shot 2.
 		_current_shot = 1
 		var raw_u := clampf((t - 4.68) / (SHOT1_END - 4.68), 0.0, 1.0)
-		var glide_u := pow(raw_u, 1.2)
+		var glide_u := pow(raw_u, 1.15)
 		var x := lerpf(3.4, 8.2, glide_u)
 		_apply_camera(Vector3(x, 2.72, -4.0), Vector3(x, 2.72, -9.3), 24.0)
 
@@ -329,7 +338,7 @@ func _update_shot(t: float) -> void:
 			fade_a = lerpf(0.88, 0.0, smoothstep(0.0, 1.0, settle_u))
 			energy *= lerpf(0.55, 1.0, settle_u)
 		else:
-			fade_a = 0.0
+			fade_a = _shot_fade_alpha(t, SHOT1_END, 0.0, 0.75)
 			# One weary ballast dip partway through the slow ceiling glide
 			if (t > 7.45 and t < 7.60) or (t > 7.72 and t < 7.82):
 				energy *= 0.70
@@ -338,15 +347,14 @@ func _update_shot(t: float) -> void:
 		_fade_rect.color.a = fade_a
 
 	elif t < SHOT2_END:
-		# Shot 2 (8.2s): Slow screen-centric drift past dark dead pods (P19 -> P18 -> ease-out hold on P17 red screen)
+		# Shot 2 (8.8s): Even, unhurried constant-speed drift past dark pods (P19 -> P18 -> P17 full reveal), then fade out
 		if _current_shot != 2:
 			_current_shot = 2
 			_set_room_lamp_energy(_room.LIGHT_ENERGY)
-			_fade_rect.color.a = 0.0
+		var dur := SHOT2_END - SHOT1_END
 		var local_t := t - SHOT1_END
-		var glide_dur := 5.4
-		var raw_u := clampf(local_t / glide_dur, 0.0, 1.0)
-		var u := 1.0 - pow(1.0 - raw_u, 2.2) # gentle decelerating settle right onto P17
+		# Uniform pace distributed across the whole shot; once P17 red screen is cleanly centered (~7.55s), brief breath & fade out
+		var u := clampf(local_t / 7.55, 0.0, 1.0)
 		var start_anchor := _p19_disp + Vector3(0.18, 0.0, 0.0)
 		var end_anchor := _p17_disp + Vector3(0.12, 0.0, 0.0)
 		var anchor := start_anchor.lerp(end_anchor, u)
@@ -354,18 +362,17 @@ func _update_shot(t: float) -> void:
 		var tgt_off := Vector3(-0.04, -0.02, -0.05)
 		_apply_camera(anchor + cam_off, anchor + tgt_off, 25.5)
 
-		# Sparse, weary crimson fault dips once settled on P17
+		# One subtle crimson fault dip as P17's red screen comes fully into view
 		var flick := 1.0
-		if local_t > 5.35 and local_t < 5.52:
-			flick = 0.44
-		elif local_t > 5.66 and local_t < 5.76:
-			flick = 0.64
-		elif local_t > 7.05 and local_t < 7.18:
-			flick = 0.52
+		if local_t > 6.85 and local_t < 7.00:
+			flick = 0.46
+		elif local_t > 7.12 and local_t < 7.22:
+			flick = 0.65
 		_set_p17_energy(flick)
+		_fade_rect.color.a = _shot_fade_alpha(local_t, dur, 0.75, 0.75)
 
 	elif t < SHOT3_END:
-		# Shot 3 (8.8s): Slow overhead P12 drift from foot-end lid (12, no screen) -> frosted fluid glass waking up
+		# Shot 3 (9.4s): Slow overhead P12 drift from foot-end lid (12, no screen) -> frosted fluid glass waking up
 		if _current_shot != 3:
 			_current_shot = 3
 			_set_p17_energy(1.0)
@@ -373,21 +380,24 @@ func _update_shot(t: float) -> void:
 			_supine_sprite.visible = true
 			_supine_sprite.texture = _tex_supine_closed
 			_fluid_mesh.visible = true
+		var dur := SHOT3_END - SHOT2_END
 		var local_t := t - SHOT2_END
-		# Brief stillness on "12", then unhurried 5.0s crawl toward the frosted window
-		var u := smoothstep(0.0, 1.0, clampf((local_t - 0.55) / 5.05, 0.0, 1.0))
+		# Fade in calmly on "12", then unhurried even glide (5.2s) toward the frosted window
+		var raw_u := clampf((local_t - 0.75) / 5.20, 0.0, 1.0)
+		var u := lerpf(raw_u, smoothstep(0.0, 1.0, raw_u), 0.35)
 		var z := lerpf(-7.08, -8.16, u)
 		_apply_camera(Vector3(3.525, 2.05, z), Vector3(3.525, 0.55, z), 25.0, Vector3(0.0, 0.0, -1.0))
 
 		# Slow, cold breathing internal light pulse inside the cryo fluid chamber
 		var pulse := 0.85 + 0.22 * sin(local_t * 1.15)
 		_fluid_mat.set_shader_parameter("glow_pulse", pulse)
-		# Rest calmly on closed eyes for ~1.6s before consciousness slowly returns
-		if local_t >= 7.15:
+		# Rest calmly on closed eyes (~1.4s) before consciousness slowly returns
+		if local_t >= 7.35:
 			_supine_sprite.texture = _tex_supine_waking
+		_fade_rect.color.a = _shot_fade_alpha(local_t, dur, 0.75, 0.80)
 
 	elif t < SHOT4_END:
-		# Shot 4 (5.8s): Lower-left oblique closeup of P12 mechanical lid opening heavily and slowly
+		# Shot 4 (6.4s): Lower-left oblique closeup of P12 mechanical lid opening heavily and slowly
 		if _current_shot != 4:
 			_current_shot = 4
 			_supine_sprite.visible = false
@@ -396,17 +406,19 @@ func _update_shot(t: float) -> void:
 			if _room.screen_proxies.has("P12"):
 				_room.screen_proxies["P12"].visible = true
 			_room._sync_complete_screen_sources()
+		var dur := SHOT4_END - SHOT3_END
 		var local_t := t - SHOT3_END
-		var lid_u := clampf((local_t - 0.80) / 3.80, 0.0, 1.0)
+		var lid_u := clampf((local_t - 0.80) / 3.90, 0.0, 1.0)
 		var prog := smoothstep(0.0, 1.0, lid_u)
 		_room.standard.set_open_progress(prog)
 		_room._sync_complete_room_pose()
 		var pos := Vector3(2.34, 0.34, -6.42).lerp(Vector3(2.32, 0.38, -6.48), prog)
 		var tgt := Vector3(3.45, 0.48, -7.92).lerp(Vector3(3.52, 0.64, -7.92), prog)
 		_apply_camera(pos, tgt, 33.0)
+		_fade_rect.color.a = _shot_fade_alpha(local_t, dur, 0.75, 0.75)
 
 	else:
-		# Shot 5 (5.4s): Silent macro facing P12's lower side wall — hesitant bare feet touching the cold floor
+		# Shot 5 (5.8s): Silent macro facing P12's lower side wall — hesitant bare feet touching the cold floor
 		if _current_shot != 5:
 			_current_shot = 5
 			_room.standard.set_open_immediate(true)
@@ -417,20 +429,21 @@ func _update_shot(t: float) -> void:
 			_room._sync_complete_room_pose()
 			if _room.room_pods.has("P11"):
 				_room.room_pods["P11"].visible = false
+		var dur := SHOT5_END - SHOT4_END
 		var local_t := t - SHOT4_END
 		_apply_camera(Vector3(1.52, 0.16, -7.65), Vector3(3.01, 0.13, -7.65), 22.5)
 
 		var base_y: float = 63.0 * _room.paper_hero.pixel_size
-		if local_t < 0.95:
+		if local_t < 1.25:
 			_foot_sprite.visible = false
 			_foot_shadow.visible = false
-		elif local_t < 2.35:
-			var d_u := smoothstep(0.0, 1.0, (local_t - 0.95) / 1.40)
+		elif local_t < 2.65:
+			var d_u := smoothstep(0.0, 1.0, (local_t - 1.25) / 1.40)
 			_foot_sprite.visible = true
 			_foot_sprite.texture = _tex_foot_step1
 			_foot_sprite.global_position = Vector3(lerpf(2.86, 2.83, d_u), base_y + lerpf(0.13, 0.015, d_u), -7.65)
 			_foot_shadow.visible = d_u > 0.72
-		elif local_t < 3.35:
+		elif local_t < 3.65:
 			_foot_sprite.visible = true
 			_foot_sprite.texture = _tex_foot_step2
 			_foot_sprite.global_position = Vector3(2.82, base_y, -7.65)
@@ -441,11 +454,8 @@ func _update_shot(t: float) -> void:
 			_foot_sprite.global_position = Vector3(2.82, base_y, -7.65)
 			_foot_shadow.visible = true
 
-		# Unhurried fade to black after both bare feet settle on the cold concrete
-		if local_t > 4.35:
-			_fade_rect.color.a = clampf((local_t - 4.35) / 1.05, 0.0, 1.0)
-		else:
-			_fade_rect.color.a = 0.0
+		# Fade in softly from Shot 4, then unhurried fade to black after both bare feet settle
+		_fade_rect.color.a = _shot_fade_alpha(local_t, dur, 0.75, 1.10)
 
 
 func _update_subtitles(t: float) -> void:
