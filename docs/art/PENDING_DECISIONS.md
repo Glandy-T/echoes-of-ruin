@@ -29,7 +29,8 @@
 
 - **待审 · Room 1 对话头像与调查特写首版**。按 12/01 定稿接入 F5。先审格兰四张 72×72 头像和五张 320×210 调查特写，再决定是否做局部精修。[原生像素、放大与正式实机](experiments/room1_dialogue_assets_v1/preview.html)
   - **困惑头像通过**。采用低头沉吟方向，等四张均通过后一起导入。[144×144 实机并排](experiments/room1_dialogue_assets_v1/confused_r2/preview.html)
-  - **当前先审不安头像 r4**。r3 采用原头像与文字提示生成，画风接近，但眼神略像瞪人。r4 在 Aseprite 微调眉毛转折、上眼睑和嘴线。[144×144 实机并排](experiments/room1_dialogue_assets_v1/uneasy_r4/preview.html)。后续参考图和概念稿用于定方向，确认后用项目原头像与文字提示交 PixelLab，再看游戏实际大小。
+  - **不安头像 r4 通过**。选 Aseprite 微调眉形、眼睑和嘴线版，与其余头像一并导入。[144×144 实机并排](experiments/room1_dialogue_assets_v1/uneasy_r4/preview.html)
+  - **当前先审冷淡概念**。参考 Jill 的克制表情，试平眉、半垂眼和短平嘴线来表达格兰的冷吐槽。[参考与概念稿](experiments/room1_dialogue_assets_v1/deadpan_r2/README.md)。概念确认后才把项目原头像和文字提示交给 PixelLab。
 
 
 容易定的放前面，先把积压清掉；镜头最难，放后面单独慢慢看。
