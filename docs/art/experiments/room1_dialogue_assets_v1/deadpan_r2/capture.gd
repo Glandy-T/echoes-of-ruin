@@ -1,5 +1,6 @@
 extends SceneTree
-## Run with --script and this file's absolute path. Append -- --eye-review for r3.
+## Run with --script and this file's absolute path. Append -- --eye-review for r3
+## or -- --aligned-eye-review for r4.
 
 const TITLE := "res://scenes/core/title_screen.tscn"
 const ROOM := "res://scenes/areas/military_facility/cryo_room_4f_01_3d.tscn"
@@ -61,10 +62,19 @@ func _capture() -> void:
 		portrait.texture,
 		_candidate("deadpan_r2/deadpan_r2.png"),
 	]
-	var eye_review := OS.get_cmdline_user_args().has("--eye-review")
-	var output_dir := REVIEW + ("deadpan_r3/evidence/" if eye_review else "deadpan_r2/evidence/")
-	if eye_review:
+	var revision := "r2"
+	var arguments := OS.get_cmdline_user_args()
+	if arguments.has("--eye-review"):
+		revision = "r3"
 		textures = [_candidate("deadpan_r2/deadpan_r2.png"), _candidate("deadpan_r3/deadpan_r3.png")]
+	elif arguments.has("--aligned-eye-review"):
+		revision = "r4"
+		textures = [
+			load("res://assets/art/protagonist/portraits/neutral.png"),
+			_candidate("deadpan_r3/deadpan_r3.png"),
+			_candidate("deadpan_r4/deadpan_r4.png"),
+		]
+	var output_dir := REVIEW + "deadpan_" + revision + "/evidence/"
 	var bounds := Rect2i(portrait.get_global_rect())
 	var strip := Image.create_empty(textures.size() * bounds.size.x, bounds.size.y, false, Image.FORMAT_RGB8)
 	paused = true
@@ -78,7 +88,6 @@ func _capture() -> void:
 		if index == textures.size() - 2:
 			assert(image.save_png(output_dir + "game_previous.png") == OK)
 		if index == textures.size() - 1:
-			var label := "r3" if eye_review else "r2"
-			assert(image.save_png(output_dir + "game_" + label + ".png") == OK)
+			assert(image.save_png(output_dir + "game_" + revision + ".png") == OK)
 	assert(strip.save_png(output_dir + "portraits_game_size.png") == OK)
 	quit()
