@@ -11,7 +11,7 @@ uniform float glow_pulse : hint_range(0.0, 2.0) = 1.0;
 void fragment() {
 	// Snap UV onto a coarse pixel grid so fluid shimmer matches Room 1's retro pixel scale!
 	vec2 p_uv = floor(UV * vec2(72.0, 32.0)) / vec2(72.0, 32.0);
-	float t = TIME * 0.85;
+	float t = TIME * 0.42;
 
 	// Two gentle interfering fluid/caustic waves drifting slowly lengthwise across the cryo chamber
 	float w1 = sin(p_uv.x * 13.0 + p_uv.y * 6.0 - t * 1.15);
