@@ -3,12 +3,14 @@ extends CanvasLayer
 const EXPRESSION_IDS := [
 	&"neutral",
 	&"confused",
+	&"uneasy",
 	&"wary",
 	&"deadpan",
 	&"surprised",
 	&"sad",
 	&"bitter_smile",
 ]
+const PORTRAIT_DIR := "res://assets/art/protagonist/portraits/"
 
 @onready var text_box: Panel = $TextBox
 @onready var text_label: Label = $TextBox/TextLabel
@@ -44,6 +46,7 @@ var _interaction_order: Array[int] = []
 var _dialogue_open := false
 var _dialogue_pages: Array[String] = []
 var _dialogue_expression_ids: Array[StringName] = []
+var _dialogue_detail_textures: Array[Texture2D] = []
 var _dialogue_page_index := 0
 var _player: Node
 var _expression_textures: Dictionary = {}
@@ -83,8 +86,14 @@ func _ready() -> void:
 	language_option.select(0)
 
 	_player = get_tree().get_first_node_in_group("player")
-	for expression_id in EXPRESSION_IDS:
-		_expression_textures[expression_id] = portrait_texture.texture
+	var fallback: Texture2D = portrait_texture.texture
+	var neutral_path := PORTRAIT_DIR + "neutral.png"
+	if ResourceLoader.exists(neutral_path):
+		fallback = load(neutral_path)
+	for expression_id: StringName in EXPRESSION_IDS:
+		var path := PORTRAIT_DIR + String(expression_id) + ".png"
+		_expression_textures[expression_id] = load(path) if ResourceLoader.exists(path) else fallback
+	_apply_expression(&"neutral")
 	_refresh_interaction_name()
 
 
@@ -112,8 +121,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
-func start_dialogue(pages: Array[String], expression_ids: Array[StringName] = []) -> void:
-	_open_dialogue(null, pages, expression_ids)
+func start_dialogue(
+	pages: Array[String],
+	expression_ids: Array[StringName] = [],
+	detail_textures: Array[Texture2D] = []
+) -> void:
+	_open_dialogue(pages, expression_ids, detail_textures)
 
 
 func start_detail_dialogue(
@@ -121,7 +134,10 @@ func start_detail_dialogue(
 	pages: Array[String],
 	expression_ids: Array[StringName] = []
 ) -> void:
-	_open_dialogue(detail_texture, pages, expression_ids)
+	var detail_textures: Array[Texture2D] = []
+	detail_textures.resize(pages.size())
+	detail_textures.fill(detail_texture)
+	_open_dialogue(pages, expression_ids, detail_textures)
 
 
 func close_dialogue() -> void:
@@ -131,6 +147,7 @@ func close_dialogue() -> void:
 	_dialogue_open = false
 	_dialogue_pages.clear()
 	_dialogue_expression_ids.clear()
+	_dialogue_detail_textures.clear()
 	_dialogue_page_index = 0
 	dialogue_panel.visible = false
 	detail_overlay.visible = false
@@ -200,9 +217,9 @@ func hide_text() -> void:
 
 
 func _open_dialogue(
-	detail_texture: Texture2D,
 	pages: Array[String],
-	expression_ids: Array[StringName]
+	expression_ids: Array[StringName],
+	detail_textures: Array[Texture2D]
 ) -> void:
 	if pages.is_empty():
 		return
@@ -212,11 +229,10 @@ func _open_dialogue(
 	_cancel_temporary_text()
 	_dialogue_pages.append_array(pages)
 	_dialogue_expression_ids.append_array(expression_ids)
+	_dialogue_detail_textures.append_array(detail_textures)
 	_dialogue_page_index = 0
 	_dialogue_open = true
 
-	detail_texture_rect.texture = detail_texture
-	detail_overlay.visible = detail_texture != null
 	dialogue_panel.visible = true
 	pause_button.visible = false
 	_set_player_input_locked(true)
@@ -234,6 +250,11 @@ func _advance_dialogue() -> void:
 
 func _show_dialogue_page() -> void:
 	dialogue_text.text = _dialogue_pages[_dialogue_page_index]
+	var detail: Texture2D
+	if _dialogue_page_index < _dialogue_detail_textures.size():
+		detail = _dialogue_detail_textures[_dialogue_page_index]
+	detail_texture_rect.texture = detail
+	detail_overlay.visible = detail != null
 	var expression_id: StringName = &"neutral"
 	if _dialogue_page_index < _dialogue_expression_ids.size():
 		expression_id = _dialogue_expression_ids[_dialogue_page_index]

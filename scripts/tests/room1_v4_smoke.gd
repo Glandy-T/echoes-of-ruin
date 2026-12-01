@@ -1,12 +1,13 @@
 extends SceneTree
 
 const TITLE_SCENE := "res://scenes/core/title_screen.tscn"
-const CAPTURE_DIR := "user://room1_v4_smoke/"
+const CAPTURE_DIR := "user://room1_dialogue_smoke/"
+const SCRIPT := preload("res://scripts/areas/military_facility/room1_investigation_dialogue.gd")
 const FORMAL_ROOM_SCENE := "res://scenes/areas/military_facility/cryo_room_4f_01_3d.tscn"
 
 
 func _initialize() -> void:
-	create_timer(45.0, true).timeout.connect(_timeout)
+	create_timer(120.0, true).timeout.connect(_timeout)
 	call_deferred("run_checks")
 
 
@@ -71,6 +72,7 @@ func run_checks() -> void:
 	assert(title.settings_menu.visible and not title.main_menu.visible)
 	title.hint_check_box.button_pressed = false
 	assert(not root.get_node("GameState").interaction_hints_enabled)
+	title.hint_check_box.button_pressed = true
 	title.back_button.pressed.emit()
 	assert(title.main_menu.visible and not title.settings_menu.visible)
 
@@ -84,12 +86,8 @@ func run_checks() -> void:
 	assert(bool(root.get_node("GameState").get_flag(&"room1_play_mode", false)))
 	assert(not room.info.get_parent().visible)
 	assert(room.review_ui.is_dialogue_open() and room.input_locked)
-	await save_character_shot("opening")
-
-	# The inherited opening dialogue still uses Enter/dialogue_advance and releases input.
-	await tap(&"dialogue_advance")
-	await tap(&"dialogue_advance")
-	assert(not room.review_ui.is_dialogue_open() and not room.input_locked)
+	await verify_pages(room, SCRIPT.OPENING, {0: "opening"})
+	assert(not room.input_locked)
 	await check_v4(room)
 
 	# The controller reads physical WASD state.  In headless CI its explicit
@@ -104,17 +102,6 @@ func run_checks() -> void:
 	assert(room.player.global_position.distance_to(start_position) > 0.02)
 	if room.animation != null:
 		await check_shift_run(room)
-
-	# The existing P12 information-panel interaction remains reachable with E.
-	room.teleport_player(Vector3(3.525, 0.05, -5.9))
-	await _physics_frames(12)
-	assert(room.player_near)
-	await tap(&"interact")
-	assert(room.review_ui.is_dialogue_open())
-	await save_character_shot("p12")
-	await tap(&"dialogue_advance")
-	await tap(&"dialogue_advance")
-	assert(not room.review_ui.is_dialogue_open())
 
 	# Escape/pause must still work in the formal scene.
 	await tap(&"pause")
@@ -132,17 +119,54 @@ func run_checks() -> void:
 		assert(not room.info.get_parent().visible)
 	assert(room.get("door_glow_on") == glow_before)
 
-	# Exercise the same E handler as the player on both sides of the main door.
-	assert(room.panel_material.get_shader_parameter("pixel_map").resource_path == "res://assets/art/room1_v4/textures/final/door_front.png")
-	assert(room.light_mode == 5 and room.glass_on and room.room_pods.size() == 20)
-	room.teleport_player(Vector3(10.5, 0.05, -8.2))
-	await _physics_frames(120)
-	assert(not room.corridor_view and room.door_fraction == 0.0)
+	# First open without a dark-pod clue. Physical opening precedes the monologue.
+	var state := root.get_node("GameState")
+	assert(room.room_pods.size() == 20 and room.light_mode == 5 and room.glass_on)
+	for id: String in room.room_pods:
+		assert(room.room_pods[id].screen_powered == (id in ["P12", "P17"]))
+	await open_main_door(room, SCRIPT.DOOR_BEFORE_DARK, "door_prank")
 	await tap(&"interact")
-	await _physics_frames(310)
-	assert(room.door_fraction >= 0.99)
-	if room.animation != null:
-		await save_character_shot("door_open")
+	await verify_pages(room, SCRIPT.DOOR_BLOCKED, {0: "blocked"})
+	assert(not room.corridor_view and room.portal_events.is_empty())
+
+	# P17 glass is a repeat cue and does not substitute for the panel.
+	await approach_pod(room, "P17", true)
+	await tap(&"interact")
+	await verify_pages(room, SCRIPT.P17_GLASS)
+	assert(not state.get_flag(&"checked_p17"))
+	await approach_pod(room, "P17")
+	await tap(&"interact")
+	await verify_pages(room, SCRIPT.P17_FIRST, {0: "p17_panel", 2: "p17_glass", 5: "p17_clear"})
+	assert(state.get_flag(&"checked_p17"))
+	await tap(&"interact")
+	await verify_pages(room, SCRIPT.P17_REPEAT)
+
+	await approach_pod(room, "P12")
+	await tap(&"interact")
+	await verify_pages(room, SCRIPT.P12_FIRST, {1: "p12", 3: "p12_clear"})
+	assert(state.get_flag(&"checked_p12"))
+	await tap(&"interact")
+	await verify_pages(room, SCRIPT.P12_REPEAT)
+
+	# Even with two clues the exit remains locked. Check a dark side first;
+	# the subsequent front check alone sets the shared dark-pod flag.
+	await open_main_door(room, [], "")
+	await tap(&"interact")
+	await verify_pages(room, SCRIPT.DOOR_BLOCKED)
+	assert(not room.corridor_view)
+	await approach_pod(room, "P01", true)
+	await tap(&"interact")
+	await verify_pages(room, SCRIPT.DARK_GLASS)
+	assert(not state.get_flag(&"checked_dark_pod"))
+	await approach_pod(room, "P01")
+	await tap(&"interact")
+	await verify_pages(room, SCRIPT.DARK_FIRST, {0: "dark_panel", 1: "dark_glass"})
+	assert(state.get_flag(&"checked_dark_pod"))
+	await approach_pod(room, "P02")
+	await tap(&"interact")
+	await verify_pages(room, SCRIPT.DARK_REPEAT)
+
+	await open_main_door(room, [], "")
 	await tap(&"interact")
 	await _physics_frames(65)
 	assert(room.corridor_view and not room.switching_view)
@@ -169,8 +193,80 @@ func run_checks() -> void:
 	assert(bool(root.get_node("GameState").get_flag(&"room1_play_mode", false)))
 	assert(not room.info.get_parent().visible)
 
-	print("PASS: integrated Room 1 and 4F round trip, automatic close, title route, F6 play mode, opening, movement, P12 interaction, pause, and review-key isolation")
+	await verify_pages(room, SCRIPT.OPENING)
+	await approach_pod(room, "P03")
+	await tap(&"interact")
+	await verify_pages(room, SCRIPT.DARK_FIRST)
+	await open_main_door(room, SCRIPT.DOOR_AFTER_DARK, "door_morgue")
+	await tap(&"interact")
+	await verify_pages(room, SCRIPT.DOOR_BLOCKED)
+	assert(not room.corridor_view)
+
+	print("PASS: canonical Room 1 dialogue, page-specific art, 18 dark pods, both door branches, clue gate, and 4F round trip")
 	quit()
+
+func verify_pages(room, cues: Array, shots: Dictionary = {}) -> void:
+	var ui = room.review_ui
+	assert(ui.is_dialogue_open() and room.input_locked)
+	for i in cues.size():
+		var cue: Array = cues[i]
+		assert(ui.is_dialogue_open() and ui.dialogue_text.text == cue[0])
+		assert(ui._dialogue_expression_ids[i] == cue[1])
+		assert(ui.portrait_texture.texture.resource_path.ends_with("/portraits/" + String(cue[1]) + ".png"))
+		assert(ui.portrait_texture.texture.get_size() == Vector2(72, 72))
+		assert(ui.portrait_texture.size == Vector2(144, 144))
+		if cue[2].is_empty():
+			assert(not ui.detail_overlay.visible and ui.detail_texture_rect.texture == null)
+		else:
+			assert(ui.detail_overlay.visible and ui.detail_texture_rect.size == Vector2(640, 420))
+			assert(ui.detail_texture_rect.texture.get_size() == Vector2(320, 210))
+			assert(ui.detail_texture_rect.texture.resource_path.ends_with("/closeups/" + String(cue[2]) + ".png"))
+		if shots.has(i):
+			await save_character_shot(shots[i])
+		await tap(&"dialogue_advance")
+	assert(not ui.is_dialogue_open() and not ui.detail_overlay.visible and not room.input_locked)
+
+
+func approach_pod(room, id: String, glass := false) -> void:
+	for point in room._investigation_panels:
+		if point.id != id:
+			continue
+		var offset := Vector3(0.84, 0, 0.76) if glass else Vector3(0, 0, 0.68)
+		var position: Vector3 = point.pod.to_global(point.panel + offset)
+		position.y = 0.05
+		room.teleport_player(position)
+		await _physics_frames(12)
+		if glass:
+			# Walk in from the aisle so a side trigger cannot pass by placing
+			# the player inside the pod collider.
+			var forward: Vector3 = -point.pod.global_basis.z
+			room.test_mode = true
+			room.test_input = Vector2(forward.x, forward.z)
+			await _physics_frames(85)
+			room.test_input = Vector2.ZERO
+			room.test_mode = false
+			await _physics_frames(10)
+		var target: Dictionary = room._investigation_target()
+		assert(target.get("id") == id and target.glass == glass, "Wrong investigation target for " + id)
+		assert(room.review_ui._interaction_targets.size() == 1)
+		assert(room.review_ui.interaction_name_label.text == ("E：ガラス越しに見る" if glass else "E：情報パネル"))
+		return
+	assert(false, "No investigation point " + id)
+
+
+func open_main_door(room, first_cues: Array, shot: String) -> void:
+	room.teleport_player(Vector3(10.5, 0.05, -8.2))
+	await _physics_frames(12)
+	if room.door_fraction < 0.99:
+		await tap(&"interact")
+		assert(not room.review_ui.is_dialogue_open())
+		await _physics_frames(310)
+	assert(room.door_fraction >= 0.99)
+	if first_cues.is_empty():
+		assert(not room.review_ui.is_dialogue_open())
+	else:
+		await verify_pages(room, first_cues, {1: shot})
+
 
 func _timeout() -> void:
 	push_error("Room 1 formal-path smoke test timed out.")

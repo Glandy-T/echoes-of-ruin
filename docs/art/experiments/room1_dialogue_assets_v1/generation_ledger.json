@@ -1,0 +1,297 @@
+{
+  "date": "2026-12-01",
+  "tool": "PixelLab Creator / Edit image / Pixen",
+  "limit_generations": 25,
+  "successful_results": 11,
+  "successful_listed_generations": 11,
+  "rejected_submissions": 5,
+  "maximum_from_all_submissions_at_listed_price": 16,
+  "billing_observation": "Generate displayed 1 generation each. Gallery 287 to 298. Eleven successful originals downloaded, five oversize jobs rejected. No account balance delta or invoice was read; failed-request charging is not verified.",
+  "rejected_reason": "Source 320x212 after uploader normalization; each side must be at most 256. No result kept in gallery.",
+  "rejected_prompts": {
+    "pod_p12_panel": "[R1-P12] Refine this exact 320x210 cryopod panel closeup. Preserve the dark blue-grey housing, glass rectangle and proportions. Extremely subtle cool teal screen backlight, clean flat industrial pixel clusters, subdued worn edges. Keep screen center empty for pixel typography. Same framing.",
+    "pod_p17_panel": "[R1-P17-PANEL] Refine this exact 320x210 cryopod panel closeup. Preserve the same screen housing and straight-on composition. Give the dark screen restrained red alarm rows, low brightness. Clean connected cold blue-grey pixel clusters. No legible text. Same framing.",
+    "pod_p17_glass": "[R1-P17-GLASS] Refine this exact 320x210 frosted cryopod glass closeup. Keep the same enclosure and rim geometry. Behind the matte glass barely suggest an indistinct head-and-upper-chest shadow, no visible face, with very dim red alarm reflection. Quiet dark cold industrial pixel clusters, no speckles. Same framing.",
+    "pod_dark_panel": "[R1-DARK-PANEL] Refine this exact 320x210 shut-down cryopod panel closeup. Keep its housing, screen geometry and crop unchanged. Display completely unlit black-blue glass, no lights, symbols, writing or glow. Crisp subdued cold grey pixel blocks.",
+    "pod_dark_glass": "[R1-DARK-GLASS] Refine this exact 320x210 frosted cryopod glass closeup. Keep the same rim geometry and crop. Power is off and interior is obscured by dark almost-black matte glass. Fine clean cold grey-green blocks, no face, silhouette, snow or glow."
+  },
+  "crop_coordinates_in_original_320x210": [
+    32,
+    1,
+    288,
+    209
+  ],
+  "jobs": [
+    {
+      "id": "portrait",
+      "prompt": "[R1-PORT] Refine this exact 72x72 pixel portrait into a neutral dialogue face. Same adult, same dark grey-green tousled short hair, eyebrow-hidden fringe, warm skin, warm off-white collar and exact head silhouette. Deep muted grey-green eyes with no white, closed relaxed mouth. Flat connected pixel clusters with the original palette. Keep framing and alpha.",
+      "input": {
+        "file": "input/portrait.png",
+        "size": [
+          72,
+          72
+        ],
+        "sha256": "6c7eb1ef8ee577a12265a58c81bd939fdea4271e923c0e51877b106d2f07c02b"
+      },
+      "output": {
+        "file": "raw/portrait.png",
+        "size": [
+          72,
+          72
+        ],
+        "sha256": "b0a35669009f14d5b916e50ab8c8a8bc45279ebede5850b278cc59c80f0b511b"
+      },
+      "listed_generations": 1
+    },
+    {
+      "id": "pod_p12_panel",
+      "prompt": "[R1-P12] Refine this exact 256x208 cryopod panel closeup. Preserve the dark blue-grey housing, glass rectangle and proportions. Extremely subtle cool teal screen backlight, clean flat industrial pixel clusters, subdued worn edges. Keep screen center empty for pixel typography. Same framing. Preserve the color and structure around the outer 8 pixels, this is the center crop of a wider framed scene.",
+      "input": {
+        "file": "input/pixen_crop/pod_p12_panel.png",
+        "size": [
+          256,
+          208
+        ],
+        "sha256": "450f035f2b3a98ed3537d2fee7f5c41def94fc0dd96b6444c4e50329cd015747"
+      },
+      "output": {
+        "file": "raw/pod_p12_panel.png",
+        "size": [
+          256,
+          208
+        ],
+        "sha256": "cdd58719074cd6260d6f3fc1e56bfed9dc8ac7fe16d63ef87fbe4739adcd9c64"
+      },
+      "listed_generations": 1,
+      "selection": "rejected framing (perspective view with number plate); replaced by panel reshoot"
+    },
+    {
+      "id": "pod_p17_panel",
+      "prompt": "[R1-P17-PANEL] Refine this exact 256x208 cryopod panel closeup. Preserve the same screen housing and straight-on composition. Give the dark screen restrained red alarm rows, low brightness. Clean connected cold blue-grey pixel clusters. No legible text. Same framing. Preserve the color and structure around the outer 8 pixels, this is the center crop of a wider framed scene.",
+      "input": {
+        "file": "input/pixen_crop/pod_p17_panel.png",
+        "size": [
+          256,
+          208
+        ],
+        "sha256": "d44eab5bdc81722565d9a78df2302c249ebed897950485b4afc9c45a64a33b6c"
+      },
+      "output": {
+        "file": "raw/pod_p17_panel.png",
+        "size": [
+          256,
+          208
+        ],
+        "sha256": "e6749852fc78a9f48817a0419cdda7dfaac198edaececdd56098ba263fd792e8"
+      },
+      "listed_generations": 1,
+      "selection": "rejected framing (perspective view with number plate); replaced by panel reshoot"
+    },
+    {
+      "id": "pod_p17_glass",
+      "prompt": "[R1-P17-GLASS] Refine this exact 256x208 frosted cryopod glass closeup. Keep the same enclosure and rim geometry. Behind the matte glass barely suggest an indistinct head-and-upper-chest shadow, no visible face, with very dim red alarm reflection. Quiet dark cold industrial pixel clusters, no speckles. Same framing. Preserve the color and structure around the outer 8 pixels, this is the center crop of a wider framed scene.",
+      "input": {
+        "file": "input/pixen_crop/pod_p17_glass.png",
+        "size": [
+          256,
+          208
+        ],
+        "sha256": "a454841a86c65bcbf19610f31b2ed965fc20b4e0fb981f9e740beb938e7c4f67"
+      },
+      "output": {
+        "file": "raw/pod_p17_glass.png",
+        "size": [
+          256,
+          208
+        ],
+        "sha256": "5c8a02711d2dbbbfd8a9dbb9d82f420bc5337e39e659b7be4e754a2b5d0342f0"
+      },
+      "listed_generations": 1,
+      "selection": "rejected framing (wide pod view); replaced by glass reshoot"
+    },
+    {
+      "id": "pod_dark_panel",
+      "prompt": "[R1-DARK-PANEL] Refine this exact 256x208 shut-down cryopod panel closeup. Keep its housing, screen geometry and crop unchanged. Display completely unlit black-blue glass, no lights, symbols, writing or glow. Crisp subdued cold grey pixel blocks. Preserve the color and structure around the outer 8 pixels, this is the center crop of a wider framed scene.",
+      "input": {
+        "file": "input/pixen_crop/pod_dark_panel.png",
+        "size": [
+          256,
+          208
+        ],
+        "sha256": "04bcc93019dac041fe5502dbac907c3b2843979519e3d76bf8808ea175222981"
+      },
+      "output": {
+        "file": "raw/pod_dark_panel.png",
+        "size": [
+          256,
+          208
+        ],
+        "sha256": "7af87e7fbb01d8187cdc3109b4b967d970d05cc6d364fc04f18fe41026b6a13c"
+      },
+      "listed_generations": 1,
+      "selection": "rejected framing (perspective view with number plate); replaced by panel reshoot"
+    },
+    {
+      "id": "pod_dark_glass",
+      "prompt": "[R1-DARK-GLASS] Refine this exact 256x208 frosted cryopod glass closeup. Keep the same rim geometry and crop. Power is off and interior is obscured by dark almost-black matte glass. Fine clean cold grey-green blocks, no face, silhouette, snow or glow. Preserve the color and structure around the outer 8 pixels, this is the center crop of a wider framed scene.",
+      "input": {
+        "file": "input/pixen_crop/pod_dark_glass.png",
+        "size": [
+          256,
+          208
+        ],
+        "sha256": "c617dc78058951171ba03b61e383a4c887df2f7781677ff7ecd7ecc60d95e0a1"
+      },
+      "output": {
+        "file": "raw/pod_dark_glass.png",
+        "size": [
+          256,
+          208
+        ],
+        "sha256": "e1814378ddd1db1f555fb719d5619aab3c7b74f6621a6512edb3ac16cb663ef4"
+      },
+      "listed_generations": 1,
+      "selection": "rejected framing (wide pod view); replaced by glass reshoot"
+    },
+    {
+      "id": "pod_p17_glass",
+      "revision": "glass_reshoot",
+      "prompt": "[R1-GLASS-P17-FINAL] Edit only the frosted glass inside the existing rim. Darken its cold blue cast and add a faint muted dark red reflection from the alarm. Barely show the soft shadow of a still human head and shoulders behind the misted glass, with no face or features. Preserve this exact close framing, enclosure silhouette and rim. Clean restrained stepped pixel clusters.",
+      "input": {
+        "file": "input/glass_reshoot/pixen_crop/pod_p17_glass.png",
+        "size": [
+          256,
+          208
+        ],
+        "sha256": "aff05e537c6d085a1ec4efda0b996c31dada9d8937fcc9c24c9a1d9f301c45f9"
+      },
+      "output": {
+        "file": "raw/glass_reshoot/pod_p17_glass.png",
+        "size": [
+          256,
+          208
+        ],
+        "sha256": "011e513560a80b35d3c4bd8492b2fa7ac33ce45334823f7ab24e43c1b3f017aa"
+      },
+      "crop_coordinates_in_original_320x210": [
+        48,
+        1,
+        304,
+        209
+      ],
+      "listed_generations": 1
+    },
+    {
+      "id": "pod_dark_glass",
+      "revision": "glass_reshoot",
+      "prompt": "[R1-GLASS-DARK-FINAL] Edit only the frosted glass inside the existing rim. No illumination at all inside; almost black blue-grey matte glass with a very weak ambient reflection. Nothing visible behind it. Keep the exact framing and enclosure, preserve the cold rim and all edges. Clean restrained stepped pixel clusters.",
+      "input": {
+        "file": "input/glass_reshoot/pixen_crop/pod_dark_glass.png",
+        "size": [
+          256,
+          208
+        ],
+        "sha256": "e492eec3da1563fb7337bb88406ca075e8a01d0f10249bba3ad79f74c061bc60"
+      },
+      "output": {
+        "file": "raw/glass_reshoot/pod_dark_glass.png",
+        "size": [
+          256,
+          208
+        ],
+        "sha256": "8be0ec491efc38db9d1b2ea16e25c5988797f5521b314ff704d8e9cca2f81ff1"
+      },
+      "crop_coordinates_in_original_320x210": [
+        48,
+        1,
+        304,
+        209
+      ],
+      "listed_generations": 1
+    },
+    {
+      "id": "pod_p12_panel",
+      "revision": "panel_reshoot",
+      "prompt": "[R1-PANEL-P12-FINAL] Keep this straight-on tight framing exactly, matching the existing flat rectangular screen surface and housing. Make the screen a very dim cool teal with large smooth pixel clusters, no bright edge or separate bezel. Remove the displayed text for later typesetting. Keep the dark grey cold industrial housing and original rim.",
+      "input": {
+        "file": "input/panel_reshoot/pixen_crop/pod_p12_panel.png",
+        "size": [
+          256,
+          208
+        ],
+        "sha256": "9e6f11a755be29f2bfbf6b5dc66527b65b48d269e51e93a4659aefc9c7f044e0"
+      },
+      "output": {
+        "file": "raw/panel_reshoot/pod_p12_panel.png",
+        "size": [
+          256,
+          208
+        ],
+        "sha256": "9e115541f96785aa19bfb02843b6656e6608439c9114f006fc861fd4db1beb4c"
+      },
+      "crop_coordinates_in_original_320x210": [
+        32,
+        1,
+        288,
+        209
+      ],
+      "listed_generations": 1
+    },
+    {
+      "id": "pod_p17_panel",
+      "revision": "panel_reshoot",
+      "prompt": "[R1-PANEL-P17-FINAL] Keep this exact straight-on rectangular screen and outer industrial rim. Dark red diagnostic display with several thin muted red error bars inside only, no white glow and no text needed. Clean pixel clusters and dark grey housing. Do not add a new frame.",
+      "input": {
+        "file": "input/panel_reshoot/pixen_crop/pod_p17_panel.png",
+        "size": [
+          256,
+          208
+        ],
+        "sha256": "c8f1521c9d7e908bb8191c86e4e2dfec03eef070cb63ac3de932455288a192f1"
+      },
+      "output": {
+        "file": "raw/panel_reshoot/pod_p17_panel.png",
+        "size": [
+          256,
+          208
+        ],
+        "sha256": "b991356841fd693c5444fd8d1a879c7dbe8ff7f988c3c2a8e7a270e56ee3ac85"
+      },
+      "crop_coordinates_in_original_320x210": [
+        32,
+        1,
+        288,
+        209
+      ],
+      "listed_generations": 1
+    },
+    {
+      "id": "pod_dark_panel",
+      "revision": "panel_reshoot",
+      "prompt": "[R1-PANEL-DARK-FINAL] Keep this exact tight straight-on display and industrial casing. Screen switched completely off, no text or status lights. Barely any cool dark glass reflection, big calm pixel blocks and original blue-grey frame. No extra bezels, speckles or glow.",
+      "input": {
+        "file": "input/panel_reshoot/pixen_crop/pod_dark_panel.png",
+        "size": [
+          256,
+          208
+        ],
+        "sha256": "b68dbcd900a6171d39820b1134893fdf9bf30633df8522a960c393d87723b78c"
+      },
+      "output": {
+        "file": "raw/panel_reshoot/pod_dark_panel.png",
+        "size": [
+          256,
+          208
+        ],
+        "sha256": "62e23ef3ecb9283a5de37af328d87cc94f61719ce48b89478391b8bd70a3925d"
+      },
+      "crop_coordinates_in_original_320x210": [
+        32,
+        1,
+        288,
+        209
+      ],
+      "listed_generations": 1
+    }
+  ]
+}

@@ -10,6 +10,10 @@ const HERO_SHADER_V4 := preload("res://shaders/room1_v4/hero.gdshader")
 const CONTACT_SHADER_V4 := preload("res://shaders/room1_v4/contact.gdshader")
 const LAMPS := preload("res://scripts/areas/military_facility/room1_v4_lamps.gd")
 const HERO_ANIMATION := preload("res://scripts/areas/military_facility/room1_protagonist_animation.gd")
+const LINES := preload("res://scripts/areas/military_facility/room1_investigation_dialogue.gd")
+const POWERED_POD_IDS := ["P12", "P17"]
+const REQUIRED_CLUES := [&"checked_p12", &"checked_p17", &"checked_dark_pod"]
+const FIRST_DOOR_FLAG := &"room1_first_door_monologue_seen"
 const FACES := ["", "floor", "left", "right", "front", "rear"]
 const COVER_TEXTURES := {
 	"PodLidInterior": "P12_lid_interior", "PodLidBacking": "P12_lid_backing",
@@ -19,12 +23,19 @@ const LIGHT_ENERGY := 0.54
 const ROOM_PIXELS := Vector2(640, 360)
 const HERO_PIXEL_SCALE := 1.05983
 
+## A future opening cutscene can defer the monologue and call play_opening_monologue().
+@export var skip_if_opening_cutscene := false
+
 var animation: HERO_ANIMATION
 var contact_shadow: MeshInstance3D
 var contact_material: ShaderMaterial
 var pixel_container: SubViewportContainer
 var inside_background: Color
 var v4_ready := false
+var _investigation_panels: Array[Dictionary] = []
+var _investigation_hint := ""
+var _opening_door_for_monologue := false
+var _closeups: Dictionary[StringName, Texture2D] = {}
 
 
 func _ready() -> void:
@@ -32,11 +43,178 @@ func _ready() -> void:
 	opening_dialogue_enabled = true
 	super._ready()
 	_install_room_finish()
+	_install_investigation_points()
+	standard.set_screen_state("グラン", "緊急覚醒完了", standard.screen_progress)
 	animation = HERO_ANIMATION.new()
 	paper_facing_left = true
 	_install_pixel_view()
 	_install_protagonist()
 	info.get_parent().hide()
+
+
+func _start_opening_dialogue() -> void:
+	if skip_if_opening_cutscene and GameState.get_flag(&"room1_opening_cutscene_playing"):
+		return
+	play_opening_monologue()
+
+
+func play_opening_monologue() -> void:
+	if not opening_dialogue_enabled or GameState.get_flag(OPENING_FLAG):
+		return
+	GameState.set_flag(OPENING_FLAG, true)
+	_say(LINES.OPENING)
+
+
+func _say(lines: Array) -> void:
+	var pages: Array[String] = []
+	var expressions: Array[StringName] = []
+	var details: Array[Texture2D] = []
+	for cue: Array in lines:
+		pages.append(cue[0])
+		expressions.append(cue[1])
+		var closeup_id: StringName = cue[2]
+		if not closeup_id.is_empty() and not _closeups.has(closeup_id):
+			var path := ROOM_ART + "closeups/" + String(closeup_id) + ".png"
+			if ResourceLoader.exists(path):
+				_closeups[closeup_id] = load(path)
+		details.append(_closeups.get(closeup_id))
+	review_ui.start_dialogue(pages, expressions, details)
+
+
+func _install_investigation_points() -> void:
+	for id: String in room_pods:
+		var pod: Node3D = room_pods[id]
+		var display: MeshInstance3D = pod.get_display_mesh()
+		var panel := pod.to_local(display.to_global(display.get_aabb().get_center()))
+		_investigation_panels.append({"id": id, "pod": pod, "panel": panel})
+
+
+func _investigation_target() -> Dictionary:
+	if corridor_view or switching_view or exit_active or not _interaction_door_target().is_empty():
+		return {}
+	var front := {}
+	var glass := {}
+	var best_front := INF
+	var best_glass := INF
+	for point in _investigation_panels:
+		var pod: Node3D = point.pod
+		var panel: Vector3 = point.panel
+		var relative := pod.to_local(player.global_position) - panel
+		var side := absf(relative.x)
+		if side <= 0.56 and relative.z >= 0.20 and relative.z <= 1.16:
+			var distance := Vector2(relative.x, relative.z).length_squared()
+			if distance < best_front:
+				best_front = distance
+				front = {"id": point.id, "glass": false, "anchor": pod.to_global(panel)}
+		elif point.id != "P12" and side >= 0.55 and side <= 1.02 \
+				and relative.z >= -1.78 and relative.z <= -0.34:
+			var distance := Vector2(side - 0.52, relative.z + 0.87).length_squared()
+			if distance < best_glass:
+				best_glass = distance
+				var anchor := panel + Vector3(signf(relative.x) * 0.52, 0.10, -0.87)
+				glass = {"id": point.id, "glass": true, "anchor": pod.to_global(anchor)}
+	return glass if front.is_empty() else front
+
+
+func _refresh_pod_interaction() -> void:
+	# This formal scene resolves all pods in one place after the camera update.
+	pass
+
+
+func _can_use_exit() -> bool:
+	# The shared 4F portal handles both directions, including the clue gate.
+	return false
+
+
+func _process(delta: float) -> void:
+	super._process(delta)
+	if not is_instance_valid(interaction_area):
+		return
+	if _opening_door_for_monologue and not corridor_view and door_fraction >= 0.99 \
+			and _near_authentication_door() and review_ui.can_accept_world_interaction():
+		_play_first_door_monologue()
+	var target := _investigation_target()
+	player_near = target.get("id", "") == "P12"
+	var hint := ""
+	if not target.is_empty() and review_ui.can_accept_world_interaction():
+		hint = "E：ガラス越しに見る" if target.glass else "E：情報パネル"
+		label_anchor.global_position = $ReviewCamera.unproject_position(target.anchor)
+	if hint != _investigation_hint:
+		_investigation_hint = hint
+		if hint.is_empty():
+			review_ui.hide_interaction_name(interaction_area)
+		else:
+			review_ui.show_interaction_name(interaction_area, hint, label_anchor, Vector2(0, -38))
+
+
+func _investigate(target: Dictionary) -> void:
+	var id: String = target.id
+	if target.glass:
+		_say(LINES.P17_GLASS if id == "P17" else LINES.DARK_GLASS)
+		return
+	var flag: StringName
+	var first: Array
+	var repeat: Array
+	match id:
+		"P12":
+			flag = &"checked_p12"
+			first = LINES.P12_FIRST
+			repeat = LINES.P12_REPEAT
+		"P17":
+			flag = &"checked_p17"
+			first = LINES.P17_FIRST
+			repeat = LINES.P17_REPEAT
+		_:
+			flag = &"checked_dark_pod"
+			first = LINES.DARK_FIRST
+			repeat = LINES.DARK_REPEAT
+	if GameState.get_flag(flag):
+		_say(repeat)
+	else:
+		GameState.set_flag(flag, true)
+		_say(first)
+
+
+func _play_first_door_monologue() -> void:
+	_opening_door_for_monologue = false
+	if GameState.get_flag(FIRST_DOOR_FLAG):
+		return
+	GameState.set_flag(FIRST_DOOR_FLAG, true)
+	_say(LINES.DOOR_AFTER_DARK if GameState.get_flag(&"checked_dark_pod") else LINES.DOOR_BEFORE_DARK)
+
+
+func _has_required_clues() -> bool:
+	for clue: StringName in REQUIRED_CLUES:
+		if not GameState.get_flag(clue):
+			return false
+	return true
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("interact") or switching_view \
+			or not review_ui.can_accept_world_interaction():
+		return
+	if corridor_view:
+		super._unhandled_input(event)
+		return
+	if _near_authentication_door():
+		if door_fraction < 0.99:
+			_opening_door_for_monologue = not GameState.get_flag(FIRST_DOOR_FLAG)
+			super._unhandled_input(event)
+			return
+		if _opening_door_for_monologue:
+			_play_first_door_monologue()
+		elif not _has_required_clues():
+			_say(LINES.DOOR_BLOCKED)
+		else:
+			super._unhandled_input(event)
+			return
+		get_viewport().set_input_as_handled()
+		return
+	var target := _investigation_target()
+	if not target.is_empty():
+		_investigate(target)
+		get_viewport().set_input_as_handled()
 
 
 func _unhandled_key_input(_event: InputEvent) -> void:
@@ -96,7 +274,7 @@ func _install_room_finish() -> void:
 			if skins.has(material):
 				overrides.color_map = skins[material]
 			_set_receiver(material, ARMOUR_SHADER_V4, overrides)
-		if id not in ["P02", "P12", "P17"]:
+		if id not in POWERED_POD_IDS:
 			var display: MeshInstance3D = room_pods[id].get_display_mesh()
 			(display.get_active_material(0) as ShaderMaterial).shader = SCREEN_SHADER_V4
 
@@ -110,6 +288,18 @@ func _install_room_finish() -> void:
 			material.shader = TRIM_SHADER_V4
 	set_complete_lightmaps(false)
 	apply_sample_state()
+
+
+func apply_sample_state() -> void:
+	super.apply_sample_state()
+	if not complete_ready:
+		return
+	# In the formal script, only P12 and P17 still have powered screens.
+	var pod: Node3D = room_pods["P02"]
+	pod.set_screen_powered(false)
+	pod.set_tube_powered(false)
+	screen_proxies["P02"].visible = false
+	_sync_complete_screen_sources()
 
 
 func _sync_complete_room_pose() -> void:
@@ -230,7 +420,7 @@ func _sync_paper_lighting() -> void:
 	var factor := LAMPS.light_at(player.global_position + Vector3.UP)
 	var nearest: OmniLight3D
 	var closest := INF
-	for id: String in ["P02", "P12", "P17"]:
+	for id: String in POWERED_POD_IDS:
 		var screen := screen_proxies.get(id) as OmniLight3D
 		if screen and screen.is_visible_in_tree():
 			var squared := screen.global_position.distance_squared_to(paper_hero.global_position)

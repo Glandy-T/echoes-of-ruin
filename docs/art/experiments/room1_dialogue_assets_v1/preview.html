@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room 1 调查与对话首版</title>
+<style>
+  :root { color-scheme: dark; background: #101719; color: #d3dad7; font: 15px/1.5 system-ui, sans-serif; }
+  body { max-width: 1120px; margin: 36px auto; padding: 0 18px 36px; }
+  h1, h2, h3 { color: #e4e9e5; font-weight: 600; }
+  h2 { margin-top: 2em; }
+  h3 { margin-bottom: 8px; }
+  a { color: #b1d4d2; }
+  .portraits, .grid { display: grid; gap: 16px; }
+  .portraits { grid-template-columns: repeat(4, max-content); }
+  .portraits img { display: block; image-rendering: pixelated; }
+  .portraits figure { background: #172024; padding: 8px; }
+  .portraits-wrap { overflow-x: auto; }
+  .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .shots { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  figure { margin: 0; }
+  .grid img { display: block; max-width: 100%; height: auto; image-rendering: pixelated; border: 1px solid #314044; }
+  figcaption { margin-top: 7px; }
+</style>
+<h1>Room 1 调查与对话首版</h1>
+<p><a href="../../../ROOM1_SCRIPT.md">定稿剧本</a> · <a href="generation_ledger.json">PixelLab 用量</a></p>
+<h2>格兰的四张对话头像</h2>
+<div class="portraits-wrap">
+<h3>原生 72 × 72</h3>
+<div class="portraits">
+  <figure><img width="72" height="72" src="../../../../assets/art/protagonist/portraits/neutral.png" alt="平静头像"><figcaption>平静</figcaption></figure>
+  <figure><img width="72" height="72" src="../../../../assets/art/protagonist/portraits/confused.png" alt="困惑头像"><figcaption>困惑</figcaption></figure>
+  <figure><img width="72" height="72" src="../../../../assets/art/protagonist/portraits/uneasy.png" alt="不安头像"><figcaption>不安</figcaption></figure>
+  <figure><img width="72" height="72" src="../../../../assets/art/protagonist/portraits/deadpan.png" alt="冷淡头像"><figcaption>冷淡</figcaption></figure>
+</div>
+<h3>游戏头像框 144 × 144</h3>
+<div class="portraits">
+  <figure><img width="144" height="144" src="../../../../assets/art/protagonist/portraits/neutral.png" alt="平静头像放大"><figcaption>平静</figcaption></figure>
+  <figure><img width="144" height="144" src="../../../../assets/art/protagonist/portraits/confused.png" alt="困惑头像放大"><figcaption>困惑</figcaption></figure>
+  <figure><img width="144" height="144" src="../../../../assets/art/protagonist/portraits/uneasy.png" alt="不安头像放大"><figcaption>不安</figcaption></figure>
+  <figure><img width="144" height="144" src="../../../../assets/art/protagonist/portraits/deadpan.png" alt="冷淡头像放大"><figcaption>冷淡</figcaption></figure>
+</div>
+</div>
+<h2>五张调查特写</h2>
+<div class="grid">
+  <figure><img width="320" height="210" src="../../../../assets/art/room1_v4/closeups/pod_p12_panel.png" alt="P12 冷光状态屏"><figcaption>P12 · 紧急唤醒完成</figcaption></figure>
+  <figure><img width="320" height="210" src="../../../../assets/art/room1_v4/closeups/pod_p17_panel.png" alt="P17 暗红报警屏"><figcaption>P17 · 红警面板</figcaption></figure>
+  <figure><img width="320" height="210" src="../../../../assets/art/room1_v4/closeups/pod_p17_glass.png" alt="P17 磨砂舱盖玻璃"><figcaption>P17 · 磨砂玻璃</figcaption></figure>
+  <figure><img width="320" height="210" src="../../../../assets/art/room1_v4/closeups/pod_dark_panel.png" alt="断电黑屏"><figcaption>断电舱 · 面板</figcaption></figure>
+  <figure><img width="320" height="210" src="../../../../assets/art/room1_v4/closeups/pod_dark_glass.png" alt="无光磨砂玻璃"><figcaption>断电舱 · 磨砂玻璃</figcaption></figure>
+</div>
+<h2>正式 F5 实机</h2>
+<div class="grid shots">
+  <figure><a href="evidence/opening.png"><img src="evidence/opening.png" alt="开场独白"></a><figcaption>开场独白</figcaption></figure>
+  <figure><a href="evidence/p12.png"><img src="evidence/p12.png" alt="P12 状态屏与身份台词"></a><figcaption>P12 · 第 2 页</figcaption></figure>
+  <figure><a href="evidence/p17_panel.png"><img src="evidence/p17_panel.png" alt="P17 先看到红警屏"></a><figcaption>P17 · 第 1 页面板</figcaption></figure>
+  <figure><a href="evidence/p17_glass.png"><img src="evidence/p17_glass.png" alt="P17 翻页切到磨砂玻璃"></a><figcaption>P17 · 第 3 页切换玻璃</figcaption></figure>
+  <figure><a href="evidence/p17_clear.png"><img src="evidence/p17_clear.png" alt="P17 最后一页关闭特写"></a><figcaption>P17 · 第 6 页收起特写</figcaption></figure>
+  <figure><a href="evidence/dark_glass.png"><img src="evidence/dark_glass.png" alt="首次检查断电舱时的玻璃特写"></a><figcaption>断电舱 · 玻璃</figcaption></figure>
+  <figure><a href="evidence/blocked.png"><img src="evidence/blocked.png" alt="漏查时门已开但不能进入走廊"></a><figcaption>漏查拦停</figcaption></figure>
+  <figure><a href="evidence/door_morgue.png"><img src="evidence/door_morgue.png" alt="已查断电舱后的停尸间分支"></a><figcaption>已查黑舱 · 停尸间／丧尸</figcaption></figure>
+  <figure><a href="evidence/door_prank.png"><img src="evidence/door_prank.png" alt="尚未查断电舱时的整人节目分支"></a><figcaption>先开门 · 整人节目</figcaption></figure>
+  <figure><a href="evidence/corridor.png"><img src="evidence/corridor.png" alt="集齐线索后进入 4F 走廊"></a><figcaption>三项齐全 · 进入 4F</figcaption></figure>
+</div>
+</html>
