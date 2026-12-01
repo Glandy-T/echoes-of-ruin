@@ -522,13 +522,16 @@ func _restore_gameplay_state() -> void:
 	_room._sync_complete_screen_sources()
 	_room._sync_complete_room_pose()
 
-	# Restore Gran cleanly in front of P12 (formal Room 1 gameplay standing spot!)
+	# Restore Gran cleanly beside P12's -X side wall (exact touchdown spot from Shot 5!)
+	_room.teleport_player(_room.OPENING_SPAWN)
+	_room.paper_facing_left = true
 	_room.paper_hero.visible = true
 	if is_instance_valid(_room.bloom_paper_hero):
 		_room.bloom_paper_hero.visible = true
 	GameState.set_flag(&"room1_opening_cutscene_playing", false)
 	GameState.set_flag(&"room1_opening_cutscene_seen", true)
 	_room._update_paper_animation(0.0)
+	_room.update_follow_camera()
 	_room._sync_render_camera()
 	_room._sync_bloom_camera()
 	_room._sync_paper_lighting()

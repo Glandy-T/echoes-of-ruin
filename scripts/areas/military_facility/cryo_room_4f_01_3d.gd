@@ -13,6 +13,7 @@ const HERO_ANIMATION := preload("res://scripts/areas/military_facility/room1_pro
 const LINES := preload("res://scripts/areas/military_facility/room1_investigation_dialogue.gd")
 const OPENING_CUTSCENE := preload("res://scripts/areas/military_facility/room1_opening_cutscene.gd")
 const OPENING_CUTSCENE_FLAG := &"room1_opening_cutscene_seen"
+const OPENING_SPAWN := Vector3(2.74, 0.05, -7.65)
 const POWERED_POD_IDS := ["P12", "P17"]
 const REQUIRED_CLUES := [&"checked_p12", &"checked_p17", &"checked_dark_pod"]
 const FIRST_DOOR_FLAG := &"room1_first_door_monologue_seen"
@@ -57,8 +58,10 @@ func _ready() -> void:
 	standard.set_screen_state("グラン", "緊急覚醒完了", standard.screen_progress)
 	animation = HERO_ANIMATION.new()
 	paper_facing_left = true
+	teleport_player(OPENING_SPAWN)
 	_install_pixel_view()
 	_install_protagonist()
+	update_follow_camera()
 	info.get_parent().hide()
 	if should_play_opening:
 		opening_cutscene = OPENING_CUTSCENE.new()
@@ -66,6 +69,16 @@ func _ready() -> void:
 		add_child(opening_cutscene)
 		opening_cutscene.finished.connect(play_opening_monologue)
 		opening_cutscene.start(self)
+
+
+func position_structure_review() -> void:
+	finish_exit()
+	teleport_player(OPENING_SPAWN)
+	paper_facing_left = true
+	if not GameState.get_flag(&"room1_opening_cutscene_playing"):
+		update_follow_camera()
+		_sync_render_camera()
+		_sync_bloom_camera()
 
 
 func _start_opening_dialogue() -> void:
