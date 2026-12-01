@@ -1,9 +1,10 @@
 extends SceneTree
 ## Compose the concept typography and capture it in the real P12 dialogue.
+## Append -- --pod-shaped to capture the r3 concept.
 
 const TITLE := "res://scenes/core/title_screen.tscn"
 const ROOM := "res://scenes/areas/military_facility/cryo_room_4f_01_3d.tscn"
-const DIR := "res://docs/art/experiments/room1_dialogue_assets_v1/p12_panel_r2/"
+const REVIEW := "res://docs/art/experiments/room1_dialogue_assets_v1/"
 const LINES := preload("res://scripts/areas/military_facility/room1_investigation_dialogue.gd")
 const SIZE := Vector2i(320, 210)
 
@@ -26,8 +27,8 @@ func _set_screen_text(
 	canvas.add_child(label)
 
 
-func _compose_panel() -> Image:
-	var art := Image.load_from_file(ProjectSettings.globalize_path(DIR + "input/concept_panel.png"))
+func _compose_panel(directory: String, pod_shaped: bool) -> Image:
+	var art := Image.load_from_file(ProjectSettings.globalize_path(directory + "input/concept_panel.png"))
 	assert(art != null)
 	art.resize(SIZE.x, SIZE.y, Image.INTERPOLATE_NEAREST)
 
@@ -47,19 +48,26 @@ func _compose_panel() -> Image:
 	var font := source.duplicate() as FontFile
 	font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
 	font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
-	_set_screen_text(canvas, font, "P12", Vector2(45, 62), 16, Color("#8baead"))
-	_set_screen_text(canvas, font, "グラン", Vector2(45, 84), 32, Color("#b5d6d0"))
-	_set_screen_text(canvas, font, "緊急覚醒完了", Vector2(45, 132), 16, Color("#91b6b3"))
+	if pod_shaped:
+		_set_screen_text(canvas, font, "P12", Vector2(206, 91), 16, Color("#819f9d"))
+		_set_screen_text(canvas, font, "グラン", Vector2(86, 91), 16, Color("#b5d0cb"))
+		_set_screen_text(canvas, font, "緊急覚醒完了", Vector2(86, 111), 16, Color("#98b8b5"))
+	else:
+		_set_screen_text(canvas, font, "P12", Vector2(45, 62), 16, Color("#8baead"))
+		_set_screen_text(canvas, font, "グラン", Vector2(45, 84), 32, Color("#b5d6d0"))
+		_set_screen_text(canvas, font, "緊急覚醒完了", Vector2(45, 132), 16, Color("#91b6b3"))
 	await RenderingServer.frame_post_draw
 	var panel := canvas.get_texture().get_image()
 	assert(panel.get_size() == SIZE)
-	assert(panel.save_png(DIR + "p12_panel_concept.png") == OK)
+	assert(panel.save_png(directory + "p12_panel_concept.png") == OK)
 	canvas.queue_free()
 	return panel
 
 
 func _capture() -> void:
-	var panel := await _compose_panel()
+	var pod_shaped := OS.get_cmdline_user_args().has("--pod-shaped")
+	var directory := REVIEW + ("p12_panel_r3/" if pod_shaped else "p12_panel_r2/")
+	var panel := await _compose_panel(directory, pod_shaped)
 	assert(change_scene_to_file(TITLE) == OK)
 	await process_frame
 	await process_frame
@@ -92,14 +100,14 @@ func _capture() -> void:
 	assert(detail.texture.resource_path.ends_with("/pod_p12_panel.png"))
 
 	paused = true
-	await _save_frame("game_previous")
+	await _save_frame(directory, "game_previous")
 	detail.texture = ImageTexture.create_from_image(panel)
-	await _save_frame("game_concept")
+	await _save_frame(directory, "game_concept")
 	quit()
 
 
-func _save_frame(label: String) -> void:
+func _save_frame(directory: String, label: String) -> void:
 	await RenderingServer.frame_post_draw
 	var image := root.get_texture().get_image()
 	assert(image.get_size() == Vector2i(1280, 720))
-	assert(image.save_png(DIR + "evidence/" + label + ".png") == OK)
+	assert(image.save_png(directory + "evidence/" + label + ".png") == OK)
