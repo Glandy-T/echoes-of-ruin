@@ -11,6 +11,8 @@ const CONTACT_SHADER_V4 := preload("res://shaders/room1_v4/contact.gdshader")
 const LAMPS := preload("res://scripts/areas/military_facility/room1_v4_lamps.gd")
 const HERO_ANIMATION := preload("res://scripts/areas/military_facility/room1_protagonist_animation.gd")
 const LINES := preload("res://scripts/areas/military_facility/room1_investigation_dialogue.gd")
+const OPENING_CUTSCENE := preload("res://scripts/areas/military_facility/room1_opening_cutscene.gd")
+const OPENING_CUTSCENE_FLAG := &"room1_opening_cutscene_seen"
 const POWERED_POD_IDS := ["P12", "P17"]
 const REQUIRED_CLUES := [&"checked_p12", &"checked_p17", &"checked_dark_pod"]
 const FIRST_DOOR_FLAG := &"room1_first_door_monologue_seen"
@@ -25,8 +27,10 @@ const HERO_PIXEL_SCALE := 1.05983
 
 ## A future opening cutscene can defer the monologue and call play_opening_monologue().
 @export var skip_if_opening_cutscene := false
+@export var opening_cutscene_enabled := true
 
 var animation: HERO_ANIMATION
+var opening_cutscene: Node
 var contact_shadow: MeshInstance3D
 var contact_material: ShaderMaterial
 var pixel_container: SubViewportContainer
@@ -41,6 +45,12 @@ var _closeups: Dictionary[StringName, Texture2D] = {}
 func _ready() -> void:
 	GameState.set_flag(&"room1_play_mode", true)
 	opening_dialogue_enabled = true
+	var should_play_opening: bool = opening_cutscene_enabled \
+			and not bool(GameState.get_flag(OPENING_CUTSCENE_FLAG)) \
+			and not bool(GameState.get_flag(OPENING_FLAG))
+	if should_play_opening:
+		skip_if_opening_cutscene = true
+		GameState.set_flag(&"room1_opening_cutscene_playing", true)
 	super._ready()
 	_install_room_finish()
 	_install_investigation_points()
@@ -50,6 +60,12 @@ func _ready() -> void:
 	_install_pixel_view()
 	_install_protagonist()
 	info.get_parent().hide()
+	if should_play_opening:
+		opening_cutscene = OPENING_CUTSCENE.new()
+		opening_cutscene.name = "OpeningCutscene"
+		add_child(opening_cutscene)
+		opening_cutscene.finished.connect(play_opening_monologue)
+		opening_cutscene.start(self)
 
 
 func _start_opening_dialogue() -> void:
@@ -128,6 +144,8 @@ func _can_use_exit() -> bool:
 
 func _process(delta: float) -> void:
 	super._process(delta)
+	if GameState.get_flag(&"room1_opening_cutscene_playing"):
+		return
 	if not is_instance_valid(interaction_area):
 		return
 	if _opening_door_for_monologue and not corridor_view and door_fraction >= 0.99 \
@@ -191,6 +209,8 @@ func _has_required_clues() -> bool:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if GameState.get_flag(&"room1_opening_cutscene_playing"):
+		return
 	if not event.is_action_pressed("interact") or switching_view \
 			or not review_ui.can_accept_world_interaction():
 		return
@@ -345,6 +365,8 @@ func _layout_presentation() -> void:
 
 
 func _sync_render_camera() -> void:
+	if GameState.get_flag(&"room1_opening_cutscene_playing"):
+		return
 	super._sync_render_camera()
 	if pixel_container == null or not is_instance_valid(paper_hero):
 		return
@@ -400,7 +422,7 @@ func _movement_speed() -> float:
 
 
 func _update_paper_animation(delta: float) -> void:
-	if animation == null:
+	if animation == null or GameState.get_flag(&"room1_opening_cutscene_playing"):
 		return
 	var speed := Vector2(player.velocity.x, player.velocity.z).length()
 	paper_walking = speed > 0.03
