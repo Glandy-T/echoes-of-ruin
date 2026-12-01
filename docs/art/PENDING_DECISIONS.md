@@ -28,6 +28,7 @@
 ## 确认队列（按顺序，一次一项）
 
 - **待审 · Room 1 对话头像与调查特写首版**。按 12/01 定稿接入 F5。先审格兰四张 72×72 头像和五张 320×210 调查特写，再决定是否做局部精修。[原生像素、放大与正式实机](experiments/room1_dialogue_assets_v1/preview.html)
+  - **当前先审困惑头像**。采用低头沉吟方向，PixelLab Pro Flash 候选已在开场对白实拍。其余表情和调查特写顺延。[144×144 实机并排](experiments/room1_dialogue_assets_v1/confused_r2/preview.html)
 
 
 容易定的放前面，先把积压清掉；镜头最难，放后面单独慢慢看。
