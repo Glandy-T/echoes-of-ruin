@@ -28,6 +28,7 @@
 ## 确认队列（按顺序，一次一项）
 
 - **待审 · Room 1 五张调查特写首版**。先从一张开始确认，再逐项修改。[特写与首版实机](experiments/room1_dialogue_assets_v1/preview.html)。
+  - **当前先审 P12 构图与排字小样**。重画整张像素构图，日文用项目字体单独排版。[原尺寸和实机对照](experiments/room1_dialogue_assets_v1/p12_panel_r2/preview.html)。
   - **对话头像已通过并统一导入 F5**。平静沿用原版，困惑采用低头沉吟 r2，不安采用眉眼和嘴线微调 r4，冷淡采用右眼与平静对齐的 r4。[定稿及母版来源](experiments/room1_dialogue_assets_v1/README.md#对话头像定稿)。
 
 
