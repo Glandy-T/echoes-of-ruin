@@ -1,10 +1,9 @@
 extends SceneTree
-## Run with --script followed by this file's absolute path.
+## Run with --script and this file's absolute path. Append -- --eye-review for r3.
 
 const TITLE := "res://scenes/core/title_screen.tscn"
 const ROOM := "res://scenes/areas/military_facility/cryo_room_4f_01_3d.tscn"
 const REVIEW := "res://docs/art/experiments/room1_dialogue_assets_v1/"
-const EVIDENCE := REVIEW + "deadpan_r2/evidence/"
 const DIALOGUE := preload("res://scripts/areas/military_facility/room1_investigation_dialogue.gd")
 
 
@@ -62,6 +61,10 @@ func _capture() -> void:
 		portrait.texture,
 		_candidate("deadpan_r2/deadpan_r2.png"),
 	]
+	var eye_review := OS.get_cmdline_user_args().has("--eye-review")
+	var output_dir := REVIEW + ("deadpan_r3/evidence/" if eye_review else "deadpan_r2/evidence/")
+	if eye_review:
+		textures = [_candidate("deadpan_r2/deadpan_r2.png"), _candidate("deadpan_r3/deadpan_r3.png")]
 	var bounds := Rect2i(portrait.get_global_rect())
 	var strip := Image.create_empty(textures.size() * bounds.size.x, bounds.size.y, false, Image.FORMAT_RGB8)
 	paused = true
@@ -72,8 +75,10 @@ func _capture() -> void:
 		assert(image.get_size() == Vector2i(1280, 720))
 		image.convert(Image.FORMAT_RGB8)
 		strip.blit_rect(image, bounds, Vector2i(index * bounds.size.x, 0))
-		if index >= 3:
-			var label := "previous" if index == 3 else "r2"
-			assert(image.save_png(EVIDENCE + "game_" + label + ".png") == OK)
-	assert(strip.save_png(EVIDENCE + "portraits_game_size.png") == OK)
+		if index == textures.size() - 2:
+			assert(image.save_png(output_dir + "game_previous.png") == OK)
+		if index == textures.size() - 1:
+			var label := "r3" if eye_review else "r2"
+			assert(image.save_png(output_dir + "game_" + label + ".png") == OK)
+	assert(strip.save_png(output_dir + "portraits_game_size.png") == OK)
 	quit()
