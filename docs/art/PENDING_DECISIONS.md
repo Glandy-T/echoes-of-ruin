@@ -29,7 +29,7 @@
 
 - **待审 · Room 1 对话头像与调查特写首版**。按 12/01 定稿接入 F5。先审格兰四张 72×72 头像和五张 320×210 调查特写，再决定是否做局部精修。[原生像素、放大与正式实机](experiments/room1_dialogue_assets_v1/preview.html)
   - **困惑头像通过**。采用低头沉吟方向，等四张均通过后一起导入。[144×144 实机并排](experiments/room1_dialogue_assets_v1/confused_r2/preview.html)
-  - **当前先审不安头像 r3**。用户要求沿用困惑做法。参考图和概念稿用于定方向，确认后用项目原头像与文字提示交 PixelLab，再看游戏实际大小。先前双图编辑 r2 供本轮对照。[144×144 实机并排](experiments/room1_dialogue_assets_v1/uneasy_r3/preview.html)
+  - **当前先审不安头像 r4**。r3 采用原头像与文字提示生成，画风接近，但眼神略像瞪人。r4 在 Aseprite 微调眉毛转折、上眼睑和嘴线。[144×144 实机并排](experiments/room1_dialogue_assets_v1/uneasy_r4/preview.html)。后续参考图和概念稿用于定方向，确认后用项目原头像与文字提示交 PixelLab，再看游戏实际大小。
 
 
 容易定的放前面，先把积压清掉；镜头最难，放后面单独慢慢看。
