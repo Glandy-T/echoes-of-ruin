@@ -27,8 +27,9 @@
 
 ## 确认队列（按顺序，一次一项）
 
-- **待审 · Room 1 五张调查特写首版**。先从一张开始确认，再逐项修改。[特写与首版实机](experiments/room1_dialogue_assets_v1/preview.html)。
-  - **当前先审 P12 舱头构图小样**。r2 的厚屏框和放大文字已退回。r3 依照原舱头还原屏幕与装甲的关系，日文用同一字号分两排。[原尺寸和实机对照](experiments/room1_dialogue_assets_v1/p12_panel_r3/preview.html)。
+- **当前先审 · 城市与序章工业区空间沙盘（阶段一）**。[离线沙盘](experiments/city_industrial_sandbox_v1/preview.html)／[实算与三个布局取舍](experiments/city_industrial_sandbox_v1/README.md)。布局确认后再进入 Blender 灰盒与 PV 预演。
+- **暂缓 · Room 1 五张调查特写首版**。回来后从 P12 开始逐项修改。[特写与首版实机](experiments/room1_dialogue_assets_v1/preview.html)。
+  - **P12 舱头构图小样待审**。r2 的厚屏框和放大文字已退回。r3 依照原舱头还原屏幕与装甲的关系，日文用同一字号分两排。[原尺寸和实机对照](experiments/room1_dialogue_assets_v1/p12_panel_r3/preview.html)。
   - **对话头像已通过并统一导入 F5**。平静沿用原版，困惑采用低头沉吟 r2，不安采用眉眼和嘴线微调 r4，冷淡采用右眼与平静对齐的 r4。[定稿及母版来源](experiments/room1_dialogue_assets_v1/README.md#对话头像定稿)。
 
 
@@ -109,6 +110,7 @@
 
 | 项目 | 暂缓原因 | 日期 |
 |---|---|---|
+| Room 1 调查特写 P12 r3 | 用户转向城市与工业区两级沙盘，P12 审图留待恢复。 | 12/02 |
 | 单独的门旁后墙对照、45° 待机呼吸 r5 | 已转为整室方向 D 审图。[旧后墙单件图](experiments/room1_rear_wall_coarse_preview/pixellab_compare.png)留作历史对照，呼吸动作另审。 | 11/29 |
 | 原建筑确认顺序（本角色对话） | 用户本轮先做新版主角简化档位比较；其他队列及其已确认结果保留。 | 11/17 |
 | 楼梯 ST-01＋扶手 C 旧化 v2（第 2 项） | 拿出待确认时，用户要求先处理主角侧面立绘（侧面"像穿棉袄出门买菜"）；主角告一段落后回到这一项。 | 11/17 |
