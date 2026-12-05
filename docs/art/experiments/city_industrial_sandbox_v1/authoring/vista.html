@@ -1,0 +1,20 @@
+<section id="vPanel" hidden>
+<h2>内缘大门 · 取景</h2>
+<div class="row"><button id="vWalk">走出 · 侧视</button><button id="vEnd">拉远 · 背影</button><button id="vTop">平台总览</button></div>
+<div id="vLens"></div>
+<div class="row"><label><input id="vWide" type="checkbox">2.39:1</label><label><input id="vGrid" type="checkbox" checked>三分线</label><label><input id="vCurve" type="checkbox">曲率</label></div>
+<details open><summary>镜头书签与运动</summary>
+<div class="row"><input id="vName" maxlength="48" placeholder="输入新书签名"><button id="vSave">保存</button></div>
+<div class="row"><select id="vList" aria-label="书签"></select><button id="vLoad">载入</button><button id="vDelete">删除</button></div>
+<label>起点<select id="vStart"></select></label>
+<label>控制<select id="vMid"></select></label>
+<label>终点<select id="vFinish"></select></label>
+<div class="row"><input type="number" aria-label="时长秒" min=".5" max="120" step=".5" id="vSec">秒<select id="vEase"><option value="smooth">缓入缓出</option><option value="linear">匀速插值</option></select><button id="vPlay">播放</button></div>
+<input type="range" aria-label="运动进度" id="vTime" min="0" max="1" step=".001" value="0">
+</details>
+<details open><summary>黄昏与折射</summary><div id="vSky"></div></details>
+<details><summary>门洞 · 平台 · 侧梯</summary><div id="vGeo"></div><label>楼梯侧<select id="vSide"><option value="west">西 / 左</option><option value="east">东 / 右</option></select></label></details>
+<details><summary>主角 · 1.60 m</summary><div id="vHero"></div><p>拖动下方平面移动背影，向上为盆地。东为 90°。</p><div id="vPad"><i></i></div></details>
+<div class="row"><button id="vExport">导出 JSON</button><button id="vOpen">导入</button><button id="vPng">截取 PNG</button></div>
+<input type="file" hidden accept=".json" id="vImport"><output id="vMsg" aria-live="polite"></output>
+</section>

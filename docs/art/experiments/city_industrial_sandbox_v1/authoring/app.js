@@ -106,13 +106,13 @@ function drawPlan(){
 }
 function nice(n){const k=10**Math.floor(Math.log10(n)),q=n/k;return (q>=5?5:q>=2?2:1)*k}
 function sizeCanvases(){
-  const p=$("surface").getBoundingClientRect(),r=Math.min(2,devicePixelRatio||1);
+  const p=state.vista?vista.fit():$("surface").getBoundingClientRect(),r=Math.min(2,devicePixelRatio||1);
   for(const c of [map,space]){const w=Math.round(p.width*r),h=Math.round(p.height*r);if(w&&h&&(c.width!==w||c.height!==h)){c.width=w;c.height=h}}
 }
 function draw(){
   frame=0;if($("atlas").hidden)return;sizeCanvases();$("error").hidden=true;
   if(state.mode==="2d"){drawPlan();return}
-  try{drawGL(space,state,cam)}catch(e){$("error").textContent=e.message;$("error").hidden=false;console.error(e)}
+  try{drawGL(space,state,cam);if(state.vista)vista.read()}catch(e){$("error").textContent=e.message;$("error").hidden=false;console.error(e)}
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(draw)}
 function press(el,on){el.setAttribute("aria-pressed",String(on))}
@@ -123,11 +123,11 @@ function setCamera(p){
   const d=sub(cfg.target_m,e);d[2]*=exag;
   cam={target,dist:Math.hypot(...d),yaw:Math.atan2(d[0],d[1]),pitch:Math.atan2(d[2],Math.hypot(d[0],d[1])),fov:p.fov_y_deg,exag,ortho:false};
 }
-function choose(p){state.level=p.level;state.mode="3d";state.preset=p;state.gateOpen=true;state.gateStep=2;setCamera(p);refresh();selected(p.note);space.focus({preventScroll:true})}
+function choose(p){if(state.vista)vista.leave();state.level=p.level;state.mode="3d";state.preset=p;state.gateOpen=true;state.gateStep=2;setCamera(p);refresh();selected(p.note);space.focus({preventScroll:true})}
 function overview(id){return byId[id].overview_camera||D.cameras.find(p=>p.level===id)}
 function level(id){state.level=id;state.preset=null;state.gateOpen=true;state.gateStep=2;
   if(state.mode==="3d"){choose(overview(id));return}fit();refresh();selected("点击分区或标记查看。")}
-function mode(m){if(m==="3d"){if(state.mode!=="3d")choose(overview(state.level));return}stopFly(false);navSelection=null;state.mode=m;state.preset=null;fit();refresh()}
+function mode(m){if(state.vista&&m==="3d")return choose(state.preset);if(state.vista)vista.leave();if(m==="3d"){if(state.mode!=="3d")choose(overview(state.level));return}stopFly(false);navSelection=null;state.mode=m;state.preset=null;fit();refresh()}
 function refresh(){
   const k=state.level,p=state.preset;
   $("heading").textContent=titles[k];$("sheet").textContent=covers[k];
@@ -148,6 +148,7 @@ function refresh(){
   $("gate").textContent=["开门 · 原位看盆地","跨出门槛","回到门内 · 关门"][state.gateStep];
   updateNavHelp();
   if(!map.hidden)$("metric").textContent=k==="city"?"≈ 300 km":k==="district"?fmt(metrics.district_km2)+" km²":fmt(metrics.campus_km2,4)+" km²";
+  if(state.mode==="3d"&&!state.vista)$("metric").textContent+=" · 曲率关";
   schedule();
 }
 function zoom(f,x,y){
@@ -179,7 +180,7 @@ function updateNavHelp(){
   $("projection").textContent=cam.ortho?"正交":"透视";
   press($("projection"),cam.ortho);press($("flyView"),fly);
   $("flyView").textContent=fly?"退出飞行":"自由飞行";
-  const gate=state.preset?.role==="gate"?["门内 · 关闭","门内 · 开启","门外 · 开启"][state.gateStep]+" ｜ ":"";
+  const gate=state.vista?"取景 ｜ ":state.preset?.role==="gate"?["门内 · 关闭","门内 · 开启","门外 · 开启"][state.gateStep]+" ｜ ":"";
   $("help").textContent=gate+(fly?"拖动鼠标看向四周 · WASD 移动 · Q/E 升降 · 滚轮调速 · Esc 退出":"中键旋转 · Shift+中键平移 · Ctrl+中键/滚轮缩放 · 左键选择 · 小键盘 . / F 聚焦 · 1/3/7/5 标准视图 · Shift+` 飞行");
   $("metric").textContent=fly?"速度 "+fmt(flySpeed,1)+" m/s":(cam.ortho?"ORTHO":"PERSP")+" / Z ×"+cam.exag+" / "+fmt(cam.fov,0)+"°";
 }
@@ -352,7 +353,7 @@ for(const m of stationList){const li=document.createElement("li"),i=document.cre
   const zone=byId.district.zones.find(z=>z.id===m.zone_id);
   if(zone.name.includes("／")){const facility=document.createElement("small");facility.textContent=zone.name.split("／").slice(1).join("／");li.append(facility)}
   if(m.id===D.pv.campus_station){li.className="current";const t=document.createElement("small");t.textContent="現在地";li.append(t)}$("stations").append(li)}
-function sign(on){if(on)stopFly(false);$("atlas").hidden=on;$("sign").hidden=!on;press($("atlasTab"),!on);press($("signTab"),on);if(!on)schedule()}
+function sign(on){if(on&&state.vista){vista.leave();refresh()}if(on)stopFly(false);$("atlas").hidden=on;$("sign").hidden=!on;press($("atlasTab"),!on);press($("signTab"),on);if(!on)schedule()}
 $("atlasTab").onclick=()=>sign(false);$("signTab").onclick=()=>sign(true);
 let lastSize="";new ResizeObserver(()=>{const size=$("surface").clientWidth+"/"+$("surface").clientHeight;if(size!==lastSize&&!$("atlas").hidden){lastSize=size;if(state.mode==="2d")fit();schedule()}}).observe($("surface"));
 sizeCanvases();fit();refresh();

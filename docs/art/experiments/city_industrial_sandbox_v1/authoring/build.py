@@ -188,6 +188,8 @@ def publish(doc):
     CONTRACT.write_text(readable+"\n",encoding="utf-8")
     html=(HERE/"atlas.html").read_text(encoding="utf-8")
     html=html.replace("__CONTRACT__",readable.replace("</","<\\/")).replace("__RENDER__",(HERE/"render.js").read_text(encoding="utf-8")).replace("__APP__",(HERE/"app.js").read_text(encoding="utf-8"))
+    for name in ("foreground.js","vista.js","vista.css","vista.html"):
+        html=html.replace("__"+name+"__", (HERE/name).read_text(encoding="utf-8"))
     (OUT/"preview.html").write_text(html,encoding="utf-8")
     print(json.dumps({k:v for k,v in m.items() if k!="sightlines"},ensure_ascii=True))
     print("contract SHA-256",hashlib.sha256(CONTRACT.read_bytes()).hexdigest())
@@ -196,4 +198,7 @@ def publish(doc):
 if __name__=="__main__":
     args=argparse.ArgumentParser()
     args.add_argument("--seed",action="store_true",help="Recreate the initial proposal, replacing the JSON")
-    publish(seed() if args.parse_args().seed else json.loads(CONTRACT.read_text(encoding="utf-8")))
+    doc=json.loads(CONTRACT.read_text(encoding="utf-8"))
+    if args.parse_args().seed:
+        doc={**seed(), **{k:doc[k] for k in ("gate_blockout","shot_blocks")}}
+    publish(doc)

@@ -63,8 +63,13 @@ function halfViewHeight(cam){return cam.dist*Math.tan(cam.fov*Math.PI/360)}
 function initGL(canvas){
   gl=canvas.getContext("webgl",{alpha:true,antialias:true,preserveDrawingBuffer:true});
   if(!gl)throw Error("当前浏览器未启用 WebGL。可继续查看 2D 总图，或用支持 WebGL 的浏览器打开本文件。");
-  const vs=`attribute vec3 pos,ink;uniform vec3 eye,right,up,forward;uniform vec2 lens,clip;uniform float exaggeration,orthographic;varying vec3 col;varying float depth;
-  void main(){vec3 d=pos-eye;d.z*=exaggeration;float z=dot(d,forward);gl_Position=vec4(dot(d,right)*lens.x,dot(d,up)*lens.y,clip.x*z+clip.y,orthographic>.5?1.:z);col=ink;depth=z;}`;
+  const vs=`attribute vec3 pos,ink,normal;uniform vec3 sun;uniform float bend,twilight;uniform vec3 eye,right,up,forward;uniform vec2 lens,clip;uniform float exaggeration,orthographic;varying vec3 col;varying float depth;
+  void main(){vec3 d=pos-eye;d.z-=dot(d.xy,d.xy)*bend;d.z*=exaggeration;float z=dot(d,forward);gl_Position=vec4(dot(d,right)*lens.x,dot(d,up)*lens.y,clip.x*z+clip.y,orthographic>.5?1.:z);col=ink;
+  if(twilight>0.5){
+    float direct=max(0.,dot(normal,sun));
+    float sky=0.48+0.24*normal.z;
+    col=ink*(sky*vec3(.86,.94,1.)+direct*vec3(.56,.51,.46));
+  }depth=z;}`;
   const logDepth=gl.getExtension("EXT_frag_depth");
   const fs=(logDepth?"#extension GL_EXT_frag_depth : enable\n":"")+`precision highp float;varying vec3 col;varying highp float depth;uniform highp float haze;uniform vec3 air;
   void main(){float fog=clamp(1.-exp(-max(depth,0.)*haze),0.,0.78);gl_FragColor=vec4(mix(col,air,fog),1.);`+
@@ -73,8 +78,8 @@ function initGL(canvas){
   program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));
   gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
   vertexBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vertexBuffer);
-  for(const [k,offset] of [["pos",0],["ink",12]]){const i=gl.getAttribLocation(program,k);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,offset)}
-  uniforms=Object.fromEntries("eye right up forward lens clip exaggeration orthographic haze air".split(" ").map(k=>[k,gl.getUniformLocation(program,k)]));
+  for(const [k,offset] of [["pos",0],["ink",12],["normal",24]]){const i=gl.getAttribLocation(program,k);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,36,offset)}
+  uniforms=Object.fromEntries("eye right up forward lens clip exaggeration orthographic haze air sun bend twilight".split(" ").map(k=>[k,gl.getUniformLocation(program,k)]));
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
 }
 function buildScene(state){
@@ -82,9 +87,30 @@ function buildScene(state){
   const panorama=preset?.role==="gate"||preset?.role==="terrace";
   function face(a,b,c,hex,shade=1){
     const ink=rgb(hex);
-    for(const pt of [a,b,c])out.push(pt[0],pt[1],pt[2],ink[0]*shade,ink[1]*shade,ink[2]*shade);
+    let nx=0,ny=0,nz=1;
+    if(state.vista){
+      const u=sub(b,a),v=sub(c,a);
+      nx=u[1]*v[2]-u[2]*v[1];ny=u[2]*v[0]-u[0]*v[2];nz=u[0]*v[1]-u[1]*v[0];
+      const n=Math.hypot(nx,ny,nz)||1; nx/=n;ny/=n;nz/=n;shade=1;
+    }
+    for(const pt of [a,b,c])out.push(pt[0],pt[1],pt[2],ink[0]*shade,ink[1]*shade,ink[2]*shade,nx,ny,nz);
   }
-  function flat(poly,z,o,color){for(const idx of triangulate(poly))face(...idx.map(i=>[poly[i][0]+o[0],poly[i][1]+o[1],z+o[2]]),color)}
+  // Split long ground edges before bending. A single basin-wide chord can
+  // otherwise sag kilometres below its interior and expose sky between blocks.
+  function ground(a,b,c,color){
+    if(state.vista){
+      const e2=(p,q)=>(p[0]-q[0])**2+(p[1]-q[1])**2;
+      const ab=e2(a,b),bc=e2(b,c),ca=e2(c,a),longest=Math.max(ab,bc,ca);
+      if(longest>6000**2){
+        if(longest===bc)[a,b,c]=[b,c,a];
+        else if(longest===ca)[a,b,c]=[c,a,b];
+        const mid=a.map((x,i)=>(x+b[i])/2);
+        ground(a,mid,c,color);ground(mid,b,c,color);return
+      }
+    }
+    face(a,b,c,color)
+  }
+  function flat(poly,z,o,color){for(const idx of triangulate(poly))ground(...idx.map(i=>[poly[i][0]+o[0],poly[i][1]+o[1],z+o[2]]),color)}
   function box(pt,size,hex,name){
     const [x,y,z]=pt,[w,d,h]=size;
     if(name)navBoxes.push({name,center:[x,y,z+h/2],size});
@@ -109,9 +135,10 @@ function buildScene(state){
     flat(l.boundary,city?-5:-.25,o,city?"#405257":camp?"#64716d":"#536361");
     if(layers.zones)for(const z of l.zones)flat(z.polygon,(z.z||0)+.04,o,z.color);
     if(layers.terrain)for(const m of (l.terrain||[])){
-      for(let j=0;j<m.triangles.length;j++)face(...m.triangles[j].map(i=>add(m.vertices[i],o)),m.face_colors[j]);
+      for(let j=0;j<m.triangles.length;j++)ground(...m.triangles[j].map(i=>add(m.vertices[i],o)),m.face_colors[j]);
     }
     if(layers.buildings)for(const b of l.buildings){
+      if(state.vista&&(b.kind==="gate_leaf"||["inner_wall_west","inner_wall_east"].includes(b.id)))continue;
       if(b.kind==="gate_leaf"&&gateOpen)continue;
       box(add(b.center,o),b.size,b.color,b.name||b.id);
       if(b.front_channels) {
@@ -162,21 +189,43 @@ function buildScene(state){
     }
     if(city&&layers.route&&level==="city"&&!panorama)for(const m of l.markers.filter(a=>a.kind==="pv"))box(add(m.at,[0,0,50]),[840,840,150],"#d5a16c");
   }
-  const v=new Float32Array(out);gl.bindBuffer(gl.ARRAY_BUFFER,vertexBuffer);gl.bufferData(gl.ARRAY_BUFFER,v,gl.STATIC_DRAW);vertexCount=v.length/6;
+  const v=new Float32Array(out);gl.bindBuffer(gl.ARRAY_BUFFER,vertexBuffer);vertexCount=v.length/9;
+  gl.bufferData(gl.ARRAY_BUFFER,v.byteLength+(state.vista?2000000:0),gl.STATIC_DRAW);
+  gl.bufferSubData(gl.ARRAY_BUFFER,0,v);
+  if(state.vista){
+    out.length=0;
+    const staticBoxes=navBoxes.length;
+    vista.rebuild=()=>{
+      navBoxes.length=staticBoxes;
+      out.length=0;
+      gateForeground(vista.data.gate_blockout,box,face);
+      gl.bufferSubData(gl.ARRAY_BUFFER,v.byteLength,new Float32Array(out));
+      vista.count=out.length/9;vista.dirty=false;
+    };
+    vista.dirty=true;
+  }
 }
 function drawGL(canvas,state,cam){
   if(!gl)initGL(canvas);
-  const key=[state.level,state.preset?.id,state.gateOpen,...Object.values(state.layers)].join("|");
+  const key=[!!state.vista,state.level,state.preset?.id,state.gateOpen,...Object.values(state.layers)].join("|");
   if(geomKey!==key){buildScene(state);geomKey=key}
   const w=canvas.width,h=canvas.height,zx=cam.exag;
   const {forward,right,up}=cameraBasis(cam),eye=cameraEye(cam),ortho=!!cam.ortho;
   const f=1/Math.tan(cam.fov*Math.PI/360)/(ortho?cam.dist:1),near=Math.max(.1,Math.min(cam.dist*.0005,24)),far=650000;
   const pv=state.preset?.role==="gate"||state.preset?.role==="terrace",air=rgb(pv?"#9ba6a1":"#839393");
   canvas.style.background=pv?"linear-gradient(#808f97,#b5c1ba 49%,#a2afaa)":"linear-gradient(#70858b,#aabaab)";
+  const light=state.vista?vista.light(cam):null;
+  gl.uniform1f(uniforms.twilight,light?1:0);
+  gl.uniform1f(uniforms.bend,light?light.bend:0);
+  if(light){
+    if(vista.dirty)vista.rebuild();
+    gl.uniform3fv(uniforms.sun,light.sun);
+    canvas.style.background=light.css;
+  }
   gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  for(const [k,v] of Object.entries({eye,right,forward,up,air}))gl.uniform3fv(uniforms[k],v);
+  for(const [k,v] of Object.entries({eye,right,forward,up,air:light?light.air:air}))gl.uniform3fv(uniforms[k],v);
   gl.uniform2f(uniforms.lens,f*h/w,f);gl.uniform2f(uniforms.clip,ortho?2/(far-near):(far+near)/(far-near),ortho?-(far+near)/(far-near):-2*far*near/(far-near));
   gl.uniform1f(uniforms.orthographic,ortho?1:0);
-  gl.uniform1f(uniforms.exaggeration,zx);gl.uniform1f(uniforms.haze,pv?.0000075:state.level==="city"?.0000006:.000008);
-  gl.drawArrays(gl.TRIANGLES,0,vertexCount);
+  gl.uniform1f(uniforms.exaggeration,zx);gl.uniform1f(uniforms.haze,light?light.haze:pv?.0000075:state.level==="city"?.0000006:.000008);
+  gl.drawArrays(gl.TRIANGLES,0,vertexCount+(light?vista.count:0));
 }
