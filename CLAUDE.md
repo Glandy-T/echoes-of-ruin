@@ -12,4 +12,4 @@
 
 `AGENTS.md` 里的项目约定同样适用于 Claude，尤其是：完成工作后默认提交并推送到 GitHub（只提交本次相关的文件，不带上其他未提交的工作）；PixelLab 工作流和 Pixel Canals 的使用限制；Room 1 光照与 UV 的检查要求。
 
-本机仓库用了稀疏检出：新建实验目录后，要先把它加进 `.git/info/sparse-checkout` 再 `git add --sparse`。在 Git Bash 里执行 `git sparse-checkout add /路径` 会被改写成 `C:/Program Files/Git/路径`，需要手动修正。
+本机仓库用了稀疏检出：新建实验目录后，要先把它加进 `.git/info/sparse-checkout` 再 `git add --sparse`。在 Git Bash 里执行 `git sparse-checkout add /路径` 会被改写成 `C:/Program Files/Git/路径`，需要手动修正。目录不在稀疏规则里时，拉取不会更新本机残留的旧文件，它们会显示成"已修改"，内容其实是旧版（12/05 城市沙盘就这样停在了 Blender 导航之前）。用之前先确认目录在规则里。
