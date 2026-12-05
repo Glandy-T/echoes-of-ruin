@@ -5,14 +5,14 @@
 :root{color-scheme:light;--paper:#edece6;--ink:#202d30;--light:#cdd7d6;--night:#1b292e;--line:#c6cbc6;--sand:#edba7f;--green:#8ea58e;font:14px/1.55 "Inter","Yu Gothic UI","Microsoft YaHei",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}button,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #cb8445;outline-offset:2px}
 header{height:68px;border-bottom:1px solid #bac4bf;display:flex;align-items:center;justify-content:space-between;padding:0 3vw;background:#f5f4ef}.brand{display:flex;align-items:center;gap:12px}.brand svg{width:36px;height:36px}.brand b{font:600 20px/1.15 "Yu Mincho","SimSun",serif;letter-spacing:.14em}.brand small{display:block;font:10px/1.45 Consolas,monospace;letter-spacing:.15em;color:#526260}.topnav,.switch{display:flex;gap:2px}.topnav button,.switch button{border:0;background:none;padding:7px 13px;border-radius:4px}.topnav button[aria-pressed=true],.switch button[aria-pressed=true]{background:#304448;color:#fff}
 main{padding:20px 3vw 25px;max-width:2100px;margin:auto}.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;gap:12px}.toolbar h1{font:600 clamp(23px,2.5vw,36px)/1.3 "Yu Mincho","SimSun",serif;margin:2px 0;letter-spacing:.06em}.levels{display:flex;align-items:center;gap:5px}.levels button{border:1px solid #b5c0ba;background:transparent;padding:7px 14px;border-radius:24px}.levels button[aria-pressed=true]{background:#d5dfd5;border-color:#718981;color:#203d36}
-.work{display:grid;grid-template-columns:minmax(0,1fr) 276px;min-height:520px;gap:0;border:1px solid #687978;border-radius:8px;overflow:hidden;background:var(--night)}.board{display:flex;flex-direction:column;min-width:0;position:relative;color:#dfebe7}.boardtop,.boardfoot{display:flex;align-items:center;justify-content:space-between;padding:9px 15px;gap:8px}.boardtop{border-bottom:1px solid #455653;background:#26363a}.boardtop strong{font-weight:500;font-size:13px;letter-spacing:.05em}.switch button{font-size:12px;color:#bfcdcb;padding:4px 10px}.switch button[aria-pressed=true]{background:#d2ded7;color:#203235}.surface{flex:1;position:relative;min-height:420px;background:#1b292e;height:clamp(460px,60vh,840px)}canvas{display:block;width:100%;height:100%;touch-action:none;position:absolute;inset:0;cursor:grab}canvas:active{cursor:grabbing}[hidden]{display:none!important}.boardfoot{background:#243338;color:#cad4d0;border-top:1px solid #455653;min-height:36px;font-size:11px}.badge{font:12px Consolas,monospace;color:var(--sand)}.maptools{position:absolute;right:12px;bottom:12px;display:flex;gap:4px}.maptools button,#gate{border:1px solid #6c7a78;background:#24383b;color:white;border-radius:4px;min-width:30px;height:30px}.maptools button{font:15px Consolas,monospace}#gate{position:absolute;top:15px;left:15px;padding:0 12px;background:#805b38}.error{position:absolute;top:30%;left:10%;right:10%;padding:18px;background:#273e42}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 276px;min-height:520px;gap:0;border:1px solid #687978;border-radius:8px;overflow:hidden;background:var(--night)}.board{display:flex;flex-direction:column;min-width:0;position:relative;color:#dfebe7}.boardtop,.boardfoot{display:flex;align-items:center;justify-content:space-between;padding:9px 15px;gap:8px}.boardtop{border-bottom:1px solid #455653;background:#26363a}.boardtop strong{font-weight:500;font-size:13px;letter-spacing:.05em}.switch button{font-size:12px;color:#bfcdcb;padding:4px 10px}.switch button[aria-pressed=true]{background:#d2ded7;color:#203235}.surface{flex:1;position:relative;min-height:420px;background:#1b292e;height:clamp(460px,60vh,840px)}canvas{display:block;width:100%;height:100%;touch-action:none;position:absolute;inset:0;cursor:grab}canvas:active{cursor:grabbing}[hidden]{display:none!important}.boardfoot{background:#243338;color:#cad4d0;border-top:1px solid #455653;min-height:36px;font-size:11px}.badge{font:12px Consolas,monospace;color:var(--sand)}.maptools{position:absolute;right:12px;bottom:12px;display:flex;gap:4px}.maptools button,#gate{border:1px solid #6c7a78;background:#24383b;color:white;border-radius:4px;min-width:30px;height:30px}.maptools{flex-wrap:wrap;max-width:calc(100% - 24px);justify-content:flex-end}.maptools button{font:15px Consolas,monospace}.maptools button.navtool{font:12px 'Microsoft YaHei',sans-serif;padding:0 8px}.maptools button[aria-pressed=true]{background:#6f8a81;color:#fff}.maptools button:disabled{opacity:.48;cursor:default}.boardfoot{flex-wrap:wrap}#gate{position:absolute;top:15px;left:15px;padding:0 12px;background:#805b38}.error{position:absolute;top:30%;left:10%;right:10%;padding:18px;background:#273e42}
 aside{padding:18px 16px;background:#e3e6de;border-left:1px solid #687978;overflow:auto;max-height:calc(75vh + 60px);min-height:490px}aside h2{font:600 20px/1.4 "Yu Mincho","SimSun",serif;margin:0 0 7px}aside p{margin:4px 0 10px;font-size:13px;color:#445453}.sub{border-top:1px solid #b4beb6;margin-top:15px;padding-top:10px}aside h3,.detail h3{font-size:13px;margin:0 0 6px}.layers{display:grid;grid-template-columns:1fr 1fr}.layers label{padding:3px 0;font-size:12px;cursor:pointer}.layers input{accent-color:#41645d;vertical-align:middle;margin-left:0}.key{display:flex;gap:7px;align-items:center;font-size:12px;margin:4px 0}.sw{width:16px;height:5px;display:inline-block;border:1px solid #75857b}.presets{display:grid;gap:2px}.presets button,.areaBtn{border:0;text-align:left;background:transparent;display:flex;width:100%;gap:8px;align-items:center;padding:4px 5px;color:#273b3d}.presets button[aria-pressed=true],.presets button:hover,.areaBtn:hover{background:#c9d6cf}.presets i{font:11px Consolas,monospace;color:#546d66}.detail{margin-top:13px}.detail summary{cursor:pointer;font-size:13px;font-weight:600}.tables{margin-top:10px;display:grid;grid-template-columns:minmax(230px,1fr) 1fr;gap:28px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:5px 4px;border-bottom:1px solid #c2cac3}td:not(:first-child),th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.detail p{margin:6px 0;color:#425453}
 #sign{margin:25px auto;max-width:1020px;border:1px solid #8d9c96;border-radius:7px;overflow:hidden;background:#f2f2ea}.signhead{background:#2f4c4b;color:#fff;padding:24px 5%}.signhead h1{font-size:clamp(22px,3vw,35px);margin:0;letter-spacing:.06em}.signbody{padding:24px 5%}.direction{display:flex;justify-content:space-between;border-bottom:2px solid #526d64;padding-bottom:10px;color:#35584d;font-weight:700}.stations{list-style:none;margin:14px 0;padding:0}.stations li{position:relative;display:flex;gap:18px;align-items:center;padding:7px 6px;font-size:16px}.stations li:before{content:"";position:absolute;height:100%;top:50%;left:17px;width:4px;background:#5c827a}.stations li:last-child:before{display:none}.stations i{position:relative;border:3px solid #597e75;border-radius:50%;width:18px;height:18px;background:#f1f1e9;margin-left:4px}.stations li.current i{background:#deaf70;border-color:#6d583e}.stations small{color:#617069;margin-left:auto}.stations strong{font-weight:600}
 @media(max-width:850px){.work{grid-template-columns:1fr}aside{border-left:0;min-height:0;max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}.sub{margin-top:0}.surface{min-height:370px;height:55vh}.tables{grid-template-columns:1fr}.boardfoot{flex-wrap:wrap}}@media(max-width:570px){main{padding:12px 8px}header{padding:0 12px;height:59px}.toolbar{align-items:flex-start;flex-direction:column}.levels button{padding:5px 10px}.surface{min-height:310px;height:54vh}.topnav button{padding:5px 7px}.brand b{font-size:17px}aside{padding:12px}.boardtop{padding:8px}.stations li{font-size:14px}}@media print{header,aside,.maptools,.detail,.toolbar{display:none}.work{display:block}}
 </style></head><body>
 <header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 29 13 12 22 9 36 14 30 28 17 33Z M8 27 16 16 23 14 31 17 26 25 17 28Z M14 24 20 19 25 19 23 23Z" fill="none" stroke="#415d55" stroke-width="2"/></svg><span><b>終末の残響</b><small>ECHOES OF RUIN</small></span></div><nav class="topnav"><button id="atlasTab" aria-pressed="true">空间沙盘</button><button id="signTab" aria-pressed="false">车站导视</button></nav></header>
 <main id="atlas"><div class="toolbar"><h1 id="heading">盆地总图</h1><nav class="levels" aria-label="空间层级"><button data-level="city">盆地城市</button><button data-level="district">序章工业区</button><button data-level="campus">休眠园区</button></nav></div>
-<div class="work"><section class="board"><div class="boardtop"><strong id="sheet"></strong><div class="switch"><button id="plan">2D 平面</button><button id="model">3D 透视</button></div></div><div class="surface" id="surface"><canvas id="map" tabindex="0" aria-label="平面图，可拖动平移、滚轮缩放、点击地块"></canvas><canvas id="space" hidden tabindex="0" aria-label="透视图，可拖动旋转、滚轮缩放"></canvas><div id="error" class="error" hidden></div><button id="gate" hidden></button><div class="maptools"><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="reset" aria-label="复位视图">⌂</button></div></div><div class="boardfoot"><span id="help"></span><span class="badge" id="metric"></span></div></section>
+<div class="work"><section class="board"><div class="boardtop"><strong id="sheet"></strong><div class="switch"><button id="plan">2D 平面</button><button id="model">3D 模型</button></div></div><div class="surface" id="surface"><canvas id="map" tabindex="0" aria-label="平面图，可拖动平移、滚轮缩放、点击地块"></canvas><canvas id="space" hidden tabindex="0" aria-label="3D 沙盘：中键旋转，Shift 中键平移，滚轮缩放，左键选择；支持自由飞行"></canvas><div id="error" class="error" hidden></div><button id="gate" hidden></button><div class="maptools"><button id="flyView" class="navtool" hidden title="Shift+`">自由飞行</button><button id="projection" class="navtool" hidden title="小键盘 5">透视</button><button id="focusView" class="navtool" hidden disabled title="F / 小键盘 .">聚焦</button><button id="homeView" class="navtool" hidden title="Home">全景</button><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="reset" aria-label="复位视图">⌂</button></div></div><div class="boardfoot"><span id="help"></span><span class="badge" id="metric"></span></div></section>
 <aside><section><h2 id="infoTitle"></h2><p id="info"></p><div id="legend"></div></section><section class="sub"><h3>图层</h3><div class="layers" id="layers"></div></section><section class="sub"><h3>预设机位</h3><div class="presets" id="presets"></div></section><section class="sub" id="selectionArea" aria-live="polite"><h3>图上位置</h3><p id="selection">点击分区或标记查看。</p></section></aside></div>
 <details class="detail"><summary>面积、间距与视线核对</summary><div class="tables"><div><table><thead><tr><th>功能区</th><th>实算 km²</th><th>规格 km²</th></tr></thead><tbody id="areas"></tbody></table></div><div id="audit"></div></div></details></main>
 <section id="sign" hidden lang="ja"><div class="signhead"><h1>区域内職員輸送軌道</h1></div><div class="signbody"><div class="direction"><span>← 工業区大門方面</span><span>エネルギー施設方面 →</span></div><ol class="stations" id="stations"></ol></div></section>
@@ -3299,11 +3299,20 @@ function triangulate(points) {
   }return result;
 }
 let gl,program,vertexBuffer,uniforms,vertexCount=0,geomKey="";
+let navBoxes=[];
+function cameraBasis(cam){
+  const sy=Math.sin(cam.yaw),cy=Math.cos(cam.yaw),sp=Math.sin(cam.pitch),cp=Math.cos(cam.pitch);
+  return {forward:[sy*cp,cy*cp,sp],right:[cy,-sy,0],up:[-sy*sp,-cy*sp,cp]};
+}
+function unexaggerate(v,cam){return [v[0],v[1],v[2]/cam.exag]}
+function cameraEye(cam){return sub(cam.target,unexaggerate(cameraBasis(cam).forward.map(v=>v*cam.dist),cam))}
+function halfViewHeight(cam){return cam.dist*Math.tan(cam.fov*Math.PI/360)}
+
 function initGL(canvas){
   gl=canvas.getContext("webgl",{alpha:true,antialias:true,preserveDrawingBuffer:true});
   if(!gl)throw Error("当前浏览器未启用 WebGL。可继续查看 2D 总图，或用支持 WebGL 的浏览器打开本文件。");
-  const vs=`attribute vec3 pos,ink;uniform vec3 eye,right,up,forward;uniform vec2 lens,clip;uniform float exaggeration;varying vec3 col;varying float depth;
-  void main(){vec3 d=pos-eye;d.z*=exaggeration;float z=dot(d,forward);gl_Position=vec4(dot(d,right)*lens.x,dot(d,up)*lens.y,clip.x*z+clip.y,z);col=ink;depth=z;}`;
+  const vs=`attribute vec3 pos,ink;uniform vec3 eye,right,up,forward;uniform vec2 lens,clip;uniform float exaggeration,orthographic;varying vec3 col;varying float depth;
+  void main(){vec3 d=pos-eye;d.z*=exaggeration;float z=dot(d,forward);gl_Position=vec4(dot(d,right)*lens.x,dot(d,up)*lens.y,clip.x*z+clip.y,orthographic>.5?1.:z);col=ink;depth=z;}`;
   const logDepth=gl.getExtension("EXT_frag_depth");
   const fs=(logDepth?"#extension GL_EXT_frag_depth : enable\n":"")+`precision highp float;varying vec3 col;varying highp float depth;uniform highp float haze;uniform vec3 air;
   void main(){float fog=clamp(1.-exp(-max(depth,0.)*haze),0.,0.78);gl_FragColor=vec4(mix(col,air,fog),1.);`+
@@ -3313,19 +3322,20 @@ function initGL(canvas){
   gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
   vertexBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vertexBuffer);
   for(const [k,offset] of [["pos",0],["ink",12]]){const i=gl.getAttribLocation(program,k);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,offset)}
-  uniforms=Object.fromEntries("eye right up forward lens clip exaggeration haze air".split(" ").map(k=>[k,gl.getUniformLocation(program,k)]));
+  uniforms=Object.fromEntries("eye right up forward lens clip exaggeration orthographic haze air".split(" ").map(k=>[k,gl.getUniformLocation(program,k)]));
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
 }
 function buildScene(state){
-  const out=[],{level,layers,gateOpen,preset}=state;
+  const out=[],{level,layers,gateOpen,preset}=state;navBoxes=[];
   const panorama=preset?.role==="gate"||preset?.role==="terrace";
   function face(a,b,c,hex,shade=1){
     const ink=rgb(hex);
     for(const pt of [a,b,c])out.push(pt[0],pt[1],pt[2],ink[0]*shade,ink[1]*shade,ink[2]*shade);
   }
   function flat(poly,z,o,color){for(const idx of triangulate(poly))face(...idx.map(i=>[poly[i][0]+o[0],poly[i][1]+o[1],z+o[2]]),color)}
-  function box(pt,size,hex){
+  function box(pt,size,hex,name){
     const [x,y,z]=pt,[w,d,h]=size;
+    if(name)navBoxes.push({name,center:[x,y,z+h/2],size});
     const a=[x-w/2,y-d/2,z],b=[x+w/2,y-d/2,z],c=[x+w/2,y+d/2,z],e=[x-w/2,y+d/2,z];
     const roof=[a,b,c,e].map(p=>[p[0],p[1],p[2]+h]);
     [a,b,c,e].forEach((p,i,base)=>{let j=(i+1)%4,light=[.72,.60,.83,.92][i];face(p,base[j],roof[j],hex,light);face(p,roof[j],roof[i],hex,light)});
@@ -3351,7 +3361,7 @@ function buildScene(state){
     }
     if(layers.buildings)for(const b of l.buildings){
       if(b.kind==="gate_leaf"&&gateOpen)continue;
-      box(add(b.center,o),b.size,b.color);
+      box(add(b.center,o),b.size,b.color,b.name||b.id);
       if(b.front_channels) {
         const [x,y,z]=add(b.center,o),f=b.front_channels,s=f.span_m/f.count;
         for(let i=0;i<f.count;i++)box([x-f.span_m/2+(i+.5)*s,y-b.size[1]/2-.16,z+.10],[s*.76,.3,f.clear_height_m],"#3f5456");
@@ -3369,7 +3379,7 @@ function buildScene(state){
         let [x,y,z]=f.origin_m,[nx,ny]=f.repeat,m=modules[f.module],[dx,dy]=m.period_m;
         const close=panorama&&Math.abs(x-gate[0])<7000&&Math.abs(y-gate[1])<4700;
         if(close){
-          for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)for(const b of m.buildings)box(add([x+i*dx,y+j*dy,z],b.center),b.size,b.color);
+          for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)for(const b of m.buildings)box(add([x+i*dx,y+j*dy,z],b.center),b.size,b.color,"下层住宅 · 体块");
         }else if(panorama){
           // Select actual members on successively wider spacings in distant blocks.
           // Broad aggregate roofs work on an orbital survey but flatten an eye-level skyline.
@@ -3378,10 +3388,10 @@ function buildScene(state){
           const stride=dyGate<26000&&dxGate<24000?1:dyGate<55000?2:3;
           const members=dyGate<15000&&dxGate<13000?[0,3,5,8,11,14]:[0,6,12];
           for(let j=0;j<ny;j+=stride)for(let i=0;i<nx;i+=stride)for(const k of members){
-            const b=m.buildings[(k+i+j)%m.buildings.length];box(add([x+i*dx,y+j*dy,z],b.center),b.size,b.color);
+            const b=m.buildings[(k+i+j)%m.buildings.length];box(add([x+i*dx,y+j*dy,z],b.center),b.size,b.color,"下层住宅 · 体块");
           }
         }else{
-          for(let k=0;k<3;k++)box([x+(k+.5)*nx*dx/3,y+ny*dy/2,z],[nx*dx*.28,ny*dy*.88,78+k*21],f.color);
+          for(let k=0;k<3;k++)box([x+(k+.5)*nx*dx/3,y+ny*dy/2,z],[nx*dx*.28,ny*dy*.88,78+k*21],f.color,"下层街区 · 远景简模");
         }
       }
       if(layers.zones&&level==="city"){
@@ -3407,15 +3417,14 @@ function drawGL(canvas,state,cam){
   const key=[state.level,state.preset?.id,state.gateOpen,...Object.values(state.layers)].join("|");
   if(geomKey!==key){buildScene(state);geomKey=key}
   const w=canvas.width,h=canvas.height,zx=cam.exag;
-  const forward=[Math.sin(cam.yaw)*Math.cos(cam.pitch),Math.cos(cam.yaw)*Math.cos(cam.pitch),Math.sin(cam.pitch)];
-  const right=[Math.cos(cam.yaw),-Math.sin(cam.yaw),0],up=[-Math.sin(cam.yaw)*Math.sin(cam.pitch),-Math.cos(cam.yaw)*Math.sin(cam.pitch),Math.cos(cam.pitch)];
-  const eye=cam.target.map((v,i)=>v-cam.dist*forward[i]/(i===2?zx:1));
-  const f=1/Math.tan(cam.fov*Math.PI/360),near=Math.max(.5,Math.min(cam.dist*.0005,24)),far=650000;
+  const {forward,right,up}=cameraBasis(cam),eye=cameraEye(cam),ortho=!!cam.ortho;
+  const f=1/Math.tan(cam.fov*Math.PI/360)/(ortho?cam.dist:1),near=Math.max(.1,Math.min(cam.dist*.0005,24)),far=650000;
   const pv=state.preset?.role==="gate"||state.preset?.role==="terrace",air=rgb(pv?"#9ba6a1":"#839393");
   canvas.style.background=pv?"linear-gradient(#808f97,#b5c1ba 49%,#a2afaa)":"linear-gradient(#70858b,#aabaab)";
   gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   for(const [k,v] of Object.entries({eye,right,forward,up,air}))gl.uniform3fv(uniforms[k],v);
-  gl.uniform2f(uniforms.lens,f*h/w,f);gl.uniform2f(uniforms.clip,(far+near)/(far-near),-2*far*near/(far-near));
+  gl.uniform2f(uniforms.lens,f*h/w,f);gl.uniform2f(uniforms.clip,ortho?2/(far-near):(far+near)/(far-near),ortho?-(far+near)/(far-near):-2*far*near/(far-near));
+  gl.uniform1f(uniforms.orthographic,ortho?1:0);
   gl.uniform1f(uniforms.exaggeration,zx);gl.uniform1f(uniforms.haze,pv?.0000075:state.level==="city"?.0000006:.000008);
   gl.drawArrays(gl.TRIANGLES,0,vertexCount);
 }
@@ -3425,6 +3434,7 @@ const covers={city:"都市圏 · 盆地地形与都市网络",district:"工業�
 const layerNames={zones:"功能分区",buildings:"建筑体块",rail:"轨道站点",route:"主角／PV 路线",terrain:"地形等高线",network:"干线／管网"};
 const state={level:"city",mode:"2d",layers:Object.fromEntries(Object.keys(layerNames).map(k=>[k,true])),preset:null,gateOpen:true,gateStep:2};
 const view={x:0,y:0,scale:1};let cam,hit=[],frame=0;
+let navSelection=null,fly=false,flySpeed=1,flyFrame=0,flyLast=0;const flyKeys=new Set();
 const stationList=byId.district.rail.station_ids.map(id=>byId.district.markers.find(p=>p.id===id));
 const levels=Object.values(byId),metrics=D.metrics;
 const fmt=(n,d=2)=>Number(n).toLocaleString("en-US",{maximumFractionDigits:d});
@@ -3537,16 +3547,17 @@ function draw(){
 function schedule(){if(!frame)frame=requestAnimationFrame(draw)}
 function press(el,on){el.setAttribute("aria-pressed",String(on))}
 function setCamera(p){
+  stopFly(false);navSelection=null;
   const o=origin(byId[p.level]),cfg=state.gateStep<2&&p.role==="gate"?p.inside_view:p;
   const target=add(o,cfg.target_m),e=cfg.eye_m,exag=p.z_exaggeration||1;
   const d=sub(cfg.target_m,e);d[2]*=exag;
-  cam={target,dist:Math.hypot(...d),yaw:Math.atan2(d[0],d[1]),pitch:Math.atan2(d[2],Math.hypot(d[0],d[1])),fov:p.fov_y_deg,exag};
+  cam={target,dist:Math.hypot(...d),yaw:Math.atan2(d[0],d[1]),pitch:Math.atan2(d[2],Math.hypot(d[0],d[1])),fov:p.fov_y_deg,exag,ortho:false};
 }
-function choose(p){state.level=p.level;state.mode="3d";state.preset=p;state.gateOpen=true;state.gateStep=2;setCamera(p);refresh();selected(p.note)}
+function choose(p){state.level=p.level;state.mode="3d";state.preset=p;state.gateOpen=true;state.gateStep=2;setCamera(p);refresh();selected(p.note);space.focus({preventScroll:true})}
 function overview(id){return byId[id].overview_camera||D.cameras.find(p=>p.level===id)}
 function level(id){state.level=id;state.preset=null;state.gateOpen=true;state.gateStep=2;
   if(state.mode==="3d"){choose(overview(id));return}fit();refresh();selected("点击分区或标记查看。")}
-function mode(m){if(m==="3d"){choose(overview(state.level));return}state.mode=m;state.preset=null;fit();refresh()}
+function mode(m){if(m==="3d"){if(state.mode!=="3d")choose(overview(state.level));return}stopFly(false);navSelection=null;state.mode=m;state.preset=null;fit();refresh()}
 function refresh(){
   const k=state.level,p=state.preset;
   $("heading").textContent=titles[k];$("sheet").textContent=covers[k];
@@ -3565,8 +3576,8 @@ function refresh(){
   press($("plan"),state.mode==="2d");press($("model"),state.mode==="3d");
   map.hidden=state.mode!=="2d";space.hidden=!map.hidden;$("gate").hidden=p?.role!=="gate";
   $("gate").textContent=["开门 · 原位看盆地","跨出门槛","回到门内 · 关门"][state.gateStep];
-  $("help").textContent=map.hidden?(p?.role==="gate"?["门内 · 关闭","门内 · 开启","门外 · 开启"][state.gateStep]+"　｜　":"")+"拖动旋转 · 滚轮缩放":"拖动平移 · 滚轮缩放 · 点击查看";
-  $("metric").textContent=map.hidden?"Z ×"+cam.exag+"  /  "+fmt(cam.fov,0)+"°":k==="city"?"≈ 300 km":k==="district"?fmt(metrics.district_km2)+" km²":fmt(metrics.campus_km2,4)+" km²";
+  updateNavHelp();
+  if(!map.hidden)$("metric").textContent=k==="city"?"≈ 300 km":k==="district"?fmt(metrics.district_km2)+" km²":fmt(metrics.campus_km2,4)+" km²";
   schedule();
 }
 function zoom(f,x,y){
@@ -3587,22 +3598,182 @@ function pick(x,y){
   if(b){selected((b.name||b.id)+"　"+b.size.map(v=>fmt(v,1)).join(" × ")+" m");return}
   if(z)selected(z.name+"　"+fmt(area(z.polygon)/1e6,3)+" km²");
 }
-for(const c of [map,space]){
-  let drag=null;c.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,travel:0};c.setPointerCapture(e.pointerId)});
-  c.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.travel+=Math.hypot(dx,dy);drag.x=e.clientX;drag.y=e.clientY;
-    if(c===map){view.x-=dx/view.scale;view.y+=dy/view.scale}else{cam.yaw+=dx*.006;cam.pitch=Math.max(-1.54,Math.min(1.48,cam.pitch+dy*.005))}schedule()});
-  c.addEventListener("pointerup",e=>{if(drag&&drag.travel<4&&c===map){const r=c.getBoundingClientRect();pick(e.clientX-r.left,e.clientY-r.top)}drag=null});
-  c.addEventListener("pointercancel",()=>{drag=null});
-  c.addEventListener("wheel",e=>{e.preventDefault();const r=c.getBoundingClientRect();zoom(Math.exp(-Math.sign(e.deltaY)*.14),e.clientX-r.left,e.clientY-r.top)},{passive:false});
-  c.addEventListener("keydown",e=>{if(["+","=","-"].includes(e.key))zoom(e.key==="-"?.8:1.25);
-    else if(e.key.startsWith("Arrow")){e.preventDefault();const x=(e.key==="ArrowRight")-(e.key==="ArrowLeft"),y=(e.key==="ArrowUp")-(e.key==="ArrowDown");
-      if(c===map){view.x+=x*60/view.scale;view.y+=y*60/view.scale}else{cam.yaw+=x*.12;cam.pitch=Math.max(-1.54,Math.min(1.48,cam.pitch+y*.08))}schedule()}});
+
+/* Blender-style navigation. All edits are camera-only; no layout data is mutated. */
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+function updateNavHelp(){
+  const active=state.mode==="3d";
+  for(const id of ["projection","focusView","flyView","homeView"])$(id).hidden=!active;
+  $("focusView").disabled=!navSelection;
+  if(!active){$("help").textContent="拖动平移 · 滚轮缩放 · 点击查看";return}
+  $("projection").textContent=cam.ortho?"正交":"透视";
+  press($("projection"),cam.ortho);press($("flyView"),fly);
+  $("flyView").textContent=fly?"退出飞行":"自由飞行";
+  const gate=state.preset?.role==="gate"?["门内 · 关闭","门内 · 开启","门外 · 开启"][state.gateStep]+" ｜ ":"";
+  $("help").textContent=gate+(fly?"拖动鼠标看向四周 · WASD 移动 · Q/E 升降 · 滚轮调速 · Esc 退出":"中键旋转 · Shift+中键平移 · Ctrl+中键/滚轮缩放 · 左键选择 · 小键盘 . / F 聚焦 · 1/3/7/5 标准视图 · Shift+` 飞行");
+  $("metric").textContent=fly?"速度 "+fmt(flySpeed,1)+" m/s":(cam.ortho?"ORTHO":"PERSP")+" / Z ×"+cam.exag+" / "+fmt(cam.fov,0)+"°";
 }
+function moveTarget(v){cam.target=add(cam.target,v);schedule()}
+function panCamera(dx,dy){
+  const {right,up}=cameraBasis(cam);
+  const mpp=2*halfViewHeight(cam)/Math.max(1,space.clientHeight);
+  moveTarget(unexaggerate(right.map((v,i)=>(-dx*v+dy*up[i])*mpp),cam));
+}
+function rotateCamera(dx,dy,lookOnly=false){
+  const eye=lookOnly?cameraEye(cam):null;
+  cam.yaw+=dx*.006;cam.pitch=clamp(cam.pitch+dy*.005,-Math.PI/2,Math.PI/2);
+  if(eye)cam.target=add(eye,unexaggerate(cameraBasis(cam).forward.map(v=>v*cam.dist),cam));
+  schedule();
+}
+function toggleProjection(){
+  if(fly)stopFly(false);
+  cam.ortho=!cam.ortho;updateNavHelp();schedule();
+}
+function axisView(axis,opposite=false){
+  stopFly(false);
+  if(axis===1){cam.yaw=opposite?Math.PI:0;cam.pitch=0}
+  else if(axis===3){cam.yaw=opposite?Math.PI/2:-Math.PI/2;cam.pitch=0}
+  else{cam.yaw=0;cam.pitch=opposite?Math.PI/2:-Math.PI/2}
+  cam.ortho=true;updateNavHelp();schedule();
+}
+function overviewView(){if(state.mode==="3d")choose(overview(state.level));else{fit();schedule()}}
+function rayAt(x,y){
+  const {right,up,forward}=cameraBasis(cam),eye=cameraEye(cam);
+  const nx=2*x/Math.max(1,space.clientWidth)-1,ny=1-2*y/Math.max(1,space.clientHeight),aspect=space.clientWidth/Math.max(1,space.clientHeight);
+  const tan=Math.tan(cam.fov*Math.PI/360);
+  const delta=right.map((v,i)=>(v*nx*aspect+up[i]*ny)*tan);
+  return cam.ortho?{o:add(eye,unexaggerate(delta.map(v=>v*cam.dist),cam)),d:unexaggerate(forward,cam)}
+    :{o:eye,d:unexaggerate(add(forward,delta),cam)};
+}
+function hitBox(ray,b){
+  let lo=-Infinity,hi=Infinity;
+  for(let i=0;i<3;i++){
+    const a=b.center[i]-b.size[i]/2,z=b.center[i]+b.size[i]/2,o=ray.o[i],d=ray.d[i];
+    if(Math.abs(d)<1e-12){if(o<a||o>z)return Infinity;continue}
+    const t=(a-o)/d,u=(z-o)/d;lo=Math.max(lo,Math.min(t,u));hi=Math.min(hi,Math.max(t,u));
+    if(hi<lo)return Infinity;
+  }
+  return hi<.1?Infinity:lo>=.1?lo:hi;
+}
+function pick3D(x,y){
+  const ray=rayAt(x,y);let nearest=Infinity,best=null;
+  for(const b of navBoxes){const t=hitBox(ray,b);if(t<nearest){nearest=t;best=b}}
+  // Select a function parcel if no box was hit. It is a plan-level approximation;
+  // real buildings take precedence, and no invisible detailed geometry is invented.
+  if(!best&&Math.abs(ray.d[2])>1e-9&&state.layers.zones){
+    const l=byId[state.level],o=origin(l);
+    for(const z of [...l.zones,...(l.support_parcels||[])]){
+      const height=o[2]+(z.z||0),t=(height-ray.o[2])/ray.d[2];
+      if(t<.1||t>=nearest)continue;
+      const pt=ray.o.map((v,i)=>v+t*ray.d[i]);
+      if(!pointIn(sub(pt,o),z.polygon))continue;
+      const b=bounds(z.polygon);
+      nearest=t;best={name:z.name+" · 分区",center:[o[0]+(b[0]+b[2])/2,o[1]+(b[1]+b[3])/2,height],size:[b[2]-b[0],b[3]-b[1],1]};
+    }
+  }
+  navSelection=best;selected(best?best.name+" ｜ "+best.size.map(v=>fmt(v,1)).join(" × ")+" m ｜ F 聚焦":"未选中体块；可继续平移或飞行。");updateNavHelp();
+}
+function focusSelection(){
+  if(!navSelection)return;
+  stopFly(false);cam.target=navSelection.center.slice();
+  const s=navSelection.size,aspect=space.clientWidth/Math.max(1,space.clientHeight);
+  const halfDiag=Math.hypot(s[0],s[1],s[2]*cam.exag)/2;
+  cam.dist=clamp(1.3*halfDiag/(Math.tan(cam.fov*Math.PI/360)*Math.min(1,aspect)),1,420000);
+  updateNavHelp();schedule();space.focus({preventScroll:true});
+}
+function stopFly(update=true){
+  fly=false;flyKeys.clear();if(flyFrame)cancelAnimationFrame(flyFrame);
+  flyFrame=0;flyLast=0;
+  if(update&&cam)updateNavHelp();
+}
+function toggleFly(){
+  if(state.mode!=="3d")return;
+  if(fly){stopFly();return}
+  fly=true;cam.ortho=false;flySpeed=clamp(cam.dist*.08,.5,25000);
+  flyKeys.clear();flyLast=0;updateNavHelp();space.focus({preventScroll:true});schedule();
+}
+function flyTick(t){
+  flyFrame=0;if(!fly||!flyKeys.size){flyLast=0;return}
+  const dt=flyLast?clamp((t-flyLast)/1000,0,.05):1/60;flyLast=t;
+  const {forward,right}=cameraBasis(cam),fw=unexaggerate(forward,cam),n=Math.hypot(...fw),f=fw.map(v=>v/n);
+  const k=(a,b)=>(flyKeys.has(a)?1:0)-(flyKeys.has(b)?1:0);
+  const a=k("KeyW","KeyS"),b=k("KeyD","KeyA"),z=k("KeyE","KeyQ");
+  const v=add(f.map((v,i)=>a*v+b*right[i]),[0,0,z]),len=Math.hypot(...v);
+  const mul=flyKeys.has("ShiftLeft")||flyKeys.has("ShiftRight")?4:flyKeys.has("ControlLeft")||flyKeys.has("ControlRight")?.25:1;
+  if(len>0)moveTarget(v.map(v=>v/len*flySpeed*mul*dt));
+  flyFrame=requestAnimationFrame(flyTick);
+}
+function key3D(e){
+  if(e.code==="Backquote"&&e.shiftKey){e.preventDefault();if(!e.repeat)toggleFly();return}
+  if(e.key==="Escape"&&fly){e.preventDefault();stopFly();return}
+  if(fly&&["KeyW","KeyA","KeyS","KeyD","KeyQ","KeyE","ShiftLeft","ShiftRight","ControlLeft","ControlRight"].includes(e.code)){
+    e.preventDefault();flyKeys.add(e.code);if(!flyFrame)flyFrame=requestAnimationFrame(flyTick);return
+  }
+  if(e.repeat&&["Numpad5","Digit5","KeyF","NumpadDecimal","Home"].includes(e.code))return;
+  if(e.code==="Home"){e.preventDefault();overviewView();return}
+  if(e.code==="NumpadDecimal"||e.code==="KeyF"){e.preventDefault();focusSelection();return}
+  if(["Numpad5","Digit5"].includes(e.code)){e.preventDefault();toggleProjection();return}
+  if(/^(Numpad|Digit)[137]$/.test(e.code)){e.preventDefault();axisView(+e.code.slice(-1),e.ctrlKey);return}
+  if(e.key==="+"||e.key==="="||e.key==="-"){e.preventDefault();zoom(e.key==="-"?.8:1.25);return}
+  if(e.key.startsWith("Arrow")){e.preventDefault();panCamera(60*((e.key==="ArrowLeft")-(e.key==="ArrowRight")),60*((e.key==="ArrowUp")-(e.key==="ArrowDown")))}
+}
+for(const c of [map,space]){
+  let drag=null;
+  c.addEventListener("pointerdown",e=>{
+    if(drag||![0,1].includes(e.button))return;
+    if(c===space||e.button===1)e.preventDefault();
+    c.focus({preventScroll:true});
+    let kind=c===map?"map":fly?"look":e.button===1||e.altKey||e.pointerType==="touch"?
+      e.ctrlKey?"zoom":e.shiftKey?"pan":"orbit":"select";
+    if(c===space&&e.button===0&&e.shiftKey&&!fly)kind="pan";
+    drag={x:e.clientX,y:e.clientY,travel:0,kind,id:e.pointerId};c.setPointerCapture(e.pointerId);
+  });
+  c.addEventListener("pointermove",e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.travel+=Math.hypot(dx,dy);drag.x=e.clientX;drag.y=e.clientY;
+    if(drag.kind==="map"){view.x-=dx/view.scale;view.y+=dy/view.scale;schedule()}
+    else if(drag.kind==="pan")panCamera(dx,dy);
+    else if(drag.kind==="zoom")zoom(Math.exp(-dy*.012));
+    else if(drag.kind==="orbit"||drag.kind==="look")rotateCamera(dx,dy,drag.kind==="look");
+  });
+  c.addEventListener("pointerup",e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    if(drag.travel<4){
+      const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+      if(drag.kind==="map"&&e.button===0)pick(x,y);
+      else if(drag.kind==="select")pick3D(x,y);
+    }
+    drag=null;
+  });
+  for(const ev of ["pointercancel","lostpointercapture"])c.addEventListener(ev,()=>{drag=null});
+  c.addEventListener("auxclick",e=>{if(e.button===1)e.preventDefault()});
+  c.addEventListener("wheel",e=>{
+    e.preventDefault();const r=c.getBoundingClientRect();
+    const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?c.clientHeight:1);
+    const f=Math.exp(clamp(-dy*.0016,-.65,.65));
+    if(c===space&&fly){flySpeed=clamp(flySpeed*f,.25,100000);updateNavHelp()}
+    else zoom(f,e.clientX-r.left,e.clientY-r.top);
+  },{passive:false});
+  c.addEventListener("keydown",e=>{
+    if(c===space){key3D(e);return}
+    if(["+","=","-"].includes(e.key)){e.preventDefault();zoom(e.key==="-"?.8:1.25)}
+    else if(e.key.startsWith("Arrow")){e.preventDefault();const x=(e.key==="ArrowRight")-(e.key==="ArrowLeft"),y=(e.key==="ArrowUp")-(e.key==="ArrowDown");view.x+=x*60/view.scale;view.y+=y*60/view.scale;schedule()}
+    else if(e.code==="Home"){e.preventDefault();overviewView()}
+  });
+}
+space.addEventListener("dblclick",()=>{if(!fly)focusSelection()});
+window.addEventListener("keyup",e=>{flyKeys.delete(e.code);if(!flyKeys.size&&flyFrame){cancelAnimationFrame(flyFrame);flyFrame=0;flyLast=0}});
+window.addEventListener("blur",()=>stopFly());
+space.addEventListener("blur",()=>{flyKeys.clear();if(flyFrame)cancelAnimationFrame(flyFrame);flyFrame=0;flyLast=0});
+$("projection").onclick=()=>{toggleProjection();space.focus({preventScroll:true})};
+$("focusView").onclick=focusSelection;
+$("flyView").onclick=toggleFly;
+$("homeView").onclick=overviewView;
 $("plus").onclick=()=>zoom(1.3);$("minus").onclick=()=>zoom(1/1.3);$("reset").onclick=()=>state.preset?choose(state.preset):level(state.level);
 $("plan").onclick=()=>mode("2d");$("model").onclick=()=>mode("3d");document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>level(b.dataset.level));
-$("gate").onclick=()=>{state.gateStep=(state.gateStep+1)%3;state.gateOpen=state.gateStep!==0;setCamera(state.preset);refresh()};
+$("gate").onclick=()=>{state.gateStep=(state.gateStep+1)%3;state.gateOpen=state.gateStep!==0;setCamera(state.preset);refresh();space.focus({preventScroll:true})};
 for(const [k,v] of Object.entries(layerNames)){const lab=document.createElement("label"),b=document.createElement("input");b.type="checkbox";b.checked=true;b.dataset.layer=k;
-  b.onchange=()=>{state.layers[k]=b.checked;schedule()};lab.append(b,document.createTextNode(v));$("layers").append(lab)}
+  b.onchange=()=>{state.layers[k]=b.checked;if(state.mode==="3d"){navSelection=null;updateNavHelp()}schedule()};lab.append(b,document.createTextNode(v));$("layers").append(lab)}
 D.cameras.forEach((p,i)=>{const b=document.createElement("button");b.dataset.preset=p.id;const num=document.createElement("i");num.textContent=String(i+1).padStart(2,"0");b.append(num,document.createTextNode(p.name));b.onclick=()=>choose(p);$("presets").append(b)});
 for(const z of byId.district.zones.filter(z=>z.target_km2!=null)){
  const tr=document.createElement("tr");for(const v of [z.name,fmt(area(z.polygon)/1e6,3),fmt(z.target_km2)]){const td=document.createElement("td");td.textContent=v;tr.append(td)}$("areas").append(tr)}
@@ -3611,7 +3782,7 @@ for(const m of stationList){const li=document.createElement("li"),i=document.cre
   const zone=byId.district.zones.find(z=>z.id===m.zone_id);
   if(zone.name.includes("／")){const facility=document.createElement("small");facility.textContent=zone.name.split("／").slice(1).join("／");li.append(facility)}
   if(m.id===D.pv.campus_station){li.className="current";const t=document.createElement("small");t.textContent="現在地";li.append(t)}$("stations").append(li)}
-function sign(on){$("atlas").hidden=on;$("sign").hidden=!on;press($("atlasTab"),!on);press($("signTab"),on);if(!on)schedule()}
+function sign(on){if(on)stopFly(false);$("atlas").hidden=on;$("sign").hidden=!on;press($("atlasTab"),!on);press($("signTab"),on);if(!on)schedule()}
 $("atlasTab").onclick=()=>sign(false);$("signTab").onclick=()=>sign(true);
 let lastSize="";new ResizeObserver(()=>{const size=$("surface").clientWidth+"/"+$("surface").clientHeight;if(size!==lastSize&&!$("atlas").hidden){lastSize=size;if(state.mode==="2d")fit();schedule()}}).observe($("surface"));
 sizeCanvases();fit();refresh();

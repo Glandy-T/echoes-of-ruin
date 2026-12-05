@@ -51,11 +51,20 @@ function triangulate(points) {
   }return result;
 }
 let gl,program,vertexBuffer,uniforms,vertexCount=0,geomKey="";
+let navBoxes=[];
+function cameraBasis(cam){
+  const sy=Math.sin(cam.yaw),cy=Math.cos(cam.yaw),sp=Math.sin(cam.pitch),cp=Math.cos(cam.pitch);
+  return {forward:[sy*cp,cy*cp,sp],right:[cy,-sy,0],up:[-sy*sp,-cy*sp,cp]};
+}
+function unexaggerate(v,cam){return [v[0],v[1],v[2]/cam.exag]}
+function cameraEye(cam){return sub(cam.target,unexaggerate(cameraBasis(cam).forward.map(v=>v*cam.dist),cam))}
+function halfViewHeight(cam){return cam.dist*Math.tan(cam.fov*Math.PI/360)}
+
 function initGL(canvas){
   gl=canvas.getContext("webgl",{alpha:true,antialias:true,preserveDrawingBuffer:true});
   if(!gl)throw Error("当前浏览器未启用 WebGL。可继续查看 2D 总图，或用支持 WebGL 的浏览器打开本文件。");
-  const vs=`attribute vec3 pos,ink;uniform vec3 eye,right,up,forward;uniform vec2 lens,clip;uniform float exaggeration;varying vec3 col;varying float depth;
-  void main(){vec3 d=pos-eye;d.z*=exaggeration;float z=dot(d,forward);gl_Position=vec4(dot(d,right)*lens.x,dot(d,up)*lens.y,clip.x*z+clip.y,z);col=ink;depth=z;}`;
+  const vs=`attribute vec3 pos,ink;uniform vec3 eye,right,up,forward;uniform vec2 lens,clip;uniform float exaggeration,orthographic;varying vec3 col;varying float depth;
+  void main(){vec3 d=pos-eye;d.z*=exaggeration;float z=dot(d,forward);gl_Position=vec4(dot(d,right)*lens.x,dot(d,up)*lens.y,clip.x*z+clip.y,orthographic>.5?1.:z);col=ink;depth=z;}`;
   const logDepth=gl.getExtension("EXT_frag_depth");
   const fs=(logDepth?"#extension GL_EXT_frag_depth : enable\n":"")+`precision highp float;varying vec3 col;varying highp float depth;uniform highp float haze;uniform vec3 air;
   void main(){float fog=clamp(1.-exp(-max(depth,0.)*haze),0.,0.78);gl_FragColor=vec4(mix(col,air,fog),1.);`+
@@ -65,19 +74,20 @@ function initGL(canvas){
   gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
   vertexBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vertexBuffer);
   for(const [k,offset] of [["pos",0],["ink",12]]){const i=gl.getAttribLocation(program,k);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,offset)}
-  uniforms=Object.fromEntries("eye right up forward lens clip exaggeration haze air".split(" ").map(k=>[k,gl.getUniformLocation(program,k)]));
+  uniforms=Object.fromEntries("eye right up forward lens clip exaggeration orthographic haze air".split(" ").map(k=>[k,gl.getUniformLocation(program,k)]));
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
 }
 function buildScene(state){
-  const out=[],{level,layers,gateOpen,preset}=state;
+  const out=[],{level,layers,gateOpen,preset}=state;navBoxes=[];
   const panorama=preset?.role==="gate"||preset?.role==="terrace";
   function face(a,b,c,hex,shade=1){
     const ink=rgb(hex);
     for(const pt of [a,b,c])out.push(pt[0],pt[1],pt[2],ink[0]*shade,ink[1]*shade,ink[2]*shade);
   }
   function flat(poly,z,o,color){for(const idx of triangulate(poly))face(...idx.map(i=>[poly[i][0]+o[0],poly[i][1]+o[1],z+o[2]]),color)}
-  function box(pt,size,hex){
+  function box(pt,size,hex,name){
     const [x,y,z]=pt,[w,d,h]=size;
+    if(name)navBoxes.push({name,center:[x,y,z+h/2],size});
     const a=[x-w/2,y-d/2,z],b=[x+w/2,y-d/2,z],c=[x+w/2,y+d/2,z],e=[x-w/2,y+d/2,z];
     const roof=[a,b,c,e].map(p=>[p[0],p[1],p[2]+h]);
     [a,b,c,e].forEach((p,i,base)=>{let j=(i+1)%4,light=[.72,.60,.83,.92][i];face(p,base[j],roof[j],hex,light);face(p,roof[j],roof[i],hex,light)});
@@ -103,7 +113,7 @@ function buildScene(state){
     }
     if(layers.buildings)for(const b of l.buildings){
       if(b.kind==="gate_leaf"&&gateOpen)continue;
-      box(add(b.center,o),b.size,b.color);
+      box(add(b.center,o),b.size,b.color,b.name||b.id);
       if(b.front_channels) {
         const [x,y,z]=add(b.center,o),f=b.front_channels,s=f.span_m/f.count;
         for(let i=0;i<f.count;i++)box([x-f.span_m/2+(i+.5)*s,y-b.size[1]/2-.16,z+.10],[s*.76,.3,f.clear_height_m],"#3f5456");
@@ -121,7 +131,7 @@ function buildScene(state){
         let [x,y,z]=f.origin_m,[nx,ny]=f.repeat,m=modules[f.module],[dx,dy]=m.period_m;
         const close=panorama&&Math.abs(x-gate[0])<7000&&Math.abs(y-gate[1])<4700;
         if(close){
-          for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)for(const b of m.buildings)box(add([x+i*dx,y+j*dy,z],b.center),b.size,b.color);
+          for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)for(const b of m.buildings)box(add([x+i*dx,y+j*dy,z],b.center),b.size,b.color,"下层住宅 · 体块");
         }else if(panorama){
           // Select actual members on successively wider spacings in distant blocks.
           // Broad aggregate roofs work on an orbital survey but flatten an eye-level skyline.
@@ -130,10 +140,10 @@ function buildScene(state){
           const stride=dyGate<26000&&dxGate<24000?1:dyGate<55000?2:3;
           const members=dyGate<15000&&dxGate<13000?[0,3,5,8,11,14]:[0,6,12];
           for(let j=0;j<ny;j+=stride)for(let i=0;i<nx;i+=stride)for(const k of members){
-            const b=m.buildings[(k+i+j)%m.buildings.length];box(add([x+i*dx,y+j*dy,z],b.center),b.size,b.color);
+            const b=m.buildings[(k+i+j)%m.buildings.length];box(add([x+i*dx,y+j*dy,z],b.center),b.size,b.color,"下层住宅 · 体块");
           }
         }else{
-          for(let k=0;k<3;k++)box([x+(k+.5)*nx*dx/3,y+ny*dy/2,z],[nx*dx*.28,ny*dy*.88,78+k*21],f.color);
+          for(let k=0;k<3;k++)box([x+(k+.5)*nx*dx/3,y+ny*dy/2,z],[nx*dx*.28,ny*dy*.88,78+k*21],f.color,"下层街区 · 远景简模");
         }
       }
       if(layers.zones&&level==="city"){
@@ -159,15 +169,14 @@ function drawGL(canvas,state,cam){
   const key=[state.level,state.preset?.id,state.gateOpen,...Object.values(state.layers)].join("|");
   if(geomKey!==key){buildScene(state);geomKey=key}
   const w=canvas.width,h=canvas.height,zx=cam.exag;
-  const forward=[Math.sin(cam.yaw)*Math.cos(cam.pitch),Math.cos(cam.yaw)*Math.cos(cam.pitch),Math.sin(cam.pitch)];
-  const right=[Math.cos(cam.yaw),-Math.sin(cam.yaw),0],up=[-Math.sin(cam.yaw)*Math.sin(cam.pitch),-Math.cos(cam.yaw)*Math.sin(cam.pitch),Math.cos(cam.pitch)];
-  const eye=cam.target.map((v,i)=>v-cam.dist*forward[i]/(i===2?zx:1));
-  const f=1/Math.tan(cam.fov*Math.PI/360),near=Math.max(.5,Math.min(cam.dist*.0005,24)),far=650000;
+  const {forward,right,up}=cameraBasis(cam),eye=cameraEye(cam),ortho=!!cam.ortho;
+  const f=1/Math.tan(cam.fov*Math.PI/360)/(ortho?cam.dist:1),near=Math.max(.1,Math.min(cam.dist*.0005,24)),far=650000;
   const pv=state.preset?.role==="gate"||state.preset?.role==="terrace",air=rgb(pv?"#9ba6a1":"#839393");
   canvas.style.background=pv?"linear-gradient(#808f97,#b5c1ba 49%,#a2afaa)":"linear-gradient(#70858b,#aabaab)";
   gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   for(const [k,v] of Object.entries({eye,right,forward,up,air}))gl.uniform3fv(uniforms[k],v);
-  gl.uniform2f(uniforms.lens,f*h/w,f);gl.uniform2f(uniforms.clip,(far+near)/(far-near),-2*far*near/(far-near));
+  gl.uniform2f(uniforms.lens,f*h/w,f);gl.uniform2f(uniforms.clip,ortho?2/(far-near):(far+near)/(far-near),ortho?-(far+near)/(far-near):-2*far*near/(far-near));
+  gl.uniform1f(uniforms.orthographic,ortho?1:0);
   gl.uniform1f(uniforms.exaggeration,zx);gl.uniform1f(uniforms.haze,pv?.0000075:state.level==="city"?.0000006:.000008);
   gl.drawArrays(gl.TRIANGLES,0,vertexCount);
 }

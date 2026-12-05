@@ -4,6 +4,7 @@ const covers={city:"都市圏 · 盆地地形与都市网络",district:"工業�
 const layerNames={zones:"功能分区",buildings:"建筑体块",rail:"轨道站点",route:"主角／PV 路线",terrain:"地形等高线",network:"干线／管网"};
 const state={level:"city",mode:"2d",layers:Object.fromEntries(Object.keys(layerNames).map(k=>[k,true])),preset:null,gateOpen:true,gateStep:2};
 const view={x:0,y:0,scale:1};let cam,hit=[],frame=0;
+let navSelection=null,fly=false,flySpeed=1,flyFrame=0,flyLast=0;const flyKeys=new Set();
 const stationList=byId.district.rail.station_ids.map(id=>byId.district.markers.find(p=>p.id===id));
 const levels=Object.values(byId),metrics=D.metrics;
 const fmt=(n,d=2)=>Number(n).toLocaleString("en-US",{maximumFractionDigits:d});
@@ -116,16 +117,17 @@ function draw(){
 function schedule(){if(!frame)frame=requestAnimationFrame(draw)}
 function press(el,on){el.setAttribute("aria-pressed",String(on))}
 function setCamera(p){
+  stopFly(false);navSelection=null;
   const o=origin(byId[p.level]),cfg=state.gateStep<2&&p.role==="gate"?p.inside_view:p;
   const target=add(o,cfg.target_m),e=cfg.eye_m,exag=p.z_exaggeration||1;
   const d=sub(cfg.target_m,e);d[2]*=exag;
-  cam={target,dist:Math.hypot(...d),yaw:Math.atan2(d[0],d[1]),pitch:Math.atan2(d[2],Math.hypot(d[0],d[1])),fov:p.fov_y_deg,exag};
+  cam={target,dist:Math.hypot(...d),yaw:Math.atan2(d[0],d[1]),pitch:Math.atan2(d[2],Math.hypot(d[0],d[1])),fov:p.fov_y_deg,exag,ortho:false};
 }
-function choose(p){state.level=p.level;state.mode="3d";state.preset=p;state.gateOpen=true;state.gateStep=2;setCamera(p);refresh();selected(p.note)}
+function choose(p){state.level=p.level;state.mode="3d";state.preset=p;state.gateOpen=true;state.gateStep=2;setCamera(p);refresh();selected(p.note);space.focus({preventScroll:true})}
 function overview(id){return byId[id].overview_camera||D.cameras.find(p=>p.level===id)}
 function level(id){state.level=id;state.preset=null;state.gateOpen=true;state.gateStep=2;
   if(state.mode==="3d"){choose(overview(id));return}fit();refresh();selected("点击分区或标记查看。")}
-function mode(m){if(m==="3d"){choose(overview(state.level));return}state.mode=m;state.preset=null;fit();refresh()}
+function mode(m){if(m==="3d"){if(state.mode!=="3d")choose(overview(state.level));return}stopFly(false);navSelection=null;state.mode=m;state.preset=null;fit();refresh()}
 function refresh(){
   const k=state.level,p=state.preset;
   $("heading").textContent=titles[k];$("sheet").textContent=covers[k];
@@ -144,8 +146,8 @@ function refresh(){
   press($("plan"),state.mode==="2d");press($("model"),state.mode==="3d");
   map.hidden=state.mode!=="2d";space.hidden=!map.hidden;$("gate").hidden=p?.role!=="gate";
   $("gate").textContent=["开门 · 原位看盆地","跨出门槛","回到门内 · 关门"][state.gateStep];
-  $("help").textContent=map.hidden?(p?.role==="gate"?["门内 · 关闭","门内 · 开启","门外 · 开启"][state.gateStep]+"　｜　":"")+"拖动旋转 · 滚轮缩放":"拖动平移 · 滚轮缩放 · 点击查看";
-  $("metric").textContent=map.hidden?"Z ×"+cam.exag+"  /  "+fmt(cam.fov,0)+"°":k==="city"?"≈ 300 km":k==="district"?fmt(metrics.district_km2)+" km²":fmt(metrics.campus_km2,4)+" km²";
+  updateNavHelp();
+  if(!map.hidden)$("metric").textContent=k==="city"?"≈ 300 km":k==="district"?fmt(metrics.district_km2)+" km²":fmt(metrics.campus_km2,4)+" km²";
   schedule();
 }
 function zoom(f,x,y){
@@ -166,22 +168,182 @@ function pick(x,y){
   if(b){selected((b.name||b.id)+"　"+b.size.map(v=>fmt(v,1)).join(" × ")+" m");return}
   if(z)selected(z.name+"　"+fmt(area(z.polygon)/1e6,3)+" km²");
 }
-for(const c of [map,space]){
-  let drag=null;c.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,travel:0};c.setPointerCapture(e.pointerId)});
-  c.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.travel+=Math.hypot(dx,dy);drag.x=e.clientX;drag.y=e.clientY;
-    if(c===map){view.x-=dx/view.scale;view.y+=dy/view.scale}else{cam.yaw+=dx*.006;cam.pitch=Math.max(-1.54,Math.min(1.48,cam.pitch+dy*.005))}schedule()});
-  c.addEventListener("pointerup",e=>{if(drag&&drag.travel<4&&c===map){const r=c.getBoundingClientRect();pick(e.clientX-r.left,e.clientY-r.top)}drag=null});
-  c.addEventListener("pointercancel",()=>{drag=null});
-  c.addEventListener("wheel",e=>{e.preventDefault();const r=c.getBoundingClientRect();zoom(Math.exp(-Math.sign(e.deltaY)*.14),e.clientX-r.left,e.clientY-r.top)},{passive:false});
-  c.addEventListener("keydown",e=>{if(["+","=","-"].includes(e.key))zoom(e.key==="-"?.8:1.25);
-    else if(e.key.startsWith("Arrow")){e.preventDefault();const x=(e.key==="ArrowRight")-(e.key==="ArrowLeft"),y=(e.key==="ArrowUp")-(e.key==="ArrowDown");
-      if(c===map){view.x+=x*60/view.scale;view.y+=y*60/view.scale}else{cam.yaw+=x*.12;cam.pitch=Math.max(-1.54,Math.min(1.48,cam.pitch+y*.08))}schedule()}});
+
+/* Blender-style navigation. All edits are camera-only; no layout data is mutated. */
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+function updateNavHelp(){
+  const active=state.mode==="3d";
+  for(const id of ["projection","focusView","flyView","homeView"])$(id).hidden=!active;
+  $("focusView").disabled=!navSelection;
+  if(!active){$("help").textContent="拖动平移 · 滚轮缩放 · 点击查看";return}
+  $("projection").textContent=cam.ortho?"正交":"透视";
+  press($("projection"),cam.ortho);press($("flyView"),fly);
+  $("flyView").textContent=fly?"退出飞行":"自由飞行";
+  const gate=state.preset?.role==="gate"?["门内 · 关闭","门内 · 开启","门外 · 开启"][state.gateStep]+" ｜ ":"";
+  $("help").textContent=gate+(fly?"拖动鼠标看向四周 · WASD 移动 · Q/E 升降 · 滚轮调速 · Esc 退出":"中键旋转 · Shift+中键平移 · Ctrl+中键/滚轮缩放 · 左键选择 · 小键盘 . / F 聚焦 · 1/3/7/5 标准视图 · Shift+` 飞行");
+  $("metric").textContent=fly?"速度 "+fmt(flySpeed,1)+" m/s":(cam.ortho?"ORTHO":"PERSP")+" / Z ×"+cam.exag+" / "+fmt(cam.fov,0)+"°";
 }
+function moveTarget(v){cam.target=add(cam.target,v);schedule()}
+function panCamera(dx,dy){
+  const {right,up}=cameraBasis(cam);
+  const mpp=2*halfViewHeight(cam)/Math.max(1,space.clientHeight);
+  moveTarget(unexaggerate(right.map((v,i)=>(-dx*v+dy*up[i])*mpp),cam));
+}
+function rotateCamera(dx,dy,lookOnly=false){
+  const eye=lookOnly?cameraEye(cam):null;
+  cam.yaw+=dx*.006;cam.pitch=clamp(cam.pitch+dy*.005,-Math.PI/2,Math.PI/2);
+  if(eye)cam.target=add(eye,unexaggerate(cameraBasis(cam).forward.map(v=>v*cam.dist),cam));
+  schedule();
+}
+function toggleProjection(){
+  if(fly)stopFly(false);
+  cam.ortho=!cam.ortho;updateNavHelp();schedule();
+}
+function axisView(axis,opposite=false){
+  stopFly(false);
+  if(axis===1){cam.yaw=opposite?Math.PI:0;cam.pitch=0}
+  else if(axis===3){cam.yaw=opposite?Math.PI/2:-Math.PI/2;cam.pitch=0}
+  else{cam.yaw=0;cam.pitch=opposite?Math.PI/2:-Math.PI/2}
+  cam.ortho=true;updateNavHelp();schedule();
+}
+function overviewView(){if(state.mode==="3d")choose(overview(state.level));else{fit();schedule()}}
+function rayAt(x,y){
+  const {right,up,forward}=cameraBasis(cam),eye=cameraEye(cam);
+  const nx=2*x/Math.max(1,space.clientWidth)-1,ny=1-2*y/Math.max(1,space.clientHeight),aspect=space.clientWidth/Math.max(1,space.clientHeight);
+  const tan=Math.tan(cam.fov*Math.PI/360);
+  const delta=right.map((v,i)=>(v*nx*aspect+up[i]*ny)*tan);
+  return cam.ortho?{o:add(eye,unexaggerate(delta.map(v=>v*cam.dist),cam)),d:unexaggerate(forward,cam)}
+    :{o:eye,d:unexaggerate(add(forward,delta),cam)};
+}
+function hitBox(ray,b){
+  let lo=-Infinity,hi=Infinity;
+  for(let i=0;i<3;i++){
+    const a=b.center[i]-b.size[i]/2,z=b.center[i]+b.size[i]/2,o=ray.o[i],d=ray.d[i];
+    if(Math.abs(d)<1e-12){if(o<a||o>z)return Infinity;continue}
+    const t=(a-o)/d,u=(z-o)/d;lo=Math.max(lo,Math.min(t,u));hi=Math.min(hi,Math.max(t,u));
+    if(hi<lo)return Infinity;
+  }
+  return hi<.1?Infinity:lo>=.1?lo:hi;
+}
+function pick3D(x,y){
+  const ray=rayAt(x,y);let nearest=Infinity,best=null;
+  for(const b of navBoxes){const t=hitBox(ray,b);if(t<nearest){nearest=t;best=b}}
+  // Select a function parcel if no box was hit. It is a plan-level approximation;
+  // real buildings take precedence, and no invisible detailed geometry is invented.
+  if(!best&&Math.abs(ray.d[2])>1e-9&&state.layers.zones){
+    const l=byId[state.level],o=origin(l);
+    for(const z of [...l.zones,...(l.support_parcels||[])]){
+      const height=o[2]+(z.z||0),t=(height-ray.o[2])/ray.d[2];
+      if(t<.1||t>=nearest)continue;
+      const pt=ray.o.map((v,i)=>v+t*ray.d[i]);
+      if(!pointIn(sub(pt,o),z.polygon))continue;
+      const b=bounds(z.polygon);
+      nearest=t;best={name:z.name+" · 分区",center:[o[0]+(b[0]+b[2])/2,o[1]+(b[1]+b[3])/2,height],size:[b[2]-b[0],b[3]-b[1],1]};
+    }
+  }
+  navSelection=best;selected(best?best.name+" ｜ "+best.size.map(v=>fmt(v,1)).join(" × ")+" m ｜ F 聚焦":"未选中体块；可继续平移或飞行。");updateNavHelp();
+}
+function focusSelection(){
+  if(!navSelection)return;
+  stopFly(false);cam.target=navSelection.center.slice();
+  const s=navSelection.size,aspect=space.clientWidth/Math.max(1,space.clientHeight);
+  const halfDiag=Math.hypot(s[0],s[1],s[2]*cam.exag)/2;
+  cam.dist=clamp(1.3*halfDiag/(Math.tan(cam.fov*Math.PI/360)*Math.min(1,aspect)),1,420000);
+  updateNavHelp();schedule();space.focus({preventScroll:true});
+}
+function stopFly(update=true){
+  fly=false;flyKeys.clear();if(flyFrame)cancelAnimationFrame(flyFrame);
+  flyFrame=0;flyLast=0;
+  if(update&&cam)updateNavHelp();
+}
+function toggleFly(){
+  if(state.mode!=="3d")return;
+  if(fly){stopFly();return}
+  fly=true;cam.ortho=false;flySpeed=clamp(cam.dist*.08,.5,25000);
+  flyKeys.clear();flyLast=0;updateNavHelp();space.focus({preventScroll:true});schedule();
+}
+function flyTick(t){
+  flyFrame=0;if(!fly||!flyKeys.size){flyLast=0;return}
+  const dt=flyLast?clamp((t-flyLast)/1000,0,.05):1/60;flyLast=t;
+  const {forward,right}=cameraBasis(cam),fw=unexaggerate(forward,cam),n=Math.hypot(...fw),f=fw.map(v=>v/n);
+  const k=(a,b)=>(flyKeys.has(a)?1:0)-(flyKeys.has(b)?1:0);
+  const a=k("KeyW","KeyS"),b=k("KeyD","KeyA"),z=k("KeyE","KeyQ");
+  const v=add(f.map((v,i)=>a*v+b*right[i]),[0,0,z]),len=Math.hypot(...v);
+  const mul=flyKeys.has("ShiftLeft")||flyKeys.has("ShiftRight")?4:flyKeys.has("ControlLeft")||flyKeys.has("ControlRight")?.25:1;
+  if(len>0)moveTarget(v.map(v=>v/len*flySpeed*mul*dt));
+  flyFrame=requestAnimationFrame(flyTick);
+}
+function key3D(e){
+  if(e.code==="Backquote"&&e.shiftKey){e.preventDefault();if(!e.repeat)toggleFly();return}
+  if(e.key==="Escape"&&fly){e.preventDefault();stopFly();return}
+  if(fly&&["KeyW","KeyA","KeyS","KeyD","KeyQ","KeyE","ShiftLeft","ShiftRight","ControlLeft","ControlRight"].includes(e.code)){
+    e.preventDefault();flyKeys.add(e.code);if(!flyFrame)flyFrame=requestAnimationFrame(flyTick);return
+  }
+  if(e.repeat&&["Numpad5","Digit5","KeyF","NumpadDecimal","Home"].includes(e.code))return;
+  if(e.code==="Home"){e.preventDefault();overviewView();return}
+  if(e.code==="NumpadDecimal"||e.code==="KeyF"){e.preventDefault();focusSelection();return}
+  if(["Numpad5","Digit5"].includes(e.code)){e.preventDefault();toggleProjection();return}
+  if(/^(Numpad|Digit)[137]$/.test(e.code)){e.preventDefault();axisView(+e.code.slice(-1),e.ctrlKey);return}
+  if(e.key==="+"||e.key==="="||e.key==="-"){e.preventDefault();zoom(e.key==="-"?.8:1.25);return}
+  if(e.key.startsWith("Arrow")){e.preventDefault();panCamera(60*((e.key==="ArrowLeft")-(e.key==="ArrowRight")),60*((e.key==="ArrowUp")-(e.key==="ArrowDown")))}
+}
+for(const c of [map,space]){
+  let drag=null;
+  c.addEventListener("pointerdown",e=>{
+    if(drag||![0,1].includes(e.button))return;
+    if(c===space||e.button===1)e.preventDefault();
+    c.focus({preventScroll:true});
+    let kind=c===map?"map":fly?"look":e.button===1||e.altKey||e.pointerType==="touch"?
+      e.ctrlKey?"zoom":e.shiftKey?"pan":"orbit":"select";
+    if(c===space&&e.button===0&&e.shiftKey&&!fly)kind="pan";
+    drag={x:e.clientX,y:e.clientY,travel:0,kind,id:e.pointerId};c.setPointerCapture(e.pointerId);
+  });
+  c.addEventListener("pointermove",e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.travel+=Math.hypot(dx,dy);drag.x=e.clientX;drag.y=e.clientY;
+    if(drag.kind==="map"){view.x-=dx/view.scale;view.y+=dy/view.scale;schedule()}
+    else if(drag.kind==="pan")panCamera(dx,dy);
+    else if(drag.kind==="zoom")zoom(Math.exp(-dy*.012));
+    else if(drag.kind==="orbit"||drag.kind==="look")rotateCamera(dx,dy,drag.kind==="look");
+  });
+  c.addEventListener("pointerup",e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    if(drag.travel<4){
+      const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+      if(drag.kind==="map"&&e.button===0)pick(x,y);
+      else if(drag.kind==="select")pick3D(x,y);
+    }
+    drag=null;
+  });
+  for(const ev of ["pointercancel","lostpointercapture"])c.addEventListener(ev,()=>{drag=null});
+  c.addEventListener("auxclick",e=>{if(e.button===1)e.preventDefault()});
+  c.addEventListener("wheel",e=>{
+    e.preventDefault();const r=c.getBoundingClientRect();
+    const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?c.clientHeight:1);
+    const f=Math.exp(clamp(-dy*.0016,-.65,.65));
+    if(c===space&&fly){flySpeed=clamp(flySpeed*f,.25,100000);updateNavHelp()}
+    else zoom(f,e.clientX-r.left,e.clientY-r.top);
+  },{passive:false});
+  c.addEventListener("keydown",e=>{
+    if(c===space){key3D(e);return}
+    if(["+","=","-"].includes(e.key)){e.preventDefault();zoom(e.key==="-"?.8:1.25)}
+    else if(e.key.startsWith("Arrow")){e.preventDefault();const x=(e.key==="ArrowRight")-(e.key==="ArrowLeft"),y=(e.key==="ArrowUp")-(e.key==="ArrowDown");view.x+=x*60/view.scale;view.y+=y*60/view.scale;schedule()}
+    else if(e.code==="Home"){e.preventDefault();overviewView()}
+  });
+}
+space.addEventListener("dblclick",()=>{if(!fly)focusSelection()});
+window.addEventListener("keyup",e=>{flyKeys.delete(e.code);if(!flyKeys.size&&flyFrame){cancelAnimationFrame(flyFrame);flyFrame=0;flyLast=0}});
+window.addEventListener("blur",()=>stopFly());
+space.addEventListener("blur",()=>{flyKeys.clear();if(flyFrame)cancelAnimationFrame(flyFrame);flyFrame=0;flyLast=0});
+$("projection").onclick=()=>{toggleProjection();space.focus({preventScroll:true})};
+$("focusView").onclick=focusSelection;
+$("flyView").onclick=toggleFly;
+$("homeView").onclick=overviewView;
 $("plus").onclick=()=>zoom(1.3);$("minus").onclick=()=>zoom(1/1.3);$("reset").onclick=()=>state.preset?choose(state.preset):level(state.level);
 $("plan").onclick=()=>mode("2d");$("model").onclick=()=>mode("3d");document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>level(b.dataset.level));
-$("gate").onclick=()=>{state.gateStep=(state.gateStep+1)%3;state.gateOpen=state.gateStep!==0;setCamera(state.preset);refresh()};
+$("gate").onclick=()=>{state.gateStep=(state.gateStep+1)%3;state.gateOpen=state.gateStep!==0;setCamera(state.preset);refresh();space.focus({preventScroll:true})};
 for(const [k,v] of Object.entries(layerNames)){const lab=document.createElement("label"),b=document.createElement("input");b.type="checkbox";b.checked=true;b.dataset.layer=k;
-  b.onchange=()=>{state.layers[k]=b.checked;schedule()};lab.append(b,document.createTextNode(v));$("layers").append(lab)}
+  b.onchange=()=>{state.layers[k]=b.checked;if(state.mode==="3d"){navSelection=null;updateNavHelp()}schedule()};lab.append(b,document.createTextNode(v));$("layers").append(lab)}
 D.cameras.forEach((p,i)=>{const b=document.createElement("button");b.dataset.preset=p.id;const num=document.createElement("i");num.textContent=String(i+1).padStart(2,"0");b.append(num,document.createTextNode(p.name));b.onclick=()=>choose(p);$("presets").append(b)});
 for(const z of byId.district.zones.filter(z=>z.target_km2!=null)){
  const tr=document.createElement("tr");for(const v of [z.name,fmt(area(z.polygon)/1e6,3),fmt(z.target_km2)]){const td=document.createElement("td");td.textContent=v;tr.append(td)}$("areas").append(tr)}
@@ -190,7 +352,7 @@ for(const m of stationList){const li=document.createElement("li"),i=document.cre
   const zone=byId.district.zones.find(z=>z.id===m.zone_id);
   if(zone.name.includes("／")){const facility=document.createElement("small");facility.textContent=zone.name.split("／").slice(1).join("／");li.append(facility)}
   if(m.id===D.pv.campus_station){li.className="current";const t=document.createElement("small");t.textContent="現在地";li.append(t)}$("stations").append(li)}
-function sign(on){$("atlas").hidden=on;$("sign").hidden=!on;press($("atlasTab"),!on);press($("signTab"),on);if(!on)schedule()}
+function sign(on){if(on)stopFly(false);$("atlas").hidden=on;$("sign").hidden=!on;press($("atlasTab"),!on);press($("signTab"),on);if(!on)schedule()}
 $("atlasTab").onclick=()=>sign(false);$("signTab").onclick=()=>sign(true);
 let lastSize="";new ResizeObserver(()=>{const size=$("surface").clientWidth+"/"+$("surface").clientHeight;if(size!==lastSize&&!$("atlas").hidden){lastSize=size;if(state.mode==="2d")fit();schedule()}}).observe($("surface"));
 sizeCanvases();fit();refresh();
