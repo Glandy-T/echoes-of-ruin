@@ -37,6 +37,6 @@
 
 ## 待用户决定（一次一项）
 
-1. **网页放在哪里、网址是什么**（最急，海报要用）。建议：在 GitHub 新建一个专门放网页的公开仓库，用 GitHub Pages 发布，网址形如 `https://glandy-t.github.io/<仓库名>/`。免费、稳定，以后换内容不换网址。如果打算用自己的域名，现在就要定，因为二维码要指向最终网址。
+1. ✅ 12/05 用户定：新建 GitHub 组织 **`shumatsu-no-zankyo`**，仓库 `shumatsu-no-zankyo.github.io`，网址 **`https://shumatsu-no-zankyo.github.io/`**（`echoes-of-ruin` 已被一个 2025 年建的无关组织占用，为免撞名不用 `echoesofruin`）。做法同作品集 `TIAN-portfolio`。建组织和占位页交给 Codex，占位页先放海报（用 `G:\卒業制作\发表用_项目文件合集\poster.png` 压缩成网页版）。原文：建议：在 GitHub 新建一个专门放网页的公开仓库，用 GitHub Pages 发布，网址形如 `https://glandy-t.github.io/<仓库名>/`。免费、稳定，以后换内容不换网址。如果打算用自己的域名，现在就要定，因为二维码要指向最终网址。
 2. 镜头表 v0 出来后：确认总时长和后续区域取几段。
 3. 大门远望试验出来后：确认远景路线。
