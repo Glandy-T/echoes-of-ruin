@@ -9,11 +9,16 @@
 - 保留可编辑源文件、必要导出、生成脚本、来源与验证说明。排除缓存、临时日志、个人应用配置与旧备份。
 - 推送成功后核对远端提交，在最终回复中给出提交链接和结果。受阻时明确报告未上传成功。
 
+## 协作分工（2026-12-05 草案，待用户确认）
+
+- 桌面三方（Claude、Codex、Antigravity）与远端聊天窗口（GPT、Gemini，经 GitHub 更新设定文字和场景参考图）的分工、复核和交接规则见 [docs/三方协作.md](docs/三方协作.md)。
+- 要点：制作者只交"候选"，至少一名未参与本轮制作、也没写本轮简报的人复核通过，再由用户确认才算定稿；同一办法连续两轮无明显改善就停下来比较路线；桌面端开工先拉取、做完尽快推送；远端聊天窗口只改 `docs/` 下的设定和设计文字以及 `docs/art/scene_concepts/`。
+
 ## 本地文档审阅与视觉快照
 
 - 默认通过 Antigravity 直接读取当前项目的本地文档，供 Gemini 审阅。仅在用户明确需要共享文档镜像时运行 `scripts/sync_docs.py`。
 - 角色、动画、场景和 CAD 定稿图保存在项目内。仅在用户明确要求上传 Drive 时，将指定的定稿图放入 [03_Visual_Snapshots](https://drive.google.com/drive/folders/1aebnFeoCSsIh-vp48djVtblei45TVZMP)。按主题用固定文件名更新原文件，并保留 Drive 文件 ID，例如 `protagonist_turnaround_latest.png`、`protagonist_walk_latest.gif`、`room1_view_latest.png`、`cryo_floor_cad_latest.png`。过程废稿与未确认候选留在项目内。
-- Gemini 作为只读审阅方；用户转述的审阅意见由本地工具对照原稿核查，并按用户确认的范围修改。
+- Gemini 原为只读审阅方；2026-12-05 起 GPT／Gemini 聊天窗口也可经 GitHub 更新设定文字和场景参考图，范围见 [docs/三方协作.md](docs/三方协作.md) 第 3、4 节。用户转述的审阅意见仍由本地工具对照原稿核查，并按用户确认的范围修改。
 
 ## 待定事项逐项确认（用户于2026-11-17要求）
 
