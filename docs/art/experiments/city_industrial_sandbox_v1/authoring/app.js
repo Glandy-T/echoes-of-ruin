@@ -181,7 +181,7 @@ function updateNavHelp(){
   press($("projection"),cam.ortho);press($("flyView"),fly);
   $("flyView").textContent=fly?"退出飞行":"自由飞行";
   const gate=state.vista?"取景 ｜ ":state.preset?.role==="gate"?["门内 · 关闭","门内 · 开启","门外 · 开启"][state.gateStep]+" ｜ ":"";
-  $("help").textContent=gate+(fly?"拖动鼠标看向四周 · WASD 移动 · Q/E 升降 · 滚轮调速 · Esc 退出":"中键旋转 · Shift+中键平移 · Ctrl+中键/滚轮缩放 · 左键选择 · 小键盘 . / F 聚焦 · 1/3/7/5 标准视图 · Shift+` 飞行");
+  $("help").textContent=gate+(fly?"拖动鼠标看向四周 · WASD 移动 · Q/E 升降 · 滚轮调速 · Esc 退出":"中键旋转 · Shift+中键平移 · Ctrl+中键/滚轮缩放 · 左键选中心 · 小键盘 . / F 聚焦 · 1/3/7/5 标准视图 · Shift+` 飞行");
   $("metric").textContent=fly?"速度 "+fmt(flySpeed,1)+" m/s":(cam.ortho?"ORTHO":"PERSP")+" / Z ×"+cam.exag+" / "+fmt(cam.fov,0)+"°";
 }
 function moveTarget(v){cam.target=add(cam.target,v);schedule()}
@@ -190,10 +190,38 @@ function panCamera(dx,dy){
   const mpp=2*halfViewHeight(cam)/Math.max(1,space.clientHeight);
   moveTarget(unexaggerate(right.map((v,i)=>(-dx*v+dy*up[i])*mpp),cam));
 }
-function rotateCamera(dx,dy,lookOnly=false){
+// Freeze the pivot once per gesture. Store the pivot-to-target vector in
+// view coordinates so an off-axis selection stays under the same screen pixel.
+function orbitAnchor(x,y){
+  const ray=rayAt(x,y),basis=cameraBasis(cam);
+  let pivot=navSelection?.center;
+  if(!pivot){
+    let t=Infinity;
+    for(const box of navBoxes)t=Math.min(t,hitBox(ray,box));
+    // A distant skyline must never turn a local orbit into a kilometre dolly.
+    if(t<.2||t>cam.dist*3)return null;
+    pivot=ray.o.map((v,i)=>v+t*ray.d[i]);
+  }
+  const offset=sub(cam.target,pivot);offset[2]*=cam.exag;
+  const axes=["right","up","forward"];
+  const local=axes.map(k=>basis[k].reduce((sum,n,i)=>sum+n*offset[i],0));
+  const depth=cam.dist-local[2];
+  if(depth<=.1||depth>cam.dist*3)return null;
+  const half=(cam.ortho?cam.dist:depth)*Math.tan(cam.fov*Math.PI/360);
+  if(Math.abs(local[0])>half*space.clientWidth/space.clientHeight+.01||Math.abs(local[1])>half+.01)return null;
+  return ()=>{const next=cameraBasis(cam);
+    const delta=pivot.map((_,i)=>axes.reduce((sum,k,j)=>sum+next[k][i]*local[j],0));
+    cam.target=add(pivot,unexaggerate(delta,cam));
+  };
+}
+function rotateCamera(dx,dy,lookOnly=false,anchor=null){
   const eye=lookOnly?cameraEye(cam):null;
-  cam.yaw+=dx*.006;cam.pitch=clamp(cam.pitch+dy*.005,-Math.PI/2,Math.PI/2);
+  // Turntable: pull the near side with the mouse. Fly rotates the gaze instead.
+  const speed=lookOnly?.006:.003*Math.min(1,Math.tan(cam.fov*Math.PI/360)/Math.tan(35*Math.PI/360));
+  cam.yaw+=dx*speed;
+  cam.pitch=clamp(cam.pitch-dy*(lookOnly?.005:speed),-Math.PI/2,Math.PI/2);
   if(eye)cam.target=add(eye,unexaggerate(cameraBasis(cam).forward.map(v=>v*cam.dist),cam));
+  else if(anchor)anchor();
   schedule();
 }
 function toggleProjection(){
@@ -297,7 +325,9 @@ for(const c of [map,space]){
     let kind=c===map?"map":fly?"look":e.button===1||e.altKey||e.pointerType==="touch"?
       e.ctrlKey?"zoom":e.shiftKey?"pan":"orbit":"select";
     if(c===space&&e.button===0&&e.shiftKey&&!fly)kind="pan";
-    drag={x:e.clientX,y:e.clientY,travel:0,kind,id:e.pointerId};c.setPointerCapture(e.pointerId);
+    const rect=c.getBoundingClientRect();
+    const anchor=kind==="orbit"?orbitAnchor(e.clientX-rect.left,e.clientY-rect.top):null;
+    drag={x:e.clientX,y:e.clientY,travel:0,kind,id:e.pointerId,anchor};c.setPointerCapture(e.pointerId);
   });
   c.addEventListener("pointermove",e=>{
     if(!drag||drag.id!==e.pointerId)return;
@@ -305,7 +335,7 @@ for(const c of [map,space]){
     if(drag.kind==="map"){view.x-=dx/view.scale;view.y+=dy/view.scale;schedule()}
     else if(drag.kind==="pan")panCamera(dx,dy);
     else if(drag.kind==="zoom")zoom(Math.exp(-dy*.012));
-    else if(drag.kind==="orbit"||drag.kind==="look")rotateCamera(dx,dy,drag.kind==="look");
+    else if(drag.kind==="orbit"||drag.kind==="look")rotateCamera(dx,dy,drag.kind==="look",drag.anchor);
   });
   c.addEventListener("pointerup",e=>{
     if(!drag||drag.id!==e.pointerId)return;

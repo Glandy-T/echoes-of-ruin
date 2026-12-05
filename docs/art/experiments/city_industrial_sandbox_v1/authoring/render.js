@@ -198,7 +198,10 @@ function buildScene(state){
     vista.rebuild=()=>{
       navBoxes.length=staticBoxes;
       out.length=0;
-      gateForeground(vista.data.gate_blockout,box,face);
+      const g=vista.data.gate_blockout;
+      gateForeground(g,box,face);
+      const [x,y]=g.protagonist.offset_m;
+      navBoxes.push({name:"主角",center:add(g.anchor_world_m,[x,y+g.door.depth_m/2,.86]),size:[.55,.48,1.6]});
       gl.bufferSubData(gl.ARRAY_BUFFER,v.byteLength,new Float32Array(out));
       vista.count=out.length/9;vista.dirty=false;
     };
