@@ -92,8 +92,8 @@
 
 ## 6. 概念图与下一步交接
 
-- `20261205_cryo_personnel_elevator.png`：单独人员电梯门概念板；作者认可大体造型，不再抠细节。GPT 生图，原始 PNG 1448×1086，SHA-256 `bec178c95e49947924f37209bc89fd82f1855937aafb14000625b2407c3206f4`。
-- `20261205_cryo_stairwell_emergency_door.png`：双面应急门与开启态概念板；作者认可基本方向，要求认证装置移到侧墙。GPT 生图，原始 PNG 1774×887，SHA-256 `47168c79211300fae448eab6da05f55110f48abf16e7ccfeb960f0a6b3d03fe4`。
+- [`20261205_cryo_personnel_elevator.png`](scene_concepts/20261205_cryo_personnel_elevator.png)：单独人员电梯门概念板；作者认可大体造型，不再抠细节。GPT 生图，原始 PNG 1448×1086，SHA-256 `bec178c95e49947924f37209bc89fd82f1855937aafb14000625b2407c3206f4`。
+- [`20261205_cryo_stairwell_emergency_door.png`](scene_concepts/20261205_cryo_stairwell_emergency_door.png)：双面应急门与开启态概念板；作者认可基本方向，要求认证装置移到侧墙。GPT 生图，原始 PNG 1774×887，SHA-256 `47168c79211300fae448eab6da05f55110f48abf16e7ccfeb960f0a6b3d03fe4`。
 - 参考图索引见 [scene_concepts/README.md](scene_concepts/README.md)。图中错误/临时文字、日期、尺寸、门上认证装置、照明、五金及其他与本文冲突的部分不得直接沿用；以正文及冻结 CAD 为准。首轮四门合图的 Room 1 造型偏离定稿，未选用，不归入正式目标。
-- 本次远端接口不能直接从聊天图片文件取原始二进制交给 GitHub 创建 blob；两张原始 PNG 已按上述路径打包待桌面端精准提交。索引暂记“作者选用（方向）／原图待入库”，在确认实际文件存在后再补链接，不冒称已经上传。
+- 两张原始 PNG 已按上方路径入库，尺寸与 SHA-256 均核对一致。
 - 接下来设计优先级仍由作者决定；制作前桌面端先拉取并按第 1 节核实门洞、平台和首层连接。不要把概念认可标成正式资产冻结，待定清单原有其他条目不改。
