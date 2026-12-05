@@ -63,29 +63,32 @@ function halfViewHeight(cam){return cam.dist*Math.tan(cam.fov*Math.PI/360)}
 function initGL(canvas){
   gl=canvas.getContext("webgl",{alpha:true,antialias:true,preserveDrawingBuffer:true});
   if(!gl)throw Error("当前浏览器未启用 WebGL。可继续查看 2D 总图，或用支持 WebGL 的浏览器打开本文件。");
-  const vs=`attribute vec3 pos,ink,normal;uniform vec3 sun;uniform float bend,twilight;uniform vec3 eye,right,up,forward;uniform vec2 lens,clip;uniform float exaggeration,orthographic;varying vec3 col;varying float depth;
+  const vs=`attribute vec3 pos,ink,normal;uniform vec3 sun;uniform float bend,twilight;uniform vec3 eye,right,up,forward;uniform vec2 lens,clip;uniform float exaggeration,orthographic;varying vec3 col;varying float depth;varying highp vec3 relative;
   void main(){vec3 d=pos-eye;d.z-=dot(d.xy,d.xy)*bend;d.z*=exaggeration;float z=dot(d,forward);gl_Position=vec4(dot(d,right)*lens.x,dot(d,up)*lens.y,clip.x*z+clip.y,orthographic>.5?1.:z);col=ink;
   if(twilight>0.5){
     float direct=max(0.,dot(normal,sun));
     float sky=0.48+0.24*normal.z;
     col=ink*(sky*vec3(.86,.94,1.)+direct*vec3(.56,.51,.46));
-  }depth=z;}`;
+  }depth=z;relative=d;}`;
   const logDepth=gl.getExtension("EXT_frag_depth");
-  const fs=(logDepth?"#extension GL_EXT_frag_depth : enable\n":"")+`precision highp float;varying vec3 col;varying highp float depth;uniform highp float haze;uniform vec3 air;
-  void main(){float fog=clamp(1.-exp(-max(depth,0.)*haze),0.,0.78);gl_FragColor=vec4(mix(col,air,fog),1.);`+
+  const fs=(logDepth?"#extension GL_EXT_frag_depth : enable\n":"")+`precision highp float;varying vec3 col;varying highp float depth;varying highp vec3 relative;uniform highp float haze,meteo;uniform vec3 air;
+  void main(){float fog=clamp(1.-exp(-(meteo>.5?length(relative):max(depth,0.))*haze),0.,meteo>.5?1.:0.78);gl_FragColor=vec4(mix(col,air,fog),1.);`+
   (logDepth?"gl_FragDepthEXT=log2(1.+max(0.,depth))/log2(650001.);":"")+"}";
   function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
   program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));
   gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
   vertexBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vertexBuffer);
   for(const [k,offset] of [["pos",0],["ink",12],["normal",24]]){const i=gl.getAttribLocation(program,k);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,36,offset)}
-  uniforms=Object.fromEntries("eye right up forward lens clip exaggeration orthographic haze air sun bend twilight".split(" ").map(k=>[k,gl.getUniformLocation(program,k)]));
+  uniforms=Object.fromEntries("eye right up forward lens clip exaggeration orthographic haze meteo air sun bend twilight".split(" ").map(k=>[k,gl.getUniformLocation(program,k)]));
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
 }
 function buildScene(state){
   const out=[],{level,layers,gateOpen,preset}=state;navBoxes=[];
   const panorama=preset?.role==="gate"||preset?.role==="terrace";
+  const world=state.vista?terrainMode.world:null,alt=world?.rim,audit=state.audit;
+  let tag="base";
   function face(a,b,c,hex,shade=1){
+    if(audit)return audit.face(a,b,c,hex,tag);
     const ink=rgb(hex);
     let nx=0,ny=0,nz=1;
     if(state.vista){
@@ -112,6 +115,7 @@ function buildScene(state){
   }
   function flat(poly,z,o,color){for(const idx of triangulate(poly))ground(...idx.map(i=>[poly[i][0]+o[0],poly[i][1]+o[1],z+o[2]]),color)}
   function box(pt,size,hex,name){
+    if(audit)return audit.box(pt,size,hex,tag);
     const [x,y,z]=pt,[w,d,h]=size;
     if(name)navBoxes.push({name,center:[x,y,z+h/2],size});
     const a=[x-w/2,y-d/2,z],b=[x+w/2,y-d/2,z],c=[x+w/2,y+d/2,z],e=[x-w/2,y+d/2,z];
@@ -128,16 +132,20 @@ function buildScene(state){
       face(add(a,n),sub(a,n),sub(b,n),col);face(add(a,n),sub(b,n),add(b,n),col);
     }
   }
-  for(const l of D.levels){
-    const city=l.id==="city",camp=l.id==="campus",o=origin(l);
+  for(const original of D.levels){
+    const city=original.id==="city",camp=original.id==="campus",l=city&&world?world.city:original;
+    const o=origin(original).slice();if(!city&&alt)o[2]+=world.cfg.D-byId.district.origin_m[2];
+    tag="base";
     if(city && level!=="city"&&!panorama)continue;
     if(level==="city" && !city)continue;
-    flat(l.boundary,city?-5:-.25,o,city?"#405257":camp?"#64716d":"#536361");
-    if(layers.zones)for(const z of l.zones)flat(z.polygon,(z.z||0)+.04,o,z.color);
+    flat(l.boundary,city?(alt?-200:-5):-.25,o,city?"#405257":camp?"#64716d":"#536361");
+    if(layers.zones)for(const z of l.zones)if(!city||!alt||["science","politics","affluent"].includes(z.id))flat(z.polygon,(z.z||0)+.04,o,z.color);
     if(layers.terrain)for(const m of (l.terrain||[])){
+      tag=m.tag||(m.id==="garden"?"garden":m.id==="upper_relief"?"high":"base");
       for(let j=0;j<m.triangles.length;j++)ground(...m.triangles[j].map(i=>add(m.vertices[i],o)),m.face_colors[j]);
     }
     if(layers.buildings)for(const b of l.buildings){
+      tag=b.kind==="lower_tower"?"housing":b.kind==="industry"?"industry":"building";
       if(state.vista&&(b.kind==="gate_leaf"||["inner_wall_west","inner_wall_east"].includes(b.id)))continue;
       if(b.kind==="gate_leaf"&&gateOpen)continue;
       box(add(b.center,o),b.size,b.color,b.name||b.id);
@@ -152,13 +160,19 @@ function buildScene(state){
       }
     }
     if(city&&layers.buildings){
+      tag="housing";
       const modules=Object.fromEntries(l.building_modules.map(m=>[m.id,m]));
       const gate=D.pv.gate_outside_world;
       for(const f of l.instance_fields){
         let [x,y,z]=f.origin_m,[nx,ny]=f.repeat,m=modules[f.module],[dx,dy]=m.period_m;
-        const close=panorama&&Math.abs(x-gate[0])<7000&&Math.abs(y-gate[1])<4700;
+        function member(i,j,b){
+          const a=alt?world.relief.reliefMember(f,i,j,b):{center:add([x+i*dx,y+j*dy,z],b.center),size:b.size,color:b.color};
+          if(a)box(a.center,a.size,a.color,"下层住宅 · 体块")
+        }
+        if(audit&&!audit.field(x,y,nx*dx,ny*dy))continue;
+        const close=audit||panorama&&Math.abs(x-gate[0])<7000&&Math.abs(y-gate[1])<4700;
         if(close){
-          for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)for(const b of m.buildings)box(add([x+i*dx,y+j*dy,z],b.center),b.size,b.color,"下层住宅 · 体块");
+          for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)for(const b of m.buildings)member(i,j,b);
         }else if(panorama){
           // Select actual members on successively wider spacings in distant blocks.
           // Broad aggregate roofs work on an orbital survey but flatten an eye-level skyline.
@@ -167,7 +181,7 @@ function buildScene(state){
           const stride=dyGate<26000&&dxGate<24000?1:dyGate<55000?2:3;
           const members=dyGate<15000&&dxGate<13000?[0,3,5,8,11,14]:[0,6,12];
           for(let j=0;j<ny;j+=stride)for(let i=0;i<nx;i+=stride)for(const k of members){
-            const b=m.buildings[(k+i+j)%m.buildings.length];box(add([x+i*dx,y+j*dy,z],b.center),b.size,b.color,"下层住宅 · 体块");
+            const b=m.buildings[(k+i+j)%m.buildings.length];member(i,j,b);
           }
         }else{
           for(let k=0;k<3;k++)box([x+(k+.5)*nx*dx/3,y+ny*dy/2,z],[nx*dx*.28,ny*dy*.88,78+k*21],f.color,"下层街区 · 远景简模");
@@ -189,6 +203,8 @@ function buildScene(state){
     }
     if(city&&layers.route&&level==="city"&&!panorama)for(const m of l.markers.filter(a=>a.kind==="pv"))box(add(m.at,[0,0,50]),[840,840,150],"#d5a16c");
   }
+  tag="foreground";
+  if(audit){gateForeground(terrainMode.gate(),box,face);return}
   const v=new Float32Array(out);gl.bindBuffer(gl.ARRAY_BUFFER,vertexBuffer);vertexCount=v.length/9;
   gl.bufferData(gl.ARRAY_BUFFER,v.byteLength+(state.vista?2000000:0),gl.STATIC_DRAW);
   gl.bufferSubData(gl.ARRAY_BUFFER,0,v);
@@ -198,7 +214,7 @@ function buildScene(state){
     vista.rebuild=()=>{
       navBoxes.length=staticBoxes;
       out.length=0;
-      const g=vista.data.gate_blockout;
+      const g=terrainMode.gate();
       gateForeground(g,box,face);
       const [x,y]=g.protagonist.offset_m;
       navBoxes.push({name:"主角",center:add(g.anchor_world_m,[x,y+g.door.depth_m/2,.86]),size:[.55,.48,1.6]});
@@ -210,7 +226,7 @@ function buildScene(state){
 }
 function drawGL(canvas,state,cam){
   if(!gl)initGL(canvas);
-  const key=[!!state.vista,state.level,state.preset?.id,state.gateOpen,...Object.values(state.layers)].join("|");
+  const key=[state.vista?terrainMode.revision:0,!!state.vista,state.level,state.preset?.id,state.gateOpen,...Object.values(state.layers)].join("|");
   if(geomKey!==key){buildScene(state);geomKey=key}
   const w=canvas.width,h=canvas.height,zx=cam.exag;
   const {forward,right,up}=cameraBasis(cam),eye=cameraEye(cam),ortho=!!cam.ortho;
@@ -218,6 +234,7 @@ function drawGL(canvas,state,cam){
   const pv=state.preset?.role==="gate"||state.preset?.role==="terrace",air=rgb(pv?"#9ba6a1":"#839393");
   canvas.style.background=pv?"linear-gradient(#808f97,#b5c1ba 49%,#a2afaa)":"linear-gradient(#70858b,#aabaab)";
   const light=state.vista?vista.light(cam):null;
+  gl.uniform1f(uniforms.meteo,state.vista&&terrainMode.km?1:0);
   gl.uniform1f(uniforms.twilight,light?1:0);
   gl.uniform1f(uniforms.bend,light?light.bend:0);
   if(light){

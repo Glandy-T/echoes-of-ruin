@@ -1,0 +1,11 @@
+<section id="terrainPanel">
+<div id="tModes" role="group" aria-label="地形候选"></div>
+<div class="row"><label>能见度<select id="tVis"><option value="0">原雾值</option></select></label><button id="tLong">长焦 15°</button></div>
+<output id="tArea"></output>
+<details><summary>俯看内缘与地形参数</summary>
+<canvas id="tPlan" width="560" height="308" aria-label="盆地南缘平面，北朝上"></canvas>
+<fieldset id="tOptions">
+<div class="row"><label>落差<select id="tD"></select></label><label>顶面<select id="tHigh"></select></label></div>
+<div id="tShape"></div><button id="tReset">恢复统一参数</button></fieldset>
+<p>地形仅供比较，不写入镜头 JSON。切换保留相对眼高。</p>
+</details></section>

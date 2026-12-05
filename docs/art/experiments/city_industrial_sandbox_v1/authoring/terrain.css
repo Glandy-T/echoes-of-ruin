@@ -1,0 +1,10 @@
+#terrainPanel{border-block:1px solid #a4b6ae;padding:8px 0;margin:8px 0}
+#tModes{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+#vPanel #tModes button{padding:6px 1px}
+#vPanel #tModes button[aria-pressed=true]{background:#264e4b;color:#fff}
+#vPanel #tPlan{position:static;display:block;cursor:default;height:auto;margin:8px 0;width:100%}
+#tOptions{padding:0;margin:0;border:0}
+#tOptions:disabled{opacity:.55}
+#tArea{font-size:12px;line-height:1.55;display:block}
+#vPanel #terrainPanel details{border:0;padding:0}
+#vPanel #tModes button:focus-visible{outline-offset:0}

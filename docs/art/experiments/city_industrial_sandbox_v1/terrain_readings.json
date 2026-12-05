@@ -1,0 +1,949 @@
+{
+  "resolution": [
+    1920,
+    1080
+  ],
+  "curvature": true,
+  "refraction": 0.13,
+  "z_exaggeration": 1,
+  "rows": [
+    {
+      "variant": "R0",
+      "D": 680,
+      "crest": 1820,
+      "eye": [
+        -0.8000000000001819,
+        -88000.5,
+        685.8
+      ],
+      "lower_km2": 36454.984,
+      "change_km2": 0,
+      "housing_boxes_tested": 980463,
+      "industries": 0,
+      "max_wall_m": 0,
+      "high_angle_deg": 29.982,
+      "roof_horizon_deg": -0.693,
+      "roof_range_m": 82372.646,
+      "green_base_axis_m": [
+        88932.553,
+        1450
+      ],
+      "green_top_axis_m": [
+        98048.881,
+        1890
+      ],
+      "green_base_hidden_m": 0,
+      "views": {
+        "15": {
+          "green_px": 11,
+          "green_axis_px": 10,
+          "green_area_px": 5585,
+          "unoccluded_area_px": 8491,
+          "roof_y_px": 310.163,
+          "high_width_pct": 96.947,
+          "left": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "right": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "paired_columns": 602,
+          "visibility_km": {
+            "60": {
+              "deltaE00": 0.155,
+              "rgb": [
+                [
+                  165,
+                  168,
+                  170
+                ],
+                [
+                  164.415,
+                  167.53,
+                  169.55
+                ]
+              ]
+            },
+            "120": {
+              "deltaE00": 2.277,
+              "rgb": [
+                [
+                  161.002,
+                  165.003,
+                  166.002
+                ],
+                [
+                  154.183,
+                  157.782,
+                  159.945
+                ]
+              ]
+            },
+            "200": {
+              "deltaE00": 6.457,
+              "rgb": [
+                [
+                  151.038,
+                  158.003,
+                  156.003
+                ],
+                [
+                  136.02,
+                  140.15,
+                  142.703
+                ]
+              ]
+            }
+          }
+        },
+        "25": {
+          "green_px": 7,
+          "green_axis_px": 6,
+          "green_area_px": 2072,
+          "unoccluded_area_px": 3115,
+          "roof_y_px": 403.512,
+          "high_width_pct": 68.092,
+          "left": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "right": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "paired_columns": 358,
+          "visibility_km": {
+            "60": {
+              "deltaE00": 0.223,
+              "rgb": [
+                [
+                  165,
+                  168,
+                  170
+                ],
+                [
+                  164.165,
+                  167.302,
+                  169.338
+                ]
+              ]
+            },
+            "120": {
+              "deltaE00": 2.57,
+              "rgb": [
+                [
+                  161.003,
+                  165.003,
+                  166.003
+                ],
+                [
+                  153.168,
+                  156.802,
+                  158.978
+                ]
+              ]
+            },
+            "200": {
+              "deltaE00": 6.965,
+              "rgb": [
+                [
+                  151.039,
+                  158.003,
+                  156.006
+                ],
+                [
+                  134.288,
+                  138.503,
+                  141.103
+                ]
+              ]
+            }
+          }
+        },
+        "35": {
+          "green_px": 5,
+          "green_axis_px": 4,
+          "green_area_px": 1017,
+          "unoccluded_area_px": 1500,
+          "roof_y_px": 444.032,
+          "high_width_pct": 47.877,
+          "left": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "right": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "paired_columns": 251,
+          "visibility_km": {
+            "60": {
+              "deltaE00": 0.224,
+              "rgb": [
+                [
+                  165,
+                  168,
+                  170
+                ],
+                [
+                  164.171,
+                  167.283,
+                  169.343
+                ]
+              ]
+            },
+            "120": {
+              "deltaE00": 2.544,
+              "rgb": [
+                [
+                  161,
+                  165,
+                  166
+                ],
+                [
+                  153.295,
+                  156.9,
+                  159.104
+                ]
+              ]
+            },
+            "200": {
+              "deltaE00": 6.915,
+              "rgb": [
+                [
+                  151.116,
+                  158,
+                  156
+                ],
+                [
+                  134.526,
+                  138.685,
+                  141.319
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "failures": [
+        "高地张角超过 25°"
+      ]
+    },
+    {
+      "variant": "R0p",
+      "D": 350,
+      "crest": 1000,
+      "eye": [
+        -0.8000000000001819,
+        -88000.5,
+        355.8
+      ],
+      "lower_km2": 36334.356,
+      "change_km2": -120.628,
+      "housing_boxes_tested": 963607,
+      "industries": 2394,
+      "max_wall_m": 55,
+      "high_angle_deg": 18.852,
+      "roof_horizon_deg": -0.369,
+      "roof_range_m": 36794.156,
+      "green_base_axis_m": [
+        91885.84,
+        600
+      ],
+      "green_top_axis_m": [
+        95947.844,
+        954
+      ],
+      "green_base_hidden_m": 0,
+      "views": {
+        "15": {
+          "green_px": 14,
+          "green_axis_px": 13,
+          "green_area_px": 7965,
+          "unoccluded_area_px": 8379,
+          "roof_y_px": 286.931,
+          "high_width_pct": 70.984,
+          "left": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "right": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "paired_columns": 622,
+          "visibility_km": {
+            "60": {
+              "deltaE00": 2.183,
+              "rgb": [
+                [
+                  165,
+                  168,
+                  170
+                ],
+                [
+                  157.375,
+                  160.831,
+                  163.011
+                ]
+              ]
+            },
+            "120": {
+              "deltaE00": 8.166,
+              "rgb": [
+                [
+                  161,
+                  165,
+                  166
+                ],
+                [
+                  135.563,
+                  139.746,
+                  142.346
+                ]
+              ]
+            },
+            "200": {
+              "deltaE00": 14.36,
+              "rgb": [
+                [
+                  152,
+                  158,
+                  156
+                ],
+                [
+                  112.979,
+                  118.045,
+                  121.084
+                ]
+              ]
+            }
+          }
+        },
+        "25": {
+          "green_px": 8,
+          "green_axis_px": 8,
+          "green_area_px": 2907,
+          "unoccluded_area_px": 2907,
+          "roof_y_px": 389.716,
+          "high_width_pct": 42.153,
+          "left": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "right": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "paired_columns": 369,
+          "visibility_km": {
+            "60": {
+              "deltaE00": 2.331,
+              "rgb": [
+                [
+                  165,
+                  168,
+                  170
+                ],
+                [
+                  156.878,
+                  160.352,
+                  162.566
+                ]
+              ]
+            },
+            "120": {
+              "deltaE00": 8.523,
+              "rgb": [
+                [
+                  161,
+                  165,
+                  166
+                ],
+                [
+                  134.472,
+                  138.729,
+                  141.298
+                ]
+              ]
+            },
+            "200": {
+              "deltaE00": 14.763,
+              "rgb": [
+                [
+                  152,
+                  158,
+                  156
+                ],
+                [
+                  111.924,
+                  117.024,
+                  119.976
+                ]
+              ]
+            }
+          }
+        },
+        "35": {
+          "green_px": 6,
+          "green_axis_px": 5,
+          "green_area_px": 1338,
+          "unoccluded_area_px": 1534,
+          "roof_y_px": 434.332,
+          "high_width_pct": 29.639,
+          "left": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "right": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "paired_columns": 259,
+          "visibility_km": {
+            "60": {
+              "deltaE00": 2.785,
+              "rgb": [
+                [
+                  165,
+                  168,
+                  170
+                ],
+                [
+                  155.351,
+                  158.892,
+                  161.12
+                ]
+              ]
+            },
+            "120": {
+              "deltaE00": 9.618,
+              "rgb": [
+                [
+                  161,
+                  165,
+                  166
+                ],
+                [
+                  131.344,
+                  135.641,
+                  138.336
+                ]
+              ]
+            },
+            "200": {
+              "deltaE00": 16.229,
+              "rgb": [
+                [
+                  152,
+                  158,
+                  156
+                ],
+                [
+                  108.263,
+                  113.475,
+                  116.541
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "failures": []
+    },
+    {
+      "variant": "R1",
+      "D": 350,
+      "crest": 1000,
+      "eye": [
+        -0.8000000000001819,
+        -88000.5,
+        355.8
+      ],
+      "lower_km2": 35008.074,
+      "change_km2": -1446.91,
+      "housing_boxes_tested": 958764,
+      "industries": 6056,
+      "max_wall_m": 55,
+      "high_angle_deg": 18.852,
+      "roof_horizon_deg": -0.369,
+      "roof_range_m": 36794.156,
+      "green_base_axis_m": [
+        91885.84,
+        600
+      ],
+      "green_top_axis_m": [
+        95947.844,
+        954
+      ],
+      "green_base_hidden_m": 0,
+      "views": {
+        "15": {
+          "green_px": 14,
+          "green_axis_px": 13,
+          "green_area_px": 7965,
+          "unoccluded_area_px": 8379,
+          "roof_y_px": 286.931,
+          "high_width_pct": 70.984,
+          "left": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "right": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "paired_columns": 622,
+          "visibility_km": {
+            "60": {
+              "deltaE00": 2.183,
+              "rgb": [
+                [
+                  165,
+                  168,
+                  170
+                ],
+                [
+                  157.375,
+                  160.831,
+                  163.011
+                ]
+              ]
+            },
+            "120": {
+              "deltaE00": 8.166,
+              "rgb": [
+                [
+                  161,
+                  165,
+                  166
+                ],
+                [
+                  135.563,
+                  139.746,
+                  142.346
+                ]
+              ]
+            },
+            "200": {
+              "deltaE00": 14.36,
+              "rgb": [
+                [
+                  152,
+                  158,
+                  156
+                ],
+                [
+                  112.979,
+                  118.045,
+                  121.084
+                ]
+              ]
+            }
+          }
+        },
+        "25": {
+          "green_px": 8,
+          "green_axis_px": 8,
+          "green_area_px": 2907,
+          "unoccluded_area_px": 2907,
+          "roof_y_px": 389.716,
+          "high_width_pct": 42.153,
+          "left": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "right": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "paired_columns": 369,
+          "visibility_km": {
+            "60": {
+              "deltaE00": 2.331,
+              "rgb": [
+                [
+                  165,
+                  168,
+                  170
+                ],
+                [
+                  156.878,
+                  160.352,
+                  162.566
+                ]
+              ]
+            },
+            "120": {
+              "deltaE00": 8.523,
+              "rgb": [
+                [
+                  161,
+                  165,
+                  166
+                ],
+                [
+                  134.472,
+                  138.729,
+                  141.298
+                ]
+              ]
+            },
+            "200": {
+              "deltaE00": 14.763,
+              "rgb": [
+                [
+                  152,
+                  158,
+                  156
+                ],
+                [
+                  111.924,
+                  117.024,
+                  119.976
+                ]
+              ]
+            }
+          }
+        },
+        "35": {
+          "green_px": 6,
+          "green_axis_px": 5,
+          "green_area_px": 1338,
+          "unoccluded_area_px": 1534,
+          "roof_y_px": 434.332,
+          "high_width_pct": 29.639,
+          "left": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "right": {
+            "visible": true,
+            "height_px": 9,
+            "area_px": 1001,
+            "columns": 127
+          },
+          "paired_columns": 259,
+          "visibility_km": {
+            "60": {
+              "deltaE00": 2.785,
+              "rgb": [
+                [
+                  165,
+                  168,
+                  170
+                ],
+                [
+                  155.351,
+                  158.892,
+                  161.12
+                ]
+              ]
+            },
+            "120": {
+              "deltaE00": 9.618,
+              "rgb": [
+                [
+                  161,
+                  165,
+                  166
+                ],
+                [
+                  131.344,
+                  135.641,
+                  138.336
+                ]
+              ]
+            },
+            "200": {
+              "deltaE00": 16.229,
+              "rgb": [
+                [
+                  152,
+                  158,
+                  156
+                ],
+                [
+                  108.263,
+                  113.475,
+                  116.541
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "failures": []
+    },
+    {
+      "variant": "R2",
+      "D": 350,
+      "crest": 1000,
+      "eye": [
+        -0.8000000000001819,
+        -88000.5,
+        355.8
+      ],
+      "lower_km2": 36072.011,
+      "change_km2": -382.973,
+      "housing_boxes_tested": 961534,
+      "industries": 3129,
+      "max_wall_m": 55,
+      "high_angle_deg": 18.852,
+      "roof_horizon_deg": -0.369,
+      "roof_range_m": 36794.156,
+      "green_base_axis_m": [
+        91885.84,
+        600
+      ],
+      "green_top_axis_m": [
+        95947.844,
+        954
+      ],
+      "green_base_hidden_m": 0,
+      "views": {
+        "15": {
+          "green_px": 14,
+          "green_axis_px": 13,
+          "green_area_px": 7965,
+          "unoccluded_area_px": 8379,
+          "roof_y_px": 286.931,
+          "high_width_pct": 70.984,
+          "left": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "right": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "paired_columns": 622,
+          "visibility_km": {
+            "60": {
+              "deltaE00": 2.183,
+              "rgb": [
+                [
+                  165,
+                  168,
+                  170
+                ],
+                [
+                  157.375,
+                  160.831,
+                  163.011
+                ]
+              ]
+            },
+            "120": {
+              "deltaE00": 8.166,
+              "rgb": [
+                [
+                  161,
+                  165,
+                  166
+                ],
+                [
+                  135.563,
+                  139.746,
+                  142.346
+                ]
+              ]
+            },
+            "200": {
+              "deltaE00": 14.36,
+              "rgb": [
+                [
+                  152,
+                  158,
+                  156
+                ],
+                [
+                  112.979,
+                  118.045,
+                  121.084
+                ]
+              ]
+            }
+          }
+        },
+        "25": {
+          "green_px": 8,
+          "green_axis_px": 8,
+          "green_area_px": 2907,
+          "unoccluded_area_px": 2907,
+          "roof_y_px": 389.716,
+          "high_width_pct": 42.153,
+          "left": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "right": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "paired_columns": 369,
+          "visibility_km": {
+            "60": {
+              "deltaE00": 2.331,
+              "rgb": [
+                [
+                  165,
+                  168,
+                  170
+                ],
+                [
+                  156.878,
+                  160.352,
+                  162.566
+                ]
+              ]
+            },
+            "120": {
+              "deltaE00": 8.523,
+              "rgb": [
+                [
+                  161,
+                  165,
+                  166
+                ],
+                [
+                  134.472,
+                  138.729,
+                  141.298
+                ]
+              ]
+            },
+            "200": {
+              "deltaE00": 14.763,
+              "rgb": [
+                [
+                  152,
+                  158,
+                  156
+                ],
+                [
+                  111.924,
+                  117.024,
+                  119.976
+                ]
+              ]
+            }
+          }
+        },
+        "35": {
+          "green_px": 6,
+          "green_axis_px": 5,
+          "green_area_px": 1338,
+          "unoccluded_area_px": 1534,
+          "roof_y_px": 434.332,
+          "high_width_pct": 29.639,
+          "left": {
+            "visible": false,
+            "height_px": 0,
+            "area_px": 0,
+            "columns": 0
+          },
+          "right": {
+            "visible": true,
+            "height_px": 42,
+            "area_px": 2250,
+            "columns": 72
+          },
+          "paired_columns": 259,
+          "visibility_km": {
+            "60": {
+              "deltaE00": 2.785,
+              "rgb": [
+                [
+                  165,
+                  168,
+                  170
+                ],
+                [
+                  155.351,
+                  158.892,
+                  161.12
+                ]
+              ]
+            },
+            "120": {
+              "deltaE00": 9.618,
+              "rgb": [
+                [
+                  161,
+                  165,
+                  166
+                ],
+                [
+                  131.344,
+                  135.641,
+                  138.336
+                ]
+              ]
+            },
+            "200": {
+              "deltaE00": 16.229,
+              "rgb": [
+                [
+                  152,
+                  158,
+                  156
+                ],
+                [
+                  108.263,
+                  113.475,
+                  116.541
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "failures": []
+    }
+  ]
+}

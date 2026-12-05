@@ -7,7 +7,7 @@ function gateForeground(g, box, face) {
   const floorTop = platform.elevation_m+.06, slabBottom = floorTop - .40;
   const x0 = ax - platform.width_m / 2, x1 = ax + platform.width_m / 2;
   const y0 = exteriorY, y1 = exteriorY + platform.depth_m;
-  const terrain = y => Math.min(slabBottom,platform.elevation_m - .454 * Math.max(0, y - exteriorY - 2.5));
+  const terrain = y => g.variant&&g.variant!=="R0"?slabBottom:Math.min(slabBottom,platform.elevation_m - .454 * Math.max(0, y - exteriorY - 2.5));
   const c = {frame:"#354144",door:"#4d5c5e",rib:"#273235",slab:"#49595b",support:"#303d40",rail:"#71807b"};
 
   // These wall extensions replace inner_wall_west/east while their middle

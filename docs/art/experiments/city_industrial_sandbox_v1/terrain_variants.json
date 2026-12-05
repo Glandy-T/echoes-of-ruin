@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "status": "provisional",
+  "defaults": {
+    "D": 350,
+    "high": 1000,
+    "baseWidth": 30000,
+    "topWidth": 22000,
+    "greenDrop": 400,
+    "amplitude": 75,
+    "wall": 55,
+    "rise": 30,
+    "bench": 12,
+    "slope": 55,
+    "buffer": 200,
+    "platform": 30,
+    "apron": 2.5,
+    "radius": 32000,
+    "width": 14000,
+    "depth": 13000
+  },
+  "variants": [
+    {
+      "id": "R0",
+      "name": "R0  现状",
+      "D": 680,
+      "high": 1820
+    },
+    {
+      "id": "R0p",
+      "name": "R0′  直线"
+    },
+    {
+      "id": "R1",
+      "name": "R1  宽湾"
+    },
+    {
+      "id": "R2",
+      "name": "R2  凹口"
+    }
+  ],
+  "drops": [
+    300,
+    350,
+    400,
+    680
+  ],
+  "heights": [
+    700,
+    1000,
+    1300,
+    1820
+  ],
+  "visibility_km": [
+    60,
+    120,
+    200
+  ],
+  "review": {
+    "fovs": [
+      35,
+      25,
+      15
+    ],
+    "visibility_km": 200,
+    "refraction": 0.13
+  }
+}

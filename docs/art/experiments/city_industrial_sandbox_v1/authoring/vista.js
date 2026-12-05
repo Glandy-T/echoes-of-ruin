@@ -1,8 +1,9 @@
 // Gate framing uses district-local metres for shots and world metres for rendering.
 const vista=(()=>{
   const base={gate_blockout:D.gate_blockout,shot_blocks:D.shot_blocks};
-  const copy=structuredClone, rad=Math.PI/180, O=origin(byId.district);
-  const storage="echoes.gate.v1."+JSON.stringify(base).split("").reduce((h,c)=>Math.imul(31,h)+c.charCodeAt(0)|0,0);
+  const copy=structuredClone, rad=Math.PI/180, O=()=>[...origin(byId.district).slice(0,2),terrainMode.world.cfg.D];
+  const keyFor=d=>"echoes.gate.v1."+JSON.stringify(d).split("").reduce((h,c)=>Math.imul(31,h)+c.charCodeAt(0)|0,0);
+  const storage=keyFor(base);
   const v={active:false,playing:false,data:copy(base)}, G=()=>v.data.gate_blockout,S=()=>v.data.shot_blocks;
   const msg=t=>$("vMsg").textContent=t;
   const frameBox=$("vFrame"), readout=document.createElement("div");
@@ -33,11 +34,11 @@ const vista=(()=>{
     try{localStorage.setItem(storage,JSON.stringify(v.data))}catch{msg("暂存不可用，请导出 JSON")}
   }
   function pose(name=""){
-    return {name,eye_m:sub(cameraEye(cam),O),yaw_deg:cam.yaw/rad,pitch_deg:cam.pitch/rad,fov_y_deg:cam.fov,distance_m:cam.dist,ortho:cam.ortho}
+    return {name,eye_m:sub(cameraEye(cam),O()),yaw_deg:cam.yaw/rad,pitch_deg:cam.pitch/rad,fov_y_deg:cam.fov,distance_m:cam.dist,ortho:cam.ortho}
   }
   function apply(b){
     cam={yaw:b.yaw_deg*rad,pitch:b.pitch_deg*rad,dist:b.distance_m,fov:b.fov_y_deg,ortho:b.ortho,exag:1};
-    cam.target=add(add(O,b.eye_m),cameraBasis(cam).forward.map(x=>x*cam.dist));
+    cam.target=add(add(O(),b.eye_m),cameraBasis(cam).forward.map(x=>x*cam.dist));
     updateNavHelp();schedule()
   }
   const specs=[
@@ -46,8 +47,8 @@ const vista=(()=>{
     ["Sky","太阳高度","altitude_deg",-8,60,1,"°"],
     ["Sky","雾 / 百万米","fog",0,30,.5,""],
     ["Sky","折射系数","refraction",0,.4,.01,""],
-    ["Geo","门洞宽","door.width_m",8,48,.5],
-    ["Geo","门洞高","door.height_m",4,30,.5],
+    ["Geo","门洞宽","door.width_m",4,48,.5],
+    ["Geo","门洞高","door.height_m",3.5,30,.5],
     ["Geo","净开启","door.open_height_m",0,30,.1],
     ["Geo","平台宽","platform.width_m",12,80,1],
     ["Geo","平台深","platform.depth_m",6,80,.5],
@@ -77,7 +78,8 @@ const vista=(()=>{
     input.oninput=()=>{
       stop();field(key,v.data,+input.value);
       if(group==="Lens")cam.fov=+input.value;
-      if(["Geo","Hero"].includes(group)){constrain();v.dirty=true}
+      if(key==="fog"){terrainMode.km=0;$("tVis").value="0"}
+      if(["Geo","Hero"].includes(group)){constrain();v.dirty=true;if(["platform.depth_m","platform.cliff_offset_m"].includes(key))terrainMode.set(terrainMode.id)}
       sync();schedule();persist()
     };
     return ()=>{const n=field(key);input.value=n;out.textContent=fmt(n,2)+unit}
@@ -115,9 +117,9 @@ const vista=(()=>{
     const colors=[air.map((x,i)=>x*[.52,.62,.74][i]),air,air.map(x=>x*.74)];
     const rgb=colors.map(c=>"rgb("+c.map(n=>Math.round(n*255)).join(",")+")");
     const horizon=clamp(.5+Math.tan(c.pitch)/(2*Math.tan(c.fov*rad/2)),.03,.97);
-    return {bend:s.curve?(1-s.refraction)/12742000:0,air,sun,haze:s.fog/1e6,rgb,horizon,css:"linear-gradient("+rgb[0]+","+rgb[1]+" "+horizon*100+"%,"+rgb[2]+")"}
+    return {bend:s.curve?(1-s.refraction)/12742000:0,air,sun,haze:terrainMode.km?3.912/(terrainMode.km*1000):s.fog/1e6,rgb,horizon,css:"linear-gradient("+rgb[0]+","+rgb[1]+" "+horizon*100+"%,"+rgb[2]+")"}
   };
-  const garden=byId.city.terrain.find(m=>m.id===D.pv.green_mesh_id).vertices;
+
   function lines(){
     const eye=cameraEye(cam),{forward,up,right}=cameraBasis(cam),l=v.light(cam);
     const dot=(a,b)=>a.reduce((n,x,i)=>n+x*b[i],0);
@@ -135,11 +137,13 @@ const vista=(()=>{
       if(hi<0||lo>1080||Math.min(...xs)>w||Math.max(...xs)<-w)return "画外";
       return (hi-lo).toFixed(1)+" px"+(lo<0||hi>1080?" · 裁切":"")
     }
-    const g=G(),feet=add(g.anchor_world_m,add(g.protagonist.offset_m,[0,g.door.depth_m/2,.06]));
-    const km=Math.hypot(...sub(D.pv.visible_green_world,eye))/1000;
+    const garden=terrainMode.world.city.terrain.find(m=>m.id===D.pv.green_mesh_id).vertices;
+    const g=terrainMode.gate(),feet=add(g.anchor_world_m,add(g.protagonist.offset_m,[0,g.door.depth_m/2,.06]));
+    const km=Math.hypot(...sub(terrainMode.world.cfg.high===1820?D.pv.visible_green_world:[3000,7900,terrainMode.world.cfg.high-46],eye))/1000;
     return [(cam.ortho?"正交":cam.fov.toFixed(1)+"°  ·  "+(focal*36/1920).toFixed(1)+" mm")+
       "   曲率"+(S().curve?"开":"关")+"   ☉ "+S().azimuth_deg+"°",
-      "绿带 "+km.toFixed(1)+" km / "+span(garden)+"   主角 "+span([feet,add(feet,[0,0,1.6])])]
+      "绿带投影 "+km.toFixed(1)+" km / "+span(garden)+"   主角 "+span([feet,add(feet,[0,0,1.6])]),
+      terrainMode.id.replace("p","′")+"  D "+g.platform.elevation_m+" m · 顶 "+terrainMode.world.cfg.high+" m · "+(terrainMode.km?terrainMode.km+" km":"原雾值")]
   }
   v.read=()=>{
     readout.textContent=lines().join("\n");
@@ -205,7 +209,7 @@ const vista=(()=>{
   $("vImport").onchange=async e=>{
     try{
       const d=JSON.parse(await e.target.files[0].text());validate(d);
-      stop();v.data=d;v.dirty=true;sync();menus();apply(S().current);persist();msg("已导入 · 仅本机暂存")
+      stop();v.data=d;v.dirty=true;terrainMode.set(terrainMode.id);sync();menus();apply(S().current);persist();msg("已导入 · 仅本机暂存")
     }catch{msg("导入失败 · 请检查两字段、参数与书签引用")}
     e.target.value=""
   };
@@ -217,7 +221,7 @@ const vista=(()=>{
     x.fillStyle=gradient;x.fillRect(0,0,w,h);x.drawImage(space,0,0);
     if(notes){
       x.strokeStyle="#e0e2d999";x.lineWidth=3;x.strokeRect(2,2,w-4,h-4);
-      x.fillStyle="#112429dd";x.fillRect(24,24,610,90);x.fillStyle="#eeede4";x.font='21px "Microsoft YaHei"';
+      x.fillStyle="#112429dd";x.fillRect(24,24,720,122);x.fillStyle="#eeede4";x.font='21px "Microsoft YaHei"';
       lines().forEach((t,i)=>x.fillText(t,44,61+32*i))
     }
     schedule();return c
@@ -245,9 +249,19 @@ const vista=(()=>{
     v.active=state.vista=v.dirty=true;
     $("atlas").classList.add("framing");$("vPanel").hidden=frameBox.hidden=false;
     press($("vistaToggle"),true);$("sheet").textContent="PV 03　/　内缘远望";press($("model"),false);
-    sync();menus();apply(S().current);$("vPanel").parentElement.scrollTop=0;
+    terrainMode.set(terrainMode.id,true);sync();menus();apply(S().current);$("vPanel").parentElement.scrollTop=0;
     msg("暂定 · 本机暂存，换电脑前请导出")
   };
-  try{const d=JSON.parse(localStorage.getItem(storage));if(d){validate(d);v.data=d}}catch{msg("未载入暂存")}
+  try{
+    let d=JSON.parse(localStorage.getItem(storage));
+    if(!d){
+      const old=copy(base);
+      Object.assign(old.gate_blockout.door,{width_m:32,height_m:28,open_height_m:28});
+      d=JSON.parse(localStorage.getItem(keyFor(old)));
+      if(d&&JSON.stringify(d.gate_blockout.door)===JSON.stringify(old.gate_blockout.door))
+        d.gate_blockout.door=copy(base.gate_blockout.door);
+    }
+    if(d){validate(d);v.data=d}
+  }catch{msg("未载入暂存")}
   return v
 })();

@@ -30,6 +30,17 @@ aside{padding:18px 16px;background:#e3e6de;border-left:1px solid #687978;overflo
 #vPad i{position:absolute;width:10px;height:10px;background:#20383b;border:2px solid white;transform:translate(-50%,-50%);border-radius:50%}
 @media(min-width:851px){.framing .work{grid-template-columns:minmax(0,1fr) 310px}.framing aside{height:calc(100vh - 175px);max-height:none}.framing .surface{height:auto}}
 
+#terrainPanel{border-block:1px solid #a4b6ae;padding:8px 0;margin:8px 0}
+#tModes{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+#vPanel #tModes button{padding:6px 1px}
+#vPanel #tModes button[aria-pressed=true]{background:#264e4b;color:#fff}
+#vPanel #tPlan{position:static;display:block;cursor:default;height:auto;margin:8px 0;width:100%}
+#tOptions{padding:0;margin:0;border:0}
+#tOptions:disabled{opacity:.55}
+#tArea{font-size:12px;line-height:1.55;display:block}
+#vPanel #terrainPanel details{border:0;padding:0}
+#vPanel #tModes button:focus-visible{outline-offset:0}
+
 </style></head><body>
 <header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 29 13 12 22 9 36 14 30 28 17 33Z M8 27 16 16 23 14 31 17 26 25 17 28Z M14 24 20 19 25 19 23 23Z" fill="none" stroke="#415d55" stroke-width="2"/></svg><span><b>終末の残響</b><small>ECHOES OF RUIN</small></span></div><nav class="topnav"><button id="atlasTab" aria-pressed="true">空间沙盘</button><button id="signTab" aria-pressed="false">车站导视</button></nav></header>
 <main id="atlas"><div class="toolbar"><h1 id="heading">盆地总图</h1><nav class="levels" aria-label="空间层级"><button data-level="city">盆地城市</button><button data-level="district">序章工业区</button><button data-level="campus">休眠园区</button></nav></div>
@@ -37,6 +48,18 @@ aside{padding:18px 16px;background:#e3e6de;border-left:1px solid #687978;overflo
 <aside><section id="vPanel" hidden>
 <h2>内缘大门 · 取景</h2>
 <div class="row"><button id="vWalk">走出 · 侧视</button><button id="vEnd">拉远 · 背影</button><button id="vTop">平台总览</button></div>
+<section id="terrainPanel">
+<div id="tModes" role="group" aria-label="地形候选"></div>
+<div class="row"><label>能见度<select id="tVis"><option value="0">原雾值</option></select></label><button id="tLong">长焦 15°</button></div>
+<output id="tArea"></output>
+<details><summary>俯看内缘与地形参数</summary>
+<canvas id="tPlan" width="560" height="308" aria-label="盆地南缘平面，北朝上"></canvas>
+<fieldset id="tOptions">
+<div class="row"><label>落差<select id="tD"></select></label><label>顶面<select id="tHigh"></select></label></div>
+<div id="tShape"></div><button id="tReset">恢复统一参数</button></fieldset>
+<p>地形仅供比较，不写入镜头 JSON。切换保留相对眼高。</p>
+</details></section>
+
 <div id="vLens"></div>
 <div class="row"><label><input id="vWide" type="checkbox">2.39:1</label><label><input id="vGrid" type="checkbox" checked>三分线</label><label><input id="vCurve" type="checkbox">曲率</label></div>
 <details open><summary>镜头书签与运动</summary>
@@ -3287,7 +3310,7 @@ aside{padding:18px 16px;background:#e3e6de;border-left:1px solid #687978;overflo
 {"station":"general_parts_station","near_blockers":["district_terrace","district_terrace"],"green_blockers":[],"panorama_open":false},
 {"station":"transport_equipment_station","near_blockers":["district_terrace","district_terrace"],"green_blockers":["medical_west_cluster_01_02"],"panorama_open":false},
 {"station":"cryo_station","near_blockers":["cryo_station_platform","district_terrace","district_terrace"],"green_blockers":["cryo_d","cryo_g","cryo_j"],"panorama_open":false},
-{"station":"energy_station","near_blockers":["fore_3_-1","district_terrace","district_terrace"],"green_blockers":["cryo_a","cryo_c","cryo_f"],"panorama_open":false}],"gate_check":{"closed_hits":["industrial_gate_leaf_east"],"open_hits":[],"outside_hits":[],"green_distance_m":95954.8}},"audit_text":["工业区 104.978 km²。11 区合计 78 km²，基础设施与预留 26.9775 km²。","职员线 11.475 km，11 站。站距 578–1845 m。","一期围合 0.3923 km²；楼间横向 30 m，排间 35 m。单栋 196.2 × 77.8 × 60 m。","开门对照使用同一门内眼位；出门视点至结尾绿地 96.0 km。11 个站点中 11 个看不到完整近远两层景深。"],"gate_blockout":{"status":"provisional","anchor_world_m":[0,-88004,680],"door":{"width_m":32,"height_m":28,"depth_m":3,"open_height_m":28},"platform":{"width_m":44,"depth_m":30,"elevation_m":680,"railing_height_m":1.05,"railing_setback_m":0.7,"cliff_offset_m":2.5},"stair":{"side":"west","start_offset_m":14,"run_m":9,"width_m":2.2,"drop_m":5},"protagonist":{"offset_m":[0,28,0],"yaw_deg":0,"height_m":1.6}},"shot_blocks":{"status":"provisional","level":"district","bookmarks":[{"name":"近景","eye_m":[6000,9019.5,1.55],"yaw_deg":1.8,"pitch_deg":-6,"fov_y_deg":35,"distance_m":6,"ortho":false},
+{"station":"energy_station","near_blockers":["fore_3_-1","district_terrace","district_terrace"],"green_blockers":["cryo_a","cryo_c","cryo_f"],"panorama_open":false}],"gate_check":{"closed_hits":["industrial_gate_leaf_east"],"open_hits":[],"outside_hits":[],"green_distance_m":95954.8}},"audit_text":["工业区 104.978 km²。11 区合计 78 km²，基础设施与预留 26.9775 km²。","职员线 11.475 km，11 站。站距 578–1845 m。","一期围合 0.3923 km²；楼间横向 30 m，排间 35 m。单栋 196.2 × 77.8 × 60 m。","开门对照使用同一门内眼位；出门视点至结尾绿地 96.0 km。11 个站点中 11 个看不到完整近远两层景深。"],"gate_blockout":{"status":"provisional","anchor_world_m":[0,-88004,680],"door":{"width_m":6,"height_m":4.5,"depth_m":3,"open_height_m":4.5},"platform":{"width_m":44,"depth_m":30,"elevation_m":680,"railing_height_m":1.05,"railing_setback_m":0.7,"cliff_offset_m":2.5},"stair":{"side":"west","start_offset_m":14,"run_m":9,"width_m":2.2,"drop_m":5},"protagonist":{"offset_m":[0,28,0],"yaw_deg":0,"height_m":1.6}},"shot_blocks":{"status":"provisional","level":"district","bookmarks":[{"name":"近景","eye_m":[6000,9019.5,1.55],"yaw_deg":1.8,"pitch_deg":-6,"fov_y_deg":35,"distance_m":6,"ortho":false},
 {"name":"拉远","eye_m":[5999.2,8999.5,5.8],"yaw_deg":1.8,"pitch_deg":-3.9,"fov_y_deg":35,"distance_m":26,"ortho":false}],"current":{"name":"拉远","eye_m":[5999.2,8999.5,5.8],"yaw_deg":1.8,"pitch_deg":-3.9,"fov_y_deg":35,"distance_m":26,"ortho":false},"wide":false,"curve":true,"refraction":0.13,"azimuth_deg":302,"altitude_deg":6,"fog":7,"path":{"start":"近景","end":"拉远","control":"","seconds":6,"easing":"smooth"}}}</script><script>/* Metric scene renderer. Vertex positions are in metres in the shared ENU frame. */
 const D = JSON.parse(document.getElementById("contract").textContent);
 const byId = Object.fromEntries(D.levels.map(l=>[l.id,l]));
@@ -3353,29 +3376,32 @@ function halfViewHeight(cam){return cam.dist*Math.tan(cam.fov*Math.PI/360)}
 function initGL(canvas){
   gl=canvas.getContext("webgl",{alpha:true,antialias:true,preserveDrawingBuffer:true});
   if(!gl)throw Error("当前浏览器未启用 WebGL。可继续查看 2D 总图，或用支持 WebGL 的浏览器打开本文件。");
-  const vs=`attribute vec3 pos,ink,normal;uniform vec3 sun;uniform float bend,twilight;uniform vec3 eye,right,up,forward;uniform vec2 lens,clip;uniform float exaggeration,orthographic;varying vec3 col;varying float depth;
+  const vs=`attribute vec3 pos,ink,normal;uniform vec3 sun;uniform float bend,twilight;uniform vec3 eye,right,up,forward;uniform vec2 lens,clip;uniform float exaggeration,orthographic;varying vec3 col;varying float depth;varying highp vec3 relative;
   void main(){vec3 d=pos-eye;d.z-=dot(d.xy,d.xy)*bend;d.z*=exaggeration;float z=dot(d,forward);gl_Position=vec4(dot(d,right)*lens.x,dot(d,up)*lens.y,clip.x*z+clip.y,orthographic>.5?1.:z);col=ink;
   if(twilight>0.5){
     float direct=max(0.,dot(normal,sun));
     float sky=0.48+0.24*normal.z;
     col=ink*(sky*vec3(.86,.94,1.)+direct*vec3(.56,.51,.46));
-  }depth=z;}`;
+  }depth=z;relative=d;}`;
   const logDepth=gl.getExtension("EXT_frag_depth");
-  const fs=(logDepth?"#extension GL_EXT_frag_depth : enable\n":"")+`precision highp float;varying vec3 col;varying highp float depth;uniform highp float haze;uniform vec3 air;
-  void main(){float fog=clamp(1.-exp(-max(depth,0.)*haze),0.,0.78);gl_FragColor=vec4(mix(col,air,fog),1.);`+
+  const fs=(logDepth?"#extension GL_EXT_frag_depth : enable\n":"")+`precision highp float;varying vec3 col;varying highp float depth;varying highp vec3 relative;uniform highp float haze,meteo;uniform vec3 air;
+  void main(){float fog=clamp(1.-exp(-(meteo>.5?length(relative):max(depth,0.))*haze),0.,meteo>.5?1.:0.78);gl_FragColor=vec4(mix(col,air,fog),1.);`+
   (logDepth?"gl_FragDepthEXT=log2(1.+max(0.,depth))/log2(650001.);":"")+"}";
   function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
   program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));
   gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
   vertexBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vertexBuffer);
   for(const [k,offset] of [["pos",0],["ink",12],["normal",24]]){const i=gl.getAttribLocation(program,k);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,36,offset)}
-  uniforms=Object.fromEntries("eye right up forward lens clip exaggeration orthographic haze air sun bend twilight".split(" ").map(k=>[k,gl.getUniformLocation(program,k)]));
+  uniforms=Object.fromEntries("eye right up forward lens clip exaggeration orthographic haze meteo air sun bend twilight".split(" ").map(k=>[k,gl.getUniformLocation(program,k)]));
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
 }
 function buildScene(state){
   const out=[],{level,layers,gateOpen,preset}=state;navBoxes=[];
   const panorama=preset?.role==="gate"||preset?.role==="terrace";
+  const world=state.vista?terrainMode.world:null,alt=world?.rim,audit=state.audit;
+  let tag="base";
   function face(a,b,c,hex,shade=1){
+    if(audit)return audit.face(a,b,c,hex,tag);
     const ink=rgb(hex);
     let nx=0,ny=0,nz=1;
     if(state.vista){
@@ -3402,6 +3428,7 @@ function buildScene(state){
   }
   function flat(poly,z,o,color){for(const idx of triangulate(poly))ground(...idx.map(i=>[poly[i][0]+o[0],poly[i][1]+o[1],z+o[2]]),color)}
   function box(pt,size,hex,name){
+    if(audit)return audit.box(pt,size,hex,tag);
     const [x,y,z]=pt,[w,d,h]=size;
     if(name)navBoxes.push({name,center:[x,y,z+h/2],size});
     const a=[x-w/2,y-d/2,z],b=[x+w/2,y-d/2,z],c=[x+w/2,y+d/2,z],e=[x-w/2,y+d/2,z];
@@ -3418,16 +3445,20 @@ function buildScene(state){
       face(add(a,n),sub(a,n),sub(b,n),col);face(add(a,n),sub(b,n),add(b,n),col);
     }
   }
-  for(const l of D.levels){
-    const city=l.id==="city",camp=l.id==="campus",o=origin(l);
+  for(const original of D.levels){
+    const city=original.id==="city",camp=original.id==="campus",l=city&&world?world.city:original;
+    const o=origin(original).slice();if(!city&&alt)o[2]+=world.cfg.D-byId.district.origin_m[2];
+    tag="base";
     if(city && level!=="city"&&!panorama)continue;
     if(level==="city" && !city)continue;
-    flat(l.boundary,city?-5:-.25,o,city?"#405257":camp?"#64716d":"#536361");
-    if(layers.zones)for(const z of l.zones)flat(z.polygon,(z.z||0)+.04,o,z.color);
+    flat(l.boundary,city?(alt?-200:-5):-.25,o,city?"#405257":camp?"#64716d":"#536361");
+    if(layers.zones)for(const z of l.zones)if(!city||!alt||["science","politics","affluent"].includes(z.id))flat(z.polygon,(z.z||0)+.04,o,z.color);
     if(layers.terrain)for(const m of (l.terrain||[])){
+      tag=m.tag||(m.id==="garden"?"garden":m.id==="upper_relief"?"high":"base");
       for(let j=0;j<m.triangles.length;j++)ground(...m.triangles[j].map(i=>add(m.vertices[i],o)),m.face_colors[j]);
     }
     if(layers.buildings)for(const b of l.buildings){
+      tag=b.kind==="lower_tower"?"housing":b.kind==="industry"?"industry":"building";
       if(state.vista&&(b.kind==="gate_leaf"||["inner_wall_west","inner_wall_east"].includes(b.id)))continue;
       if(b.kind==="gate_leaf"&&gateOpen)continue;
       box(add(b.center,o),b.size,b.color,b.name||b.id);
@@ -3442,13 +3473,19 @@ function buildScene(state){
       }
     }
     if(city&&layers.buildings){
+      tag="housing";
       const modules=Object.fromEntries(l.building_modules.map(m=>[m.id,m]));
       const gate=D.pv.gate_outside_world;
       for(const f of l.instance_fields){
         let [x,y,z]=f.origin_m,[nx,ny]=f.repeat,m=modules[f.module],[dx,dy]=m.period_m;
-        const close=panorama&&Math.abs(x-gate[0])<7000&&Math.abs(y-gate[1])<4700;
+        function member(i,j,b){
+          const a=alt?world.relief.reliefMember(f,i,j,b):{center:add([x+i*dx,y+j*dy,z],b.center),size:b.size,color:b.color};
+          if(a)box(a.center,a.size,a.color,"下层住宅 · 体块")
+        }
+        if(audit&&!audit.field(x,y,nx*dx,ny*dy))continue;
+        const close=audit||panorama&&Math.abs(x-gate[0])<7000&&Math.abs(y-gate[1])<4700;
         if(close){
-          for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)for(const b of m.buildings)box(add([x+i*dx,y+j*dy,z],b.center),b.size,b.color,"下层住宅 · 体块");
+          for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)for(const b of m.buildings)member(i,j,b);
         }else if(panorama){
           // Select actual members on successively wider spacings in distant blocks.
           // Broad aggregate roofs work on an orbital survey but flatten an eye-level skyline.
@@ -3457,7 +3494,7 @@ function buildScene(state){
           const stride=dyGate<26000&&dxGate<24000?1:dyGate<55000?2:3;
           const members=dyGate<15000&&dxGate<13000?[0,3,5,8,11,14]:[0,6,12];
           for(let j=0;j<ny;j+=stride)for(let i=0;i<nx;i+=stride)for(const k of members){
-            const b=m.buildings[(k+i+j)%m.buildings.length];box(add([x+i*dx,y+j*dy,z],b.center),b.size,b.color,"下层住宅 · 体块");
+            const b=m.buildings[(k+i+j)%m.buildings.length];member(i,j,b);
           }
         }else{
           for(let k=0;k<3;k++)box([x+(k+.5)*nx*dx/3,y+ny*dy/2,z],[nx*dx*.28,ny*dy*.88,78+k*21],f.color,"下层街区 · 远景简模");
@@ -3479,6 +3516,8 @@ function buildScene(state){
     }
     if(city&&layers.route&&level==="city"&&!panorama)for(const m of l.markers.filter(a=>a.kind==="pv"))box(add(m.at,[0,0,50]),[840,840,150],"#d5a16c");
   }
+  tag="foreground";
+  if(audit){gateForeground(terrainMode.gate(),box,face);return}
   const v=new Float32Array(out);gl.bindBuffer(gl.ARRAY_BUFFER,vertexBuffer);vertexCount=v.length/9;
   gl.bufferData(gl.ARRAY_BUFFER,v.byteLength+(state.vista?2000000:0),gl.STATIC_DRAW);
   gl.bufferSubData(gl.ARRAY_BUFFER,0,v);
@@ -3488,7 +3527,7 @@ function buildScene(state){
     vista.rebuild=()=>{
       navBoxes.length=staticBoxes;
       out.length=0;
-      const g=vista.data.gate_blockout;
+      const g=terrainMode.gate();
       gateForeground(g,box,face);
       const [x,y]=g.protagonist.offset_m;
       navBoxes.push({name:"主角",center:add(g.anchor_world_m,[x,y+g.door.depth_m/2,.86]),size:[.55,.48,1.6]});
@@ -3500,7 +3539,7 @@ function buildScene(state){
 }
 function drawGL(canvas,state,cam){
   if(!gl)initGL(canvas);
-  const key=[!!state.vista,state.level,state.preset?.id,state.gateOpen,...Object.values(state.layers)].join("|");
+  const key=[state.vista?terrainMode.revision:0,!!state.vista,state.level,state.preset?.id,state.gateOpen,...Object.values(state.layers)].join("|");
   if(geomKey!==key){buildScene(state);geomKey=key}
   const w=canvas.width,h=canvas.height,zx=cam.exag;
   const {forward,right,up}=cameraBasis(cam),eye=cameraEye(cam),ortho=!!cam.ortho;
@@ -3508,6 +3547,7 @@ function drawGL(canvas,state,cam){
   const pv=state.preset?.role==="gate"||state.preset?.role==="terrace",air=rgb(pv?"#9ba6a1":"#839393");
   canvas.style.background=pv?"linear-gradient(#808f97,#b5c1ba 49%,#a2afaa)":"linear-gradient(#70858b,#aabaab)";
   const light=state.vista?vista.light(cam):null;
+  gl.uniform1f(uniforms.meteo,state.vista&&terrainMode.km?1:0);
   gl.uniform1f(uniforms.twilight,light?1:0);
   gl.uniform1f(uniforms.bend,light?light.bend:0);
   if(light){
@@ -3920,7 +3960,7 @@ function gateForeground(g, box, face) {
   const floorTop = platform.elevation_m+.06, slabBottom = floorTop - .40;
   const x0 = ax - platform.width_m / 2, x1 = ax + platform.width_m / 2;
   const y0 = exteriorY, y1 = exteriorY + platform.depth_m;
-  const terrain = y => Math.min(slabBottom,platform.elevation_m - .454 * Math.max(0, y - exteriorY - 2.5));
+  const terrain = y => g.variant&&g.variant!=="R0"?slabBottom:Math.min(slabBottom,platform.elevation_m - .454 * Math.max(0, y - exteriorY - 2.5));
   const c = {frame:"#354144",door:"#4d5c5e",rib:"#273235",slab:"#49595b",support:"#303d40",rail:"#71807b"};
 
   // These wall extensions replace inner_wall_west/east while their middle
@@ -4001,11 +4041,275 @@ function gateForeground(g, box, face) {
   obox(0,-.012,z+1.435,.325,.32,.12,"#283234","短发");
   obox(-.016,0,z+1.555,.26,.24,.045,"#283234","主角替身 · 深色短发");
 }
+</script><script id="terrainContract" type="application/json">{"version": 1, "status": "provisional", "defaults": {"D": 350, "high": 1000, "baseWidth": 30000, "topWidth": 22000, "greenDrop": 400, "amplitude": 75, "wall": 55, "rise": 30, "bench": 12, "slope": 55, "buffer": 200, "platform": 30, "apron": 2.5, "radius": 32000, "width": 14000, "depth": 13000}, "variants": [{"id": "R0", "name": "R0  现状", "D": 680, "high": 1820}, {"id": "R0p", "name": "R0′  直线"}, {"id": "R1", "name": "R1  宽湾"}, {"id": "R2", "name": "R2  凹口"}], "drops": [300, 350, 400, 680], "heights": [700, 1000, 1300, 1820], "visibility_km": [60, 120, 200], "review": {"fovs": [35, 25, 15], "visibility_km": 200, "refraction": 0.13}}</script><script>// Sweep the same civil section along a plan polyline. XY metres, +Y basinward.
+function makeRim(c,city){
+  const y0=-88002.5,lip=c.platform+c.apron,D=c.D;
+  const section=[[0,D],[lip,D],[lip,D-c.wall]];
+  const count=Math.ceil((D-c.wall)/c.rise),dz=(D-c.wall)/count;
+  // Overall grade includes the benches. Compress them only if the inputs
+  // would otherwise require an overhanging face; report the effective value.
+  const run=D/Math.tan(c.slope*Math.PI/180)/count,bench=Math.min(c.bench,run*.9);
+  for(let i=0;i<count;i++){
+    section.push([lip+i*run+bench,D-c.wall-i*dz],[lip+(i+1)*run,D-c.wall-(i+1)*dz])
+  }
+  const foot=lip+run*count;
+  section.push([foot+c.buffer,0]);
+  const offset=foot+c.buffer-lip;
+  const base=y0+lip;
+  // Half bay, traced from the projects's eastern boundary toward the basin.
+  // The wide arc doubles back in X, so it cannot be represented by y=f(x).
+  const half=[[6000,base]];
+  if(c.id==="R1"){
+    const a0=Math.asin(6000/c.radius);
+    for(let i=1;i<=64;i++){
+      const t=a0+(2.18-a0)*i/64;
+      half.push([c.radius*Math.sin(t),base+c.radius*(Math.cos(a0)-Math.cos(t))])
+    }
+    const [x,y]=half.at(-1);
+    half.push([x+900,y+1200],[x+3500,y+1400],[x+6500,y],[39100,base+31900],[43100,base+12500]);
+  }else if(c.id==="R2"){
+    for(let i=1;i<=28;i++){
+      const t=i/28;
+      half.push([6000+(c.width/2-6000)*(1-(1-t)**3)+750*t**8,base+c.depth*t*t*(3-2*t)])
+    }
+    half.push([10200,base+c.depth],[13100,base+c.depth-900],[18300,base+4300],[23000,base+1000]);
+  }
+  // Each end rejoins a different existing vertex of the irregular south rim.
+  const old=city.zones.find(z=>z.id==="lower").polygon;
+  const curve=[...half.slice().reverse().map(([x,y])=>[-x,y]),...half];
+  curve.unshift([-55000,base]);curve.push([50000,base+6200]);
+  const tangent=(a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],n=Math.hypot(x,y);return [x/n,y/n]};
+  const normals=curve.map((p,i)=>{
+    const a=i?tangent(curve[i-1],p):tangent(p,curve[1]),b=i+1<curve.length?tangent(p,curve[i+1]):a;
+    if(!i)return [-b[1],b[0]];
+    const k=1+a[0]*b[0]+a[1]*b[1];return [-(a[1]+b[1])/k,(a[0]+b[0])/k]
+  });
+  const point=(i,d)=>curve[i].map((x,k)=>x+normals[i][k]*d);
+  const lower=[...old.slice(0,49),...curve.map((_,i)=>point(i,offset)),...old.slice(60)];
+  const meshes=[],buildings=[];
+  function addMesh(id,tag,vertices,triangles,colors){
+    meshes.push({id,tag,vertices,triangles,face_colors:typeof colors==="string"?triangles.map(()=>colors):colors})
+  }
+  const shelf=[...curve,[50000,-99500],[-55000,-99500]].reverse();
+  addMesh("rim_deck","rim",shelf.map(p=>[...p,D-.12]),triangulate(shelf),"#51605f");
+  for(let i=1;i<curve.length;i++){
+    const side=curve[i][0]<=-6000?"left":curve[i-1][0]>=6000?"right":"rim";
+    const v=[],f=[],inks=[];
+    for(const [d,z] of section.slice(1))for(const j of [i-1,i])v.push([...point(j,d-lip),z]);
+    for(let j=2;j<v.length;j+=2){
+      f.push([j-2,j-1,j],[j,j-1,j+1]);
+      const ink=j===2?"#465359":j%4?"#526467":"#707d78";inks.push(ink,ink)
+    }
+    addMesh("revetment_"+i,side,v,f,inks);
+  }
+  const box=(id,x,y,z,w,d,h,color)=>buildings.push({id,center:[x,y,z],size:[w,d,h],color,kind:"industry"});
+  // Fill the entire wing footprint rather than drawing a camera-facing strip.
+  for(let j=0;j<65;j++)for(let i=-62;i<=62;i++){
+    const x=i*800+180*Math.sin(j),y=base-7200+j*910;
+    if(Math.abs(x)<6500||!pointIn([x,y],shelf)||!pointIn([x,y],city.boundary))continue;
+    if(![-290,290].every(dx=>[-260,260].every(dy=>pointIn([x+dx,y+dy],shelf))))continue;
+    const n=Math.abs(i*71+j*19),key=i+"_"+j;
+    box("works_"+key,x,y,D,340+n%160,240+n%110,35+n%52,"#586567");
+    box("warehouse_"+key,x,y+284,D,265,126,25+n%12,"#687572");
+    if(n%4===0)box("stack_"+key,x+265,y,D,30,30,108+n%52,"#445157")
+  }
+  // Landing, enclosed return flights and lift stops at the profile's ledges.
+  for(let i=2;i<section.length-1;i+=2){
+    const [u,z]=section[i],prev=section[i-2],y=y0+u;
+    box("lift_"+i,-27,y+2,z,7,6,prev[1]-z,"#505f63");
+    const x=(i%4?1:-1)*22;
+    if(i>2)box('landing_'+i,x-52,y0+(u+prev[0])/2+5,prev[1]-.3,5,u-prev[0]+4,3.3,'#536063');
+    const v=[],f=[];
+    for(const [X,Z] of [[x,prev[1]],[-x,z]])for(const Y of [-2,2])for(const dz of [0,3])v.push([X-52,y+Y+5,Z+dz]);
+    for(const [a,b] of [[0,1],[1,3],[3,2],[2,0]])f.push([a,b,b+4],[a,b+4,a+4]);
+    addMesh("flight_"+i,"rim",v,f,"#65716e");
+  }
+  return {lower,meshes,buildings,section,bench,maxWall:c.wall,footY:()=>y0+foot,edgeY:()=>base}
+}
+</script><script>// Shared relief for R0′, R1 and R2. Metres, +Y north. Parcel locations do
+// not follow the bay shape: only the south-edge clipping mask differs.
+function makeRelief(c,city,rim){
+  const meshes=[],buildings=[],zones=structuredClone(city.zones),fields=[];
+  const zone=id=>zones.find(q=>q.id===id),hot=c.high===1820;
+  zone("lower").polygon=rim.lower;
+  const make=(id,tag)=>{const m={id,tag,vertices:[],triangles:[],face_colors:[]};meshes.push(m);return m};
+  function quad(m,a,b,d,e,ink){
+    const k=m.vertices.length;m.vertices.push(a,b,d,e);m.triangles.push([k,k+1,k+2],[k,k+2,k+3]);m.face_colors.push(ink,ink)
+  }
+  const high=c.high,H=make("terraces","high"),garden=make("garden","garden");
+  const deck={politics:high,science:high-22,affluent:high-46,upper_plaza:high};
+  let basePoly;
+  if(hot){
+    meshes.length=0;meshes.push(...city.terrain.filter(m=>m.id==="upper_relief"||m.id.startsWith("garden")));
+    basePoly=city.terrain[0].vertices.slice(0,72).map(v=>v.slice(0,2))
+  }else{
+    // Shared ring edges make the green slope the terrain itself, never a decal.
+    // The front of the top terrace is still 95.9 km from the gate.
+    const crest=high-46;
+    function ring(t,z){
+      const w=(c.baseWidth+(c.topWidth-c.baseWidth)*t)/2,x=450,y=900+7000*t;
+      return [[x-w+600,y+420],[-3900,y],[3000,y],[10100,y],[x+w-600,y+380],
+        [x+w,y+1450],[x+w,23400+4200*(1-t)],[x+w-2300,25800+5000*(1-t)],
+        [x-7400,25200+5200*(1-t)],[x-w,23200+4200*(1-t)],[x-w,y+1450]].map(p=>[...p,z])
+    }
+    let previous=ring(0,0);basePoly=previous.map(v=>v.slice(0,2));zone("high").polygon=basePoly;
+    const drop=c.greenDrop-46;
+    for(const [t,z] of [[.18,(crest-drop)*.55],[.24,(crest-drop)*.55],[.42,crest-drop],[.5,crest-drop],[.68,crest-drop*.5],[.75,crest-drop*.5],[1,crest]]){
+      const next=ring(t,z);
+      for(let i=0;i<next.length;i++){
+        const j=(i+1)%next.length,green=t>.42&&[1,2].includes(i);
+        quad(green?garden:H,previous[i],previous[j],next[j],next[i],green?"#809972":z===previous[i][2]?"#737f76":"#596862")
+      }
+      previous=next
+    }
+    const center=[450,16000,crest];
+    for(let i=0;i<previous.length;i++){
+      const k=H.vertices.length;H.vertices.push(previous[i],previous[(i+1)%previous.length],center);
+      H.triangles.push([k,k+1,k+2]);H.face_colors.push("#788377")
+    }
+    for(const id of ["politics","affluent","science","upper_plaza"]){
+      const poly=id==="upper_plaza"?[[2500,8200],[4500,8200],[4500,10500],[2500,10500]]:zone(id).polygon;
+      if(id!=="upper_plaza")zone(id).z=deck[id];
+      if(deck[id]===crest)continue;
+      for(let i=0;i<4;i++){
+        const a=poly[i],b=poly[(i+1)%4];
+        quad(H,[...a,crest],[...b,crest],[...b,deck[id]],[...a,deck[id]],"#616e6c")
+      }
+      quad(H,...poly.map(p=>[...p,deck[id]]),"#77846f")
+    }
+  }
+  const tau=2*Math.PI;
+  const wave=(x,y)=>c.amplitude*(.52*Math.sin(tau*(x+1900)/14200)+.33*Math.cos(tau*(y-3800)/10800)+.15*Math.sin(tau*(x+y)/19000));
+  const groundAt=(x,y)=>wave(x,y)*Math.max(0,Math.min(1,(y-rim.footY(x)-c.buffer)/2700));
+  const maxY=rim.footY(0)+c.buffer;
+  const terrain=make("lower_relief","ground"),pads=make("street_pads","ground");
+  const cell=1500,startX=-132000,startY=-91500,nx=178,ny=151;
+  const grid=(i,j)=>j*nx+i;
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+    const x=startX+i*cell,y=startY+j*cell;
+    terrain.vertices.push([x,y,groundAt(x,y)]);
+    if(i&&j&&[[x,y],[x-cell,y],[x,y-cell],[x-cell,y-cell]].every(p=>pointIn(p,city.boundary))){
+      const k=grid(i,j);terrain.triangles.push([k-nx-1,k,k-nx],[k-nx-1,k-1,k]);terrain.face_colors.push("#405357","#405357")
+    }
+  }
+  // Cut the coarse surface under each pad. The pad and building bases share
+  // exactly one Z. Skirts meet the cut surface, including along field borders.
+  function pad(x,y,w,d,z){
+    const corners=[[x,y],[x+w,y],[x+w,y+d],[x,y+d]];
+    quad(pads,...corners.map(p=>[...p,z]),"#43565a");
+    for(let j=Math.max(0,Math.floor((y-startY)/cell));j<=Math.min(ny-1,Math.ceil((y+d-startY)/cell));j++)
+      for(let i=Math.max(0,Math.floor((x-startX)/cell));i<=Math.min(nx-1,Math.ceil((x+w-startX)/cell));i++){
+        const p=terrain.vertices[grid(i,j)];p[2]=Math.min(z-.3,p[2])
+      }
+    for(let i=0;i<4;i++){
+      const a=corners[i],b=corners[(i+1)%4];
+      quad(pads,[...a,z],[...b,z],[...b,z-54],[...a,z-54],"#394d52")
+    }
+  }
+  const valid=(x,y)=>y>=maxY&&pointIn([x,y],rim.lower)&&!pointIn([x,y],basePoly);
+  for(const b of city.buildings){
+    const q=structuredClone(b),[x,y]=q.center;
+    if(q.kind==="lower_tower"){
+      if(!valid(x,y-q.size[1]/2))continue;
+      q.center[2]=Math.round(groundAt(x,y));pad(x-q.size[0]/2-2,y-q.size[1]/2-2,q.size[0]+4,q.size[1]+4,q.center[2])
+    }else if(!hot&&q.kind in deck)q.center[2]=deck[q.kind]+.06;
+    buildings.push(q)
+  }
+  for(const f of city.instance_fields){
+    const [x0,y0]=f.origin_m;
+    // Preserve arterial gaps while staggering local cross streets.
+    const x=x0+Math.round(110*Math.sin(y0*.00073)),y=y0+Math.round(80*Math.sin(x0*.0013));
+    const w=f.repeat[0]*420,d=f.repeat[1]*390;
+    if(![[x,y],[x+w,y],[x,y+d],[x+w,y+d],[x+w/2,y+d/2]].every(p=>valid(...p)))continue;
+    const z=Math.round(groundAt(x+w/2,y+d/2));
+    pad(x,y,w,d,z);
+    const intensity=.86+.26*Math.max(0,1-Math.hypot(x,y-16000)/52000)+.12*Math.cos(x/3400)*Math.sin(y/4800);
+    fields.push({...f,origin_m:[x,y,z],intensity})
+  }
+  function reliefMember(f,i,j,b){
+    const [x,y,z]=f.origin_m;
+    return {center:[x+i*420+b.center[0],y+j*390+b.center[1],z],size:[b.size[0],b.size[1],Math.round(b.size[2]*f.intensity)],color:b.color}
+  }
+  return {meshes,buildings,zones,fields,groundAt,reliefMember,basePoly}
+}
+</script><script>// Each comparison is a derived world. The embedded atlas and camera data stay unchanged.
+function terrainWorld(cfg,city){
+  if(cfg.id==="R0")return {city,cfg,rim:null,relief:null};
+  const rim=makeRim(cfg,city),relief=makeRelief(cfg,city,rim);
+  const other=city.terrain.filter(m=>m.id.startsWith("ridge"));
+  const model={...city,terrain:[...other,...rim.meshes,...relief.meshes],
+    zones:relief.zones,buildings:relief.buildings.concat(rim.buildings),instance_fields:relief.fields};
+  return {cfg,city:model,rim,relief}
+}
+const terrainMode=(()=>{
+  const settings=JSON.parse($("terrainContract").textContent);
+  const t={settings,km:0,id:"R0",options:{...settings.defaults},revision:0};
+  const lower=byId.city.zones.find(z=>z.id==="lower").polygon;
+  const original=area(lower)/1e6;
+  t.world=terrainWorld({...t.options,...settings.variants[0]},byId.city);
+  function plan(poly){
+    const ctx=$("tPlan").getContext("2d");
+    ctx.fillStyle="#34484a";ctx.fillRect(0,0,560,308);
+    const loc=([x,y])=>[280+x*.004,266-(y+88000)*.004];
+    function outline(points,color,fill){
+      ctx.beginPath();points.forEach((p,i)=>ctx[i?"lineTo":"moveTo"](...loc(p)));ctx.closePath();
+      if(fill){ctx.fillStyle=fill;ctx.fill()}ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke()
+    }
+    outline(poly,"#e4c394","#687e7d");
+    ctx.setLineDash([6,6]);outline(lower,"#a9b4ad");ctx.setLineDash([]);
+    ctx.fillStyle="#283c40";
+    for(const b of t.world.rim?.buildings||[]){const [x,y]=loc(b.center);ctx.fillRect(x,y,Math.max(1,b.size[0]*.004),Math.max(1,b.size[1]*.004))}
+    outline(byId.district.boundary.map(p=>add(p,byId.district.origin_m)),"#f9cd88","#977446");
+    ctx.fillStyle="#fff1d4";ctx.beginPath();ctx.arc(280,266,5,0,Math.PI*2);ctx.fill();
+    ctx.font="20px Microsoft YaHei";ctx.fillText("N ↑",504,32);ctx.fillText("大门",300,288);ctx.fillText("20 km",17,273);ctx.fillRect(16,280,80,3)
+  }
+  t.set=(id,force=false)=>{
+    const g=vista.data.gate_blockout,p=g.platform;
+    const cfg={...t.options,...settings.variants.find(a=>a.id===id),platform:p.depth_m,apron:p.cliff_offset_m};
+    if(!force&&JSON.stringify(cfg)===JSON.stringify(t.world.cfg))return;
+    const next=terrainWorld(cfg,byId.city),dz=cfg.D-t.world.cfg.D;
+    if(state.vista)cam.target[2]+=dz;
+    t.id=id;t.world=next;t.revision++;
+    const poly=next.rim?.lower||lower,km=area(poly)/1e6;
+    $("tArea").textContent="下层 "+fmt(km,1)+" km²　Δ "+fmt(km-original,1)+" km²";
+    $("tOptions").disabled=id==="R0";
+    for(const el of $("tModes").children)press(el,el.dataset.variant===id);
+    for(const input of $("tOptions").querySelectorAll("[data-field]")){
+      input.value=cfg[input.dataset.field];
+      if(input.type==="range")input.nextSibling.textContent=input.value+input.dataset.unit
+    }
+    if(next.rim&&next.rim.bench<cfg.bench)$("tArea").textContent+=" · 实际台宽 "+fmt(next.rim.bench,1)+" m";
+    plan(poly);schedule()
+  };
+  t.gate=()=>{const g=vista.data.gate_blockout,z=t.world.cfg.D;
+    return {...g,variant:t.id,anchor_world_m:[...g.anchor_world_m.slice(0,2),z],platform:{...g.platform,elevation_m:z}}
+  };
+  for(const {id,name} of settings.variants){
+    const el=document.createElement("button");el.dataset.variant=id;el.textContent=name;
+    el.onclick=()=>t.set(id);$("tModes").append(el)
+  }
+  for(const [id,key,arr] of [["tD","D",settings.drops],["tHigh","high",settings.heights],["tVis",null,settings.visibility_km]]){
+    const el=$(id);if(key)el.dataset.field=key;
+    for(const n of arr)el.add(new Option(n+(key?" m":" km"),n));
+    el.onchange=()=>{if(key){t.options[key]=+el.value;t.set(t.id)}else{t.km=+el.value;schedule()}}
+  }
+  for(const [key,caption,min,max,step] of [["wall","挡墙",30,60,5],["rise","级高",20,40,5],["bench","台宽",10,20,1],["slope","整体坡度",45,60,1],["buffer","坡脚缓冲",100,300,25]]){
+    const lab=document.createElement("label"),el=document.createElement("input"),out=document.createElement("output");
+    Object.assign(el,{type:"range",min,max,step});el.dataset.field=key;el.dataset.unit=key==="slope"?"°":" m";
+    el.oninput=()=>out.textContent=el.value+el.dataset.unit;
+    el.onchange=()=>{t.options[key]=+el.value;t.set(t.id)};
+    lab.append(caption,el,out);$("tShape").append(lab)
+  }
+  $("tReset").onclick=()=>{t.options={...settings.defaults};t.set(t.id,true)};
+  $("tLong").onclick=()=>{$("vEnd").click();$("vFov").value=15;$("vFov").dispatchEvent(new Event("input"))};
+  return t
+})();
 </script><script>// Gate framing uses district-local metres for shots and world metres for rendering.
 const vista=(()=>{
   const base={gate_blockout:D.gate_blockout,shot_blocks:D.shot_blocks};
-  const copy=structuredClone, rad=Math.PI/180, O=origin(byId.district);
-  const storage="echoes.gate.v1."+JSON.stringify(base).split("").reduce((h,c)=>Math.imul(31,h)+c.charCodeAt(0)|0,0);
+  const copy=structuredClone, rad=Math.PI/180, O=()=>[...origin(byId.district).slice(0,2),terrainMode.world.cfg.D];
+  const keyFor=d=>"echoes.gate.v1."+JSON.stringify(d).split("").reduce((h,c)=>Math.imul(31,h)+c.charCodeAt(0)|0,0);
+  const storage=keyFor(base);
   const v={active:false,playing:false,data:copy(base)}, G=()=>v.data.gate_blockout,S=()=>v.data.shot_blocks;
   const msg=t=>$("vMsg").textContent=t;
   const frameBox=$("vFrame"), readout=document.createElement("div");
@@ -4036,11 +4340,11 @@ const vista=(()=>{
     try{localStorage.setItem(storage,JSON.stringify(v.data))}catch{msg("暂存不可用，请导出 JSON")}
   }
   function pose(name=""){
-    return {name,eye_m:sub(cameraEye(cam),O),yaw_deg:cam.yaw/rad,pitch_deg:cam.pitch/rad,fov_y_deg:cam.fov,distance_m:cam.dist,ortho:cam.ortho}
+    return {name,eye_m:sub(cameraEye(cam),O()),yaw_deg:cam.yaw/rad,pitch_deg:cam.pitch/rad,fov_y_deg:cam.fov,distance_m:cam.dist,ortho:cam.ortho}
   }
   function apply(b){
     cam={yaw:b.yaw_deg*rad,pitch:b.pitch_deg*rad,dist:b.distance_m,fov:b.fov_y_deg,ortho:b.ortho,exag:1};
-    cam.target=add(add(O,b.eye_m),cameraBasis(cam).forward.map(x=>x*cam.dist));
+    cam.target=add(add(O(),b.eye_m),cameraBasis(cam).forward.map(x=>x*cam.dist));
     updateNavHelp();schedule()
   }
   const specs=[
@@ -4049,8 +4353,8 @@ const vista=(()=>{
     ["Sky","太阳高度","altitude_deg",-8,60,1,"°"],
     ["Sky","雾 / 百万米","fog",0,30,.5,""],
     ["Sky","折射系数","refraction",0,.4,.01,""],
-    ["Geo","门洞宽","door.width_m",8,48,.5],
-    ["Geo","门洞高","door.height_m",4,30,.5],
+    ["Geo","门洞宽","door.width_m",4,48,.5],
+    ["Geo","门洞高","door.height_m",3.5,30,.5],
     ["Geo","净开启","door.open_height_m",0,30,.1],
     ["Geo","平台宽","platform.width_m",12,80,1],
     ["Geo","平台深","platform.depth_m",6,80,.5],
@@ -4080,7 +4384,8 @@ const vista=(()=>{
     input.oninput=()=>{
       stop();field(key,v.data,+input.value);
       if(group==="Lens")cam.fov=+input.value;
-      if(["Geo","Hero"].includes(group)){constrain();v.dirty=true}
+      if(key==="fog"){terrainMode.km=0;$("tVis").value="0"}
+      if(["Geo","Hero"].includes(group)){constrain();v.dirty=true;if(["platform.depth_m","platform.cliff_offset_m"].includes(key))terrainMode.set(terrainMode.id)}
       sync();schedule();persist()
     };
     return ()=>{const n=field(key);input.value=n;out.textContent=fmt(n,2)+unit}
@@ -4118,9 +4423,9 @@ const vista=(()=>{
     const colors=[air.map((x,i)=>x*[.52,.62,.74][i]),air,air.map(x=>x*.74)];
     const rgb=colors.map(c=>"rgb("+c.map(n=>Math.round(n*255)).join(",")+")");
     const horizon=clamp(.5+Math.tan(c.pitch)/(2*Math.tan(c.fov*rad/2)),.03,.97);
-    return {bend:s.curve?(1-s.refraction)/12742000:0,air,sun,haze:s.fog/1e6,rgb,horizon,css:"linear-gradient("+rgb[0]+","+rgb[1]+" "+horizon*100+"%,"+rgb[2]+")"}
+    return {bend:s.curve?(1-s.refraction)/12742000:0,air,sun,haze:terrainMode.km?3.912/(terrainMode.km*1000):s.fog/1e6,rgb,horizon,css:"linear-gradient("+rgb[0]+","+rgb[1]+" "+horizon*100+"%,"+rgb[2]+")"}
   };
-  const garden=byId.city.terrain.find(m=>m.id===D.pv.green_mesh_id).vertices;
+
   function lines(){
     const eye=cameraEye(cam),{forward,up,right}=cameraBasis(cam),l=v.light(cam);
     const dot=(a,b)=>a.reduce((n,x,i)=>n+x*b[i],0);
@@ -4138,11 +4443,13 @@ const vista=(()=>{
       if(hi<0||lo>1080||Math.min(...xs)>w||Math.max(...xs)<-w)return "画外";
       return (hi-lo).toFixed(1)+" px"+(lo<0||hi>1080?" · 裁切":"")
     }
-    const g=G(),feet=add(g.anchor_world_m,add(g.protagonist.offset_m,[0,g.door.depth_m/2,.06]));
-    const km=Math.hypot(...sub(D.pv.visible_green_world,eye))/1000;
+    const garden=terrainMode.world.city.terrain.find(m=>m.id===D.pv.green_mesh_id).vertices;
+    const g=terrainMode.gate(),feet=add(g.anchor_world_m,add(g.protagonist.offset_m,[0,g.door.depth_m/2,.06]));
+    const km=Math.hypot(...sub(terrainMode.world.cfg.high===1820?D.pv.visible_green_world:[3000,7900,terrainMode.world.cfg.high-46],eye))/1000;
     return [(cam.ortho?"正交":cam.fov.toFixed(1)+"°  ·  "+(focal*36/1920).toFixed(1)+" mm")+
       "   曲率"+(S().curve?"开":"关")+"   ☉ "+S().azimuth_deg+"°",
-      "绿带 "+km.toFixed(1)+" km / "+span(garden)+"   主角 "+span([feet,add(feet,[0,0,1.6])])]
+      "绿带投影 "+km.toFixed(1)+" km / "+span(garden)+"   主角 "+span([feet,add(feet,[0,0,1.6])]),
+      terrainMode.id.replace("p","′")+"  D "+g.platform.elevation_m+" m · 顶 "+terrainMode.world.cfg.high+" m · "+(terrainMode.km?terrainMode.km+" km":"原雾值")]
   }
   v.read=()=>{
     readout.textContent=lines().join("\n");
@@ -4208,7 +4515,7 @@ const vista=(()=>{
   $("vImport").onchange=async e=>{
     try{
       const d=JSON.parse(await e.target.files[0].text());validate(d);
-      stop();v.data=d;v.dirty=true;sync();menus();apply(S().current);persist();msg("已导入 · 仅本机暂存")
+      stop();v.data=d;v.dirty=true;terrainMode.set(terrainMode.id);sync();menus();apply(S().current);persist();msg("已导入 · 仅本机暂存")
     }catch{msg("导入失败 · 请检查两字段、参数与书签引用")}
     e.target.value=""
   };
@@ -4220,7 +4527,7 @@ const vista=(()=>{
     x.fillStyle=gradient;x.fillRect(0,0,w,h);x.drawImage(space,0,0);
     if(notes){
       x.strokeStyle="#e0e2d999";x.lineWidth=3;x.strokeRect(2,2,w-4,h-4);
-      x.fillStyle="#112429dd";x.fillRect(24,24,610,90);x.fillStyle="#eeede4";x.font='21px "Microsoft YaHei"';
+      x.fillStyle="#112429dd";x.fillRect(24,24,720,122);x.fillStyle="#eeede4";x.font='21px "Microsoft YaHei"';
       lines().forEach((t,i)=>x.fillText(t,44,61+32*i))
     }
     schedule();return c
@@ -4248,10 +4555,20 @@ const vista=(()=>{
     v.active=state.vista=v.dirty=true;
     $("atlas").classList.add("framing");$("vPanel").hidden=frameBox.hidden=false;
     press($("vistaToggle"),true);$("sheet").textContent="PV 03　/　内缘远望";press($("model"),false);
-    sync();menus();apply(S().current);$("vPanel").parentElement.scrollTop=0;
+    terrainMode.set(terrainMode.id,true);sync();menus();apply(S().current);$("vPanel").parentElement.scrollTop=0;
     msg("暂定 · 本机暂存，换电脑前请导出")
   };
-  try{const d=JSON.parse(localStorage.getItem(storage));if(d){validate(d);v.data=d}}catch{msg("未载入暂存")}
+  try{
+    let d=JSON.parse(localStorage.getItem(storage));
+    if(!d){
+      const old=copy(base);
+      Object.assign(old.gate_blockout.door,{width_m:32,height_m:28,open_height_m:28});
+      d=JSON.parse(localStorage.getItem(keyFor(old)));
+      if(d&&JSON.stringify(d.gate_blockout.door)===JSON.stringify(old.gate_blockout.door))
+        d.gate_blockout.door=copy(base.gate_blockout.door);
+    }
+    if(d){validate(d);v.data=d}
+  }catch{msg("未载入暂存")}
   return v
 })();
 </script></body></html>

@@ -188,7 +188,9 @@ def publish(doc):
     CONTRACT.write_text(readable+"\n",encoding="utf-8")
     html=(HERE/"atlas.html").read_text(encoding="utf-8")
     html=html.replace("__CONTRACT__",readable.replace("</","<\\/")).replace("__RENDER__",(HERE/"render.js").read_text(encoding="utf-8")).replace("__APP__",(HERE/"app.js").read_text(encoding="utf-8"))
-    for name in ("foreground.js","vista.js","vista.css","vista.html"):
+    variants=json.loads((OUT/"terrain_variants.json").read_text(encoding="utf-8"))
+    html=html.replace("__VARIANTS__",json.dumps(variants,ensure_ascii=False,allow_nan=False).replace("</","<\\/"))
+    for name in ("foreground.js","vista.js","vista.css","vista.html","terrain.html","terrain.css","rim.js","relief.js","terrain.js"):
         html=html.replace("__"+name+"__", (HERE/name).read_text(encoding="utf-8"))
     (OUT/"preview.html").write_text(html,encoding="utf-8")
     print(json.dumps({k:v for k,v in m.items() if k!="sightlines"},ensure_ascii=True))
