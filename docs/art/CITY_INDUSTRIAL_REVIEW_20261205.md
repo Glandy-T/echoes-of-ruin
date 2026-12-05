@@ -5,6 +5,8 @@
 
 依据：[MAP_DESIGN](../MAP_DESIGN.md) · [WORLD_BIBLE（作者用）](../WORLD_BIBLE.md) · [STORY_REVEAL_PLAN](../STORY_REVEAL_PLAN.md) · [PV_CONCEPT](../PV_CONCEPT.md) · [现有沙盘](experiments/city_industrial_sandbox_v1/README.md) · [离线预览](experiments/city_industrial_sandbox_v1/preview.html)。
 
+> **同日后续（GPT 聊天窗口）**：[休眠设施与序章设计补充记录](CRYO_AND_PROLOGUE_DESIGN_20261205.md)。补充首层出口、门系、室外导视/铺地、换装、休眠站插入既有线路、能源区发电与概念图工作流；原沙盘与正式制作范围未改。具体后续认可与未决项见该补充记录。
+
 ## 1. 沙盘审查：认可、需改、未决
 
 | 项目 | 讨论结论与状态 |

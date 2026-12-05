@@ -27,7 +27,7 @@
 
 ## 确认队列（按顺序，一次一项）
 
-- **当前 · 城市与序章工业区后续设计讨论（2026-12-05）**。阶段一文字审查已完成一轮，[审图结论及待议队列](CITY_INDUSTRIAL_REVIEW_20261205.md)。宏观布局与站序基本认可，陡峭边界/高差/真实剖面、休眠园区站前、PV 具体机位待核查；原 [离线沙盘](experiments/city_industrial_sandbox_v1/preview.html) 仍为 v1，原 [实算与三个布局取舍](experiments/city_industrial_sandbox_v1/README.md) 留存。作者目前在学校，先逐项讨论设计（建议应急巡检装置、职员线车辆/车站、能源区和家属院），不提前启动模型或 PixelLab 候选制作。原 Demo 范围不变。
+- **当前 · 城市与序章工业区后续设计讨论（2026-12-05）**。阶段一文字审查已完成一轮，[审图结论及待议队列](CITY_INDUSTRIAL_REVIEW_20261205.md)。宏观布局与站序基本认可，陡峭边界/高差/真实剖面、休眠园区站前、PV 具体机位待核查；原 [离线沙盘](experiments/city_industrial_sandbox_v1/preview.html) 仍为 v1，原 [实算与三个布局取舍](experiments/city_industrial_sandbox_v1/README.md) 留存。作者目前在学校，先逐项讨论设计（建议应急巡检装置、职员线车辆/车站、能源区和家属院），不提前启动模型或 PixelLab 候选制作。原 Demo 范围不变。 同日后续作者认可方向及尚未锁定细节见 [休眠设施与序章设计补充记录](CRYO_AND_PROLOGUE_DESIGN_20261205.md)；两张门系概念的认可不等于正式资产验收。
 - **暂缓 · Room 1 五张调查特写首版**。回来后从 P12 开始逐项修改。[特写与首版实机](experiments/room1_dialogue_assets_v1/preview.html)。
   - **P12 舱头构图小样待审**。r2 的厚屏框和放大文字已退回。r3 依照原舱头还原屏幕与装甲的关系，日文用同一字号分两排。[原尺寸和实机对照](experiments/room1_dialogue_assets_v1/p12_panel_r3/preview.html)。
   - **对话头像已通过并统一导入 F5**。平静沿用原版，困惑采用低头沉吟 r2，不安采用眉眼和嘴线微调 r4，冷淡采用右眼与平静对齐的 r4。[定稿及母版来源](experiments/room1_dialogue_assets_v1/README.md#对话头像定稿)。
